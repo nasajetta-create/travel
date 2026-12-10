@@ -1,4 +1,4 @@
-var C = 'tsplit-v76'; /* T1029-04 */
+var C = 'tsplit-v77'; /* T1211-01 */
 self.addEventListener('install', function(e){ self.skipWaiting(); });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(ks){
