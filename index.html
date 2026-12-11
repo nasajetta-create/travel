@@ -1042,6 +1042,40 @@ body.nonav #updBar{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 #drvOv .drvb button.x{background:#EEE;color:#333}
 #drvOv .drvq{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;color:#444;padding-top:40px}
 #drvOv canvas{border:1px solid #ddd;border-radius:10px}
+
+/* T1211-05 Google 地點 */
+#sfAc .acl{max-height:300px;overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(60,40,20,.18),0 0 0 1.5px var(--acc);margin-top:8px;overflow:hidden}
+#sfAc .ai{display:block;width:100%;text-align:left;border:none;background:transparent;font-family:inherit;color:var(--tx);padding:12px 13px;border-bottom:1px solid var(--line);cursor:pointer}
+#sfAc .ai b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px}
+#sfAc .ai small{display:block;font-size:14px;color:var(--tx2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sfAc .gl{font-size:12px;color:var(--tx3);padding:6px 13px;text-align:right}
+.gchip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--okBg);color:var(--ok);border-radius:14px;padding:7px 8px 7px 12px;font-size:14.5px;font-weight:700;margin-top:10px}
+.gchip span{flex:1;min-width:0}
+.gchip button{border:none;background:transparent;color:var(--tx2);font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 6px}
+.ghrs{background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:15px;line-height:1.6}
+.ghrs .gt{font-size:13.5px;color:var(--tx2);font-weight:700;margin-bottom:2px}.ghrs .r{display:flex;justify-content:space-between;gap:10px}.ghrs .r span:first-child{flex:0 0 auto;white-space:nowrap}.ghrs .r span:last-child{text-align:right}.ghrs .r i{display:block;font-style:normal;white-space:nowrap}.ghrs .r.on{font-weight:800;color:var(--accTx)}
+.itx{display:flex;align-items:flex-start;gap:6px;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:15px;font-weight:700;line-height:1.45}
+.itx.bad{background:color-mix(in srgb,var(--red) 13%,var(--card));color:var(--red)}
+.itx.wn{background:var(--warnBg);color:var(--warnTx)}
+.itx.ok{background:var(--okBg);color:var(--ok)}
+.itxh{font-size:14.5px;color:var(--tx2);margin-top:7px;line-height:1.5}
+.itxh b{color:var(--accTx);cursor:pointer;white-space:nowrap}
+.auto{font-style:normal;font-size:13.5px;font-weight:700;background:color-mix(in srgb,var(--blueTx) 15%,transparent);border-radius:7px;padding:1px 6px;margin-left:4px}
+.mvfar{font-style:normal;font-size:13.5px;font-weight:700;background:var(--warnBg);color:var(--warnTx);border-radius:7px;padding:1px 6px;margin-left:4px}
+.minrow{display:flex;gap:10px;align-items:center}
+.minrow input{flex:1;min-width:0}
+.gcalc{flex:0 0 auto;min-height:48px;box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 30%,transparent);border:1.5px solid var(--acc);color:var(--accTx);background:transparent;border-radius:14px;padding:11px 14px;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.gcalc:disabled{opacity:.55}
+.rte{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px;border:1.5px solid var(--warnBd)}
+.rte .t{font-size:17px;font-weight:800;color:var(--warnTx)} .rte .s{font-size:15px;color:var(--tx2);margin-top:3px}
+.rte .bb{display:flex;gap:8px;margin-top:12px;align-items:center}.rte .bb .b3d{margin:0;flex:1}.rte .bb .n{flex:0 0 auto;width:auto;background:transparent;box-shadow:none;color:var(--tx2);font-weight:600;padding:10px 16px}
+.rte .t{display:flex;align-items:center;gap:6px}
+@media (max-width:380px){.cmp{flex-direction:column}}
+#rtX{margin-top:10px}
+.cmp{display:flex;gap:10px}.cmp>div{flex:1;min-width:0;background:var(--bg);border-radius:14px;padding:10px}
+.cmp h4{margin:0 0 6px;font-size:15px}.cmp ol{margin:0;padding-left:20px;font-size:15.5px;line-height:1.75}
+.cmp .tot{margin-top:6px;font-size:14.5px;font-weight:800}
+.cmp .new{border:2px solid #ECB744;background:var(--warnBg)}
 </style>
 </head>
 <body>
@@ -1320,8 +1354,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 80;
-var VER = 'T1211-04';
+var CODE_VERSION = 81;
+var VER = 'T1211-05';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -5736,10 +5770,10 @@ function demoTrip(){
     ],
     families: [], tfDone: {}, legs: [], settled: {},
     itin: [
-      { id:'i1', date:'2026-05-01', time:'10:00', name:'淺草寺', type:'spot', stay:90, mode:'', mins:'', note:'雷門拍照', ord:0, rsv:{ on:false, time:'', ppl:'', code:'', img:'' }, _mt:n },
-      { id:'i2', date:'2026-05-01', time:'', name:'東京晴空塔', type:'spot', stay:120, mode:'transit', mins:20, note:'', ord:1, rsv:{ on:false, time:'', ppl:'', code:'', img:'' }, _mt:n },
-      { id:'i3', date:'2026-05-01', time:'18:30', name:'燒肉 敘敘苑', type:'food', stay:90, mode:'transit', mins:25, note:'', ord:2, rsv:{ on:true, time:'18:30', ppl:3, code:'K7Q2', img:'' }, _mt:n },
-      { id:'i4', date:'2026-05-02', time:'09:30', name:'築地場外市場', type:'food', stay:60, mode:'', mins:'', note:'', ord:0, rsv:{ on:false, time:'', ppl:'', code:'', img:'' }, _mt:n }
+      { id:'i1', date:'2026-05-01', time:'10:00', name:'淺草寺', type:'spot', stay:90, mode:'', mins:'', note:'雷門拍照', ord:0, rsv:{ on:false, time:'', ppl:'', code:'', img:'' }, g:{ id:'dm1', nm:'淺草寺', lat:35.714765, lng:139.796655, hrs:[[0,0,-1,-1]] }, _mt:n },
+      { id:'i2', date:'2026-05-01', time:'', name:'東京晴空塔', type:'spot', stay:120, mode:'transit', mins:20, note:'', ord:1, rsv:{ on:false, time:'', ppl:'', code:'', img:'' }, g:{ id:'dm2', nm:'東京晴空塔', lat:35.710063, lng:139.8107, hrs:[[0,600,0,1260],[1,600,1,1260],[2,600,2,1260],[3,600,3,1260],[4,600,4,1260],[5,600,5,1260],[6,600,6,1260]] }, _mt:n },
+      { id:'i3', date:'2026-05-01', time:'18:30', name:'燒肉 敘敘苑', type:'food', stay:90, mode:'transit', mins:25, note:'', ord:2, rsv:{ on:true, time:'18:30', ppl:3, code:'K7Q2', img:'' }, g:{ id:'dm3', nm:'燒肉 敘敘苑', lat:35.693138, lng:139.694823, hrs:[[0,690,0,1380],[1,690,1,1380],[2,690,2,1380],[3,690,3,1380],[4,690,4,1380],[5,690,5,1380],[6,690,6,1380]] }, _mt:n },
+      { id:'i4', date:'2026-05-02', time:'09:30', name:'築地場外市場', type:'food', stay:60, mode:'', mins:'', note:'', ord:0, rsv:{ on:false, time:'', ppl:'', code:'', img:'' }, g:{ id:'dm4', nm:'築地場外市場', lat:35.664770, lng:139.770251, hrs:[[1,300,1,840],[2,300,2,840],[3,300,3,840],[4,300,4,840],[5,300,5,840],[6,300,6,840]] }, _mt:n }
     ],
     metaMt: n, mt: { info:n, members:n, fund:n, templates:n, tfDone:n }, createdAt: n, _demo: true };
 }
@@ -6123,7 +6157,8 @@ var IT_SVG = {
   chk:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   more:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.2"/>',
   cam:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
-  pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.3"/>'
+  pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  warn:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4h.01"/>'
 };
 var IT_IMG_MAX = 600000;  /* 整趟訂位截圖合計上限（字元），避免雲端單一文件超過 1MB */
 var _itDay = null, _itEdit = null, _SF = null, _SF0 = null, _itFlash = null, _itBusy = false;
@@ -6142,8 +6177,8 @@ function itTimes(list){
   list.forEach(function(x, i){
     var t0 = hm2m(x.time), est = false;
     var pv = i > 0 ? list[i-1] : null;
-    if(t0 == null && prev && prev.m != null && pv && pv.stay !== '' && pv.stay != null){ t0 = prev.m + (Number(pv.stay) || 0) + (Number(x.mins) || 0); est = true; }
-    else if(t0 != null && prev && prev.m != null && prev.m >= 1440 && t0 < 720) t0 += 1440;  /* 前一站已跨午夜，凌晨時間算隔天 */
+    if(t0 == null && prev && prev.m != null && pv && pv.stay !== '' && pv.stay != null){ var em = typeof itEff === 'function' ? itEff(list, i).m : x.mins; t0 = prev.m + (Number(pv.stay) || 0) + (Number(em) || 0); est = true; }
+    else if(t0 != null && prev && prev.m != null && (prev.m >= 1440 ? t0 < 720 : prev.m >= 1080 && t0 < 360)) t0 += 1440;  /* 前一站已跨午夜、或晚上 6 點後接凌晨 6 點前：算隔天 */
     out.push({ m: t0, est: est, hm: t0 == null ? '' : m2hmD(t0), early: !!(t0 != null && prev && prev.m != null && t0 < prev.m + (Number(pv && pv.stay) || 0)) });
     prev = out[out.length - 1];
   });
@@ -6279,6 +6314,7 @@ function renderItin(){
   var dl = itDayList(t, day), tm = itTimes(dl);
   var lg = legOf(t, day), _off = itOff();
   h += '<div class="itdh">' + itDayLab(t, day) + (lg && lg.name ? '・' + esc(lg.name) : '') + '</div>';
+  h += itRouteCard(t, day);
   if(t.startDate && !itDayN(t, day) && dl.length){
     var _tgt = day < t.startDate ? t.startDate : (t.endDate || t.startDate);
     h += '<div class="ithint">這天不在旅程日期內（' + dRange(t) + '）。<b id="itMoveIn">把這 ' + dl.length + ' 站移到' + itDayLab(t, _tgt) + ' ›</b></div>';
@@ -6288,7 +6324,8 @@ function renderItin(){
   }
   dl.forEach(function(x, i){
     if(i > 0){
-      var mv = x.mode ? '<span class="itmvc">' + itIco(x.mode, 16) + IT_MODES[x.mode][1] + (x.mins ? ' ' + x.mins + ' 分' : '') + '</span>' : '<span class="itmvc off">怎麼過去？點這裡填 ›</span>';
+      var ef = itEff(dl, i);
+      var mv = x.mode ? '<span class="itmvc">' + itIco(x.mode, 16) + IT_MODES[x.mode][1] + (ef.m !== '' ? ' ' + ef.m + ' 分' : '') + (ef.auto ? '<em class="auto">' + (ef.est ? '估算' : '自動') + '</em>' : ef.none ? '<em class="mvfar">Google 算不出</em>' : ef.need && gOk() ? '<em class="auto">計算中</em>' : '') + (itFar(dl, i) ? '<em class="mvfar">有點遠</em>' : '') + '</span>' : '<span class="itmvc off">怎麼過去？點這裡填 ›</span>';
       h += '<div class="itmv" data-itmv="' + x.id + '">' + mv + '</div>';
     }
     var _bkr = x.bkr === 'in' ? '<em class="itbkr">入住</em>' : x.bkr === 'out' ? '<em class="itbkr">退房</em>' : '';
@@ -6297,6 +6334,9 @@ function renderItin(){
     h += '<div class="itstop' + (_itFlash === x.id ? ' flash' : '') + '" data-its="' + x.id + '">' +
       '<div class="itsh">' + itBox(x.type) + '<div style="flex:1;min-width:0"><div class="itst">' + tl + '</div><div class="itsn">' + esc(x.name) + '</div></div>' +
       '<button class="itmore" data-itm="' + x.id + '" aria-label="更多">' + itIco('more', 22) + '</button></div>' +
+      (function(){ var gs = x.g && gNameOk(x) ? gStatus(x.g, day, tm[i].m, x.stay, tm[i].est) : null; if(!gs || gs.k === 'ok') return '';
+        var od = gs.k === 'off' ? gOtherDays(t, x) : [];
+        return '<div class="itx ' + (gs.k === 'wn' ? 'wn' : 'bad') + '">' + itIco('warn', 18) + '<span>' + esc(gs.t) + '</span></div>' + (gs.k === 'off' ? '<div class="itxh">' + (od.length ? '這趟有營業的日子：' + od.map(function(d){ return mdShort(d) + '（' + wdOf(d) + '）'; }).join('、') + ' <b data-itmvd="' + x.id + '">移過去 ›</b>' : '這趟其他天也都公休') + '</div>' : ''); })() +
       (x.note ? '<div class="itnote">' + esc(x.note) + '</div>' : '') +
       (x.rsv && x.rsv.on ? '<div class="itrsv" data-itr="' + x.id + '">' + itIco('chk', 17) + '<span>' + (x.bk ? '已訂房' : '已訂位') + (x.rsv.time && !x.bk ? ' ' + esc(x.rsv.time) : '') + (x.rsv.ppl ? '・' + esc(x.rsv.ppl) + ' 位' : '') + (x.rsv.code ? '・代號 ' + esc(x.rsv.code) : '') + (x.rsv.img ? '・有截圖' : '') + '</span><span style="margin-left:auto">›</span></div>' : '') +
       (itMeetOn(x) ? '<div class="itmeet" data-itmt="' + x.id + '">' + itIco('pin', 17) + '<span>' + esc(itMeetLab(x)) + '</span><span style="margin-left:auto">›</span></div>' : '') +
@@ -6319,7 +6359,10 @@ function renderItin(){
   var on = function(sel, fn){ box.querySelectorAll('[' + sel + ']').forEach(function(el){ el.onclick = function(ev){ ev.stopPropagation(); var x = itById(t, el.getAttribute(sel)); if(x) fn(x); }; }); };
   on('data-itn', itNeedNet(itNav)); on('data-itp', itNeedNet(itPark)); on('data-itdr', itDriver); on('data-itmt', itMeetView);
   on('data-ita', function(x){ goAddFromStop(x.id); });
-  on('data-itm', itMenu); on('data-itr', itRsvView);
+  on('data-itm', itMenu); on('data-itr', itRsvView); on('data-itmvd', itMoveOpenDay);
+  var _rs = document.getElementById('rtSee'); if(_rs) _rs.onclick = function(){ itRouteView(t, day); };
+  var _rn = document.getElementById('rtNo'); if(_rn) _rn.onclick = function(){ S.dismiss = S.dismiss || {}; S.dismiss[_rn.dataset.rk] = true; saveLocal(); renderItin(); };
+  setTimeout(function(){ itAutoLegs(trip(), day); }, 300);
   on('data-itsp', function(x){ _ledJump = null; _ledIt = x.id; go('ledger'); });
   var dd = document.getElementById('itDays'), on1 = dd && dd.querySelector('.on');
   if(on1){ try{ dd.scrollLeft = on1.offsetLeft - dd.clientWidth / 2 + on1.clientWidth / 2; }catch(x){} }
@@ -6368,7 +6411,7 @@ function itPlace(t, y){
   y.ord = a == null ? (b == null ? 0 : b - 1) : (b == null ? a + 1 : (a + b) / 2);
 }
 /* 當天第一站不需要交通，移成第一站時清掉 */
-function itFixFirst(t, date){ var f = itDayList(t, date)[0]; if(f && (f.mode || f.mins)){ f.mode = ''; f.mins = ''; itTouch(f); } }
+function itFixFirst(t, date){ var f = itDayList(t, date)[0]; if(f && (f.mode || f.mins || f.ma)){ f.mode = ''; f.mins = ''; delete f.ma; itTouch(f); } }
 function itNextOrd(t, date){ var m = -1; itDayList(t, date).forEach(function(y){ if((y.ord || 0) > m) m = y.ord || 0; }); return m + 1; }
 function itRsvView(x){
   var md = document.getElementById('moreModal'), b = document.getElementById('moreBody'), r = x.rsv || {};
@@ -6389,6 +6432,7 @@ function itRsvView(x){
 /* 加一站／修改 */
 function goStop(id, date){
   var t = trip(); if(!t) return;
+  _gTok = ''; _gAcLast = null;
   var x = id ? itById(t, id) : null;
   _itEdit = x ? x.id : null;
   _SF0 = x ? JSON.parse(JSON.stringify(x)) : null; _itBusy = false;
@@ -6408,7 +6452,8 @@ function renderStop(){
   var seg = function(key, map, val, ico){ return '<div class="itseg">' + Object.keys(map).map(function(k){ return '<button data-' + key + '="' + k + '" class="' + (val === k ? 'on' : '') + '">' + itIco(ico ? k : k, 24) + '<span>' + map[k][0] + '</span></button>'; }).join('') + '</div>'; };
   var r = _SF.rsv;
   var h = '<div class="addhd"><button class="ax" id="stX" aria-label="返回"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="at">' + (_itEdit ? '修改這站' : '加一站') + '</span><span style="width:46px"></span></div><div id="sfOff">' + offBarHtml(t) + '</div>' +
-    '<div class="card itfc"><div class="lbl">地點名稱</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="例：淺草寺" value="' + esc(_SF.name) + '"><button id="sfMap"' + (itOff() ? ' class="dim"' : '') + '>' + itIco('pin', 16) + '地圖查</button></div>' +
+    '<div class="card itfc"><div class="lbl">地點名稱</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="打店名，會跳出 Google 建議" autocomplete="off" value="' + esc(_SF.name) + '"><button id="sfMap"' + (itOff() ? ' class="dim"' : '') + '>' + itIco('pin', 16) + '地圖查</button></div><div id="sfAc"></div>' +
+    (_SF.g ? '<div class="gchip">' + itIco('chk', 17) + '<span>已連到 Google：' + esc(_SF.g.nm || _SF.name) + (_SF.tel ? '<a href="tel:' + esc(String(_SF.tel).replace(/[^\d+]/g, '')) + '" style="display:block;white-space:nowrap;color:inherit;font-weight:600">電話 ' + esc(_SF.tel) + '</a>' : '') + '</span><button id="sfGx">取消連結</button></div>' : '<div class="hint" id="sfAcN" style="margin-top:6px">' + itAcNote() + '</div>') +
     '<div class="lbl" style="margin-top:12px">類型</div>' + seg('sft', IT_TYPES, _SF.type, 1) +
     (_SF.type === 'stay' && !_itEdit ? '<button class="bkbtn wide" id="sfBk">' + itIco('stay', 18) + '有訂房確認信？貼上來自動填</button>' : '') +
     '<div class="lbl" style="margin-top:12px">當地名稱<span class="lbls">選填</span></div><input id="sfLoc" class="itin2" maxlength="60" placeholder="例：東京タワー" value="' + esc(_SF.loc) + '">' +
@@ -6417,9 +6462,16 @@ function renderStop(){
     '<div class="card itfc"><div class="lbl">哪一天</div>' + (t.startDate ? '<select id="sfDate" class="itsel">' + days.map(function(d){ return '<option value="' + d + '"' + (d === _SF.date ? ' selected' : '') + '>' + itDayLab(t, d) + '</option>'; }).join('') + '</select>' : '<input type="date" id="sfDate" class="itin2" value="' + esc(_SF.date) + '"><div class="hint" style="margin-top:6px">還沒設定旅程日期，可以先自己選日期。<b id="sfSetD" style="color:var(--accTx);cursor:pointer">去設定旅程日期 ›</b></div>') +
     '<div class="itrow2" style="margin-top:12px"><div><div class="lbl">幾點<span class="lbls">選填</span></div><input id="sfTime" type="time" class="itin2" value="' + esc(_SF.time) + '"></div>' +
     '<div><div class="lbl">待多久<span class="lbls">分鐘</span></div><input id="sfStay" type="text" inputmode="numeric" class="itin2" placeholder="例：90" value="' + esc(_SF.stay) + '"></div></div>' +
-    '<div class="hint" style="margin-top:6px">幾點沒填，會用上一站時間＋停留＋交通分鐘自動推算（標「預估」）</div></div>' +
+    '<div class="hint" style="margin-top:6px">幾點沒填，會用上一站時間＋停留＋交通分鐘自動推算（標「預估」）</div><div id="sfGh">' + itGHrsHtml(t) + '</div></div>' +
     (isFirst ? '' : '<div class="card itfc"><div class="lbl">從上一站怎麼過來</div>' + seg('sfm', IT_MODES, _SF.mode) +
-      '<div class="lbl" style="margin-top:12px">大約幾分鐘</div><input id="sfMins" type="text" inputmode="numeric" class="itin2" placeholder="例：20" value="' + esc(_SF.mins) + '"></div>') +
+      '<div class="lbl" style="margin-top:12px">大約幾分鐘' + (_SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) ? '<em class="auto">' + (_SF.ma.est ? '估算' : '自動') + '</em>' : '') + '</div>' + (function(){
+        var p = itPrevForForm(t), can = !!(p && p.g && _SF.g && G_MODE[_SF.mode]);
+        var cc = can && (_SF.mins === '' || _SF.mins == null) ? gCache(p.g, _SF.g, _SF.mode, _SF.date) : null;
+        return '<div class="minrow"><input id="sfMins" type="text" inputmode="numeric" class="itin2" placeholder="' + (cc && cc.m > 0 ? '自動約 ' + cc.m + ' 分，可不填' : '例：20') + '" value="' + esc(_SF.mins) + '">' + (can ? '<button class="gcalc" id="sfCalc">' + (_SF.ma && Number(_SF.mins) === Number(_SF.ma.m) ? '重新計算' : '自動算') + '</button>' : '') + '</div>' +
+          (can && _SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) ? (_SF.ma.est ? '<div class="hint" style="margin-top:6px">Google 在這個地區沒有大眾運輸資料，用開車時間推估約 ' + _SF.ma.m + ' 分（含走路、等車），建議自己確認。你手動改過就以你填的為準。</div>' : '<div class="hint" style="margin-top:6px">Google 算的：' + esc(p.name) + ' → ' + esc(_SF.name || '這站') + '，' + IT_MODES[_SF.mode][1] + '約 ' + _SF.ma.m + ' 分。你手動改過就以你填的為準。</div>')
+          : can ? '<div class="hint" style="margin-top:6px">按「自動算」用 Google 算這段' + IT_MODES[_SF.mode][1] + '要多久</div>'
+          : (p && _SF.mode ? '<div class="hint" style="margin-top:6px">' + (!p.g || !_SF.g ? '這站和上一站都從店名建議選，就能自動算分鐘' : '') + '</div>' : ''));
+      })() + '</div>') +
     '<div class="card itfc"><label class="itsw"><b>已訂位</b><input type="checkbox" id="sfRsv"' + (r.on ? ' checked' : '') + '><span class="swk"></span></label>' +
     (r.on ? '<div class="itrow2" style="margin-top:10px"><div><div class="lbl">訂位時間</div><input id="sfRT" type="time" class="itin2" value="' + esc(r.time) + '"></div><div><div class="lbl">人數</div><input id="sfRP" type="text" inputmode="numeric" class="itin2" placeholder="例：6" value="' + esc(r.ppl) + '"></div></div>' +
       '<div class="lbl" style="margin-top:10px">訂位代號</div><input id="sfRC" class="itin2" maxlength="30" placeholder="例：K7Q2" value="' + esc(r.code) + '">' +
@@ -6443,10 +6495,17 @@ function renderStop(){
     if(g('sfMT')){ _SF.meet.time = g('sfMT').value; _SF.meet.pre = Number(g('sfMPre').value) || 15; _SF.meet.place = g('sfMPl').value; }
     if(g('sfRT')){ r.time = g('sfRT').value; r.ppl = String(g('sfRP').value).trim(); r.code = g('sfRC').value; }
   };
+  window._itKeep = keep;
+  itAcBind(box);
+  var _gx = g('sfGx'); if(_gx) _gx.onclick = function(){ keep(); var gf = _SF._gf; if(gf){ if(_SF.loc === gf.loc) _SF.loc = ''; if(_SF.addr === gf.addr) _SF.addr = ''; } else if((_SF.loc || _SF.addr) && confirm('當地名稱、地址也一起清掉嗎？')){ _SF.loc = ''; _SF.addr = ''; } if(gf ? _SF.tel === gf.tel : !_SF.bk) _SF.tel = ''; delete _SF._gf; delete _SF.g; if(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m)) _SF.mins = ''; _SF.ma = null; renderStop(); };
+  var _gc = g('sfCalc'); if(_gc) _gc.onclick = function(){ keep(); itFormLeg(false, true); };
+  var _ghR = function(){ keep(); var gh = g('sfGh'); if(gh) gh.innerHTML = itGHrsHtml(trip()); };
+  var _mi = g('sfMins'); if(_mi) _mi.addEventListener('input', function(){ _SF._mman = 1; });
+  g('sfTime').addEventListener('change', _ghR); g('sfStay').addEventListener('change', _ghR);
   g('stX').onclick = function(){ keep(); var dirty = _SF0 ? JSON.stringify(_SF) !== JSON.stringify(_SF0) : !!(String(_SF.name || '').trim() || _SF.note || r.code || r.img); if(dirty && !confirm('還沒存，確定離開？')) return; _SF = null; go('itin'); };
   g('sfMap').onclick = function(){ if(itOff()){ toast('現在沒有網路，地圖要連上網才能開'); return; } var n = g('sfName').value.trim(); if(!n){ toast('先打地點名稱'); g('sfName').focus(); return; } itOpen(itMapUrl(n)); };
-  box.querySelectorAll('[data-sft]').forEach(function(el){ el.onclick = function(){ keep(); _SF.type = el.dataset.sft; renderStop(); }; });
-  box.querySelectorAll('[data-sfm]').forEach(function(el){ el.onclick = function(){ keep(); _SF.mode = _SF.mode === el.dataset.sfm ? '' : el.dataset.sfm; renderStop(); }; });
+  box.querySelectorAll('[data-sft]').forEach(function(el){ el.onclick = function(){ keep(); _SF.type = el.dataset.sft; _SF._tman = 1; renderStop(); }; });
+  box.querySelectorAll('[data-sfm]').forEach(function(el){ el.onclick = function(){ keep(); _SF.mode = _SF.mode === el.dataset.sfm ? '' : el.dataset.sfm; if(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m) && _SF.ma.mode !== _SF.mode){ if(gOk()) _SF.mins = ''; else toast('沒網路，分鐘先保留；連上後可按「自動算」'); } renderStop(); itFormLeg(true); }; });
   g('sfDate').onchange = function(){ keep(); if(!_SF.date) _SF.date = todayISO(); renderStop(); };
   g('sfMeet').onchange = function(){ keep(); var mt = _SF.meet; mt.on = this.checked; if(mt.on && !mt.time) mt.time = itFormEnd(trip()); renderStop(); };
   var _cal = g('sfCal'); if(_cal) _cal.onclick = function(){ keep(); var nmx = String(_SF.name || '').trim(); itCal(trip(), { id: _itEdit || _SF._nid, date: _SF.date, name: nmx || '行程', loc: _SF.loc, addr: _SF.addr, meet: { on: true, time: _SF.meet.time, pre: _SF.meet.pre, place: String(_SF.meet.place || '').trim() } }); };
@@ -6471,6 +6530,10 @@ function renderStop(){
     keep();
     var nm = String(_SF.name || '').trim();
     if(!nm){ toast('請輸入地點名稱'); g('sfName').focus(); return; }
+    if(_SF.g && _SF.g.nm && nm !== _SF.g.nm && nm.indexOf(_SF.g.nm) < 0 && _SF.g.nm.indexOf(nm) < 0 && _SF._gnmOk !== nm){
+      if(!confirm('名稱「' + nm + '」和連結的 Google 店家「' + _SF.g.nm + '」不一樣。\n\n按「確定」保留連結（營業時間、地址照舊），按「取消」取消連結。')){ var gf2 = _SF._gf; if(gf2){ if(_SF.loc === gf2.loc) _SF.loc = ''; if(_SF.addr === gf2.addr) _SF.addr = ''; } delete _SF.g; _SF.tel = ''; if(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m)) _SF.mins = ''; _SF.ma = null; }
+      else _SF._gnmOk = nm;
+    }
     var ppl = r.on ? itNum(r.ppl) : '';
     if(r.on && ppl === null){ toast('人數請填 1～99 的數字'); var _pe = g('sfRP'); if(_pe) _pe.focus(); return; }
     var stay = itNum(_SF.stay, 1440), mins = itNum(_SF.mins, 1440);
@@ -6499,6 +6562,11 @@ function renderStop(){
     if(ch('note', String(_SF.note || '').trim(), base.note)) x.note = String(_SF.note || '').trim().slice(0, 80);
     if(ch('loc', String(_SF.loc || '').trim(), base.loc)) x.loc = String(_SF.loc || '').trim().slice(0, 60);
     if(ch('addr', String(_SF.addr || '').trim(), base.addr)) x.addr = String(_SF.addr || '').trim().slice(0, 120);
+    var _jg = function(v){ return v ? JSON.stringify(v) : ''; };
+    if(ch('g', _jg(_SF.g), _jg(base.g))){ if(_SF.g) x.g = _SF.g; else delete x.g; }
+    if(ch('tel', _SF.tel || '', base.tel || '')) x.tel = String(_SF.tel || '').slice(0, 30);
+    var _ma = !_SF._mman && _SF.ma && Number(mins) === Number(_SF.ma.m) ? _SF.ma : null;
+    if(ch('ma', _jg(_ma), _jg(base.ma))){ if(_ma) x.ma = _ma; else delete x.ma; }
     var nmt = mtf.on ? { on:true, time: mtf.time, pre: IT_PRE.indexOf(Number(mtf.pre)) >= 0 ? Number(mtf.pre) : 15, place: String(mtf.place || '').trim().slice(0, 40) } : { on:false, time:'', pre:15, place:'' };
     var bmt = base.meet || {};
     if(!o) x.meet = nmt;
@@ -6530,6 +6598,361 @@ function itMenuDel(x0){
   if(!confirm('確定刪除「' + x.name + '」這站？' + (sp ? '\n這站記的 ' + sp.n + ' 筆帳不會刪掉，只是不再連到行程。' : ''))) return;
   x._del = true; x.dby = me() || ''; x.dat = Date.now(); if(x.rsv) x.rsv.img = ''; itTouch(x); itFixFirst(t, od); save(); toast('已刪除這站');
 }
+/* ===== T1211-05 版本 4：Google 地點（店名、營業時間、自動算交通、順路建議） ===== */
+var GKEY = 'AIzaSyC-lHTZ0hdU566PvDzadddXX2giFzM06EY';
+var _gDown = 0, _gDownMsg = 0, _gTok = '', _gAcT = null, _gAcSeq = 0, _gBusy = {}, _gFail = {};
+function gOk(){ var t = trip(); return !itOff() && Date.now() > Math.max(_gDown, (S && S.gDown) || 0) && !(t && t._demo); }
+function gFetch(url, opt){ if(window.__gmock) return window.__gmock(url, opt); opt = Object.assign({ referrerPolicy:'no-referrer-when-downgrade' }, opt || {}); var ac = typeof AbortController === 'function' ? new AbortController() : null, tmo = null; if(ac){ opt.signal = ac.signal; tmo = setTimeout(function(){ ac.abort(); }, 8000); } return fetch(url, opt).then(function(r){ clearTimeout(tmo); return r.json().then(function(j){ return { status: r.status, j: j }; }, function(){ return { status: r.status, j: {} }; }); }, function(e){ clearTimeout(tmo); throw e; }); }
+function gFail(st){
+  if(st === 429 || st === 403){ _gDown = Date.now() + (st === 429 ? 3600000 : 600000); S.gDown = _gDown; saveLocal(); if(Date.now() - _gDownMsg > 60000){ _gDownMsg = Date.now(); toast(st === 429 ? 'Google 查詢次數暫時用完了，先自己填；稍後會自動恢復' : 'Google 查詢暫時不能用，先自己填'); } }
+}
+function gHdr(mask){ var h = { 'Content-Type':'application/json', 'X-Goog-Api-Key': GKEY }; if(mask) h['X-Goog-FieldMask'] = mask; return h; }
+function gToken(){ if(!_gTok) _gTok = uid() + uid(); return _gTok; }
+/* 打字跳店名 */
+function gAutocomplete(q, bias){
+  var body = { input: q, languageCode: 'zh-TW', sessionToken: gToken() };
+  if(bias) body.locationBias = { circle: { center: { latitude: bias.lat, longitude: bias.lng }, radius: 50000 } };
+  return gFetch('https://places.googleapis.com/v1/places:autocomplete', { method:'POST', headers: gHdr(), body: JSON.stringify(body) }).then(function(r){
+    if(r.status !== 200){ gFail(r.status); return []; }
+    return (r.j.suggestions || []).filter(function(s){ return s.placePrediction; }).slice(0, 5).map(function(s){ var p = s.placePrediction, sf = p.structuredFormat || {};
+      return { id: p.placeId, main: (sf.mainText && sf.mainText.text) || (p.text && p.text.text) || '', sub: (sf.secondaryText && sf.secondaryText.text) || '' }; });
+  }, function(){ return []; });
+}
+var G_LANG = { JP:'ja', KR:'ko', TH:'th', VN:'vi', FR:'fr', DE:'de', IT:'it', ES:'es', PT:'pt', NL:'nl', AT:'de', CH:'de', CZ:'cs', CN:'zh-CN', HK:'zh-HK', MO:'zh-HK', ID:'id', MY:'ms', PH:'en', SG:'en', US:'en', GB:'en', AU:'en', NZ:'en', CA:'en', IE:'en', DK:'da', SE:'sv', NO:'nb', FI:'fi', GR:'el', TR:'tr', RU:'ru', PL:'pl', HU:'hu' };
+/* 選了店家：抓名稱、地址、電話、座標、營業時間；當地語言再抓一次名稱與地址 */
+function gDetails(pid){
+  var tok = _gTok; _gTok = ''; _gAcLast = null;
+  var u = 'https://places.googleapis.com/v1/places/' + encodeURIComponent(pid) + '?languageCode=zh-TW' + (tok ? '&sessionToken=' + encodeURIComponent(tok) : '');
+  return gFetch(u, { headers: gHdr('id,displayName,formattedAddress,location,regularOpeningHours,nationalPhoneNumber,internationalPhoneNumber,types,addressComponents,businessStatus') }).then(function(r){
+    if(r.status !== 200 || !r.j || !r.j.location){ gFail(r.status); return null; }
+    var j = r.j, cc = '';
+    (j.addressComponents || []).forEach(function(c){ if((c.types || []).indexOf('country') >= 0) cc = c.shortText || ''; });
+    var out = { id: j.id || pid, name: (j.displayName && j.displayName.text) || '', addr: j.formattedAddress || '', lat: j.location.latitude, lng: j.location.longitude,
+      tel: j.nationalPhoneNumber || j.internationalPhoneNumber || '', types: j.types || [], cc: cc, closed: j.businessStatus === 'CLOSED_PERMANENTLY',
+      hrs: gPack(j.regularOpeningHours) };
+    var lg = G_LANG[cc];
+    if(!lg || cc === 'TW'){ out.loc = cc === 'TW' ? '' : ''; out.laddr = cc === 'TW' ? out.addr : ''; return out; }
+    return gFetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(pid) + '?languageCode=' + lg, { headers: gHdr('displayName,formattedAddress') }).then(function(r2){
+      if(r2.status === 200 && r2.j){ out.loc = (r2.j.displayName && r2.j.displayName.text) || ''; out.laddr = r2.j.formattedAddress || ''; }
+      return out;
+    }, function(){ return out; });
+  }, function(){ return null; });
+}
+/* 營業時間壓縮：[[開星期,開分,關星期,關分]]；null＝Google 沒資料；[[0,0,-1,-1]]＝24 小時 */
+function gPack(oh){
+  if(!oh || !oh.periods || !oh.periods.length) return null;
+  return oh.periods.map(function(p){ var o = p.open || {}, c = p.close;
+    return [o.day || 0, (o.hour || 0) * 60 + (o.minute || 0), c ? c.day : -1, c ? (c.hour || 0) * 60 + (c.minute || 0) : -1]; });
+}
+function gIv(hrs){  /* 週分鐘區間（星期日 0 點＝0），相接的時段合併，前後各複製一週 */
+  var W = 10080, iv = [];
+  if((hrs || []).some(function(p){ return p[2] < 0; })) return [[-W, W * 3]];
+  (hrs || []).forEach(function(p){ var o = p[0] * 1440 + p[1], c = p[2] * 1440 + p[3]; if(c <= o) c += W; iv.push([o, c]); });
+  var all = []; iv.forEach(function(v){ all.push([v[0] - W, v[1] - W]); all.push(v); all.push([v[0] + W, v[1] + W]); });
+  all.sort(function(a, b){ return a[0] - b[0]; });
+  var out = []; all.forEach(function(v){ var l = out[out.length - 1]; if(l && v[0] <= l[1]) l[1] = Math.max(l[1], v[1]); else out.push(v.slice()); });
+  return out;
+}
+function dowOf(iso){ return new Date(iso + 'T00:00:00').getDay(); }
+var WD_NM = ['週日','週一','週二','週三','週四','週五','週六'];
+/* 某天的營業時段文字 */
+function gDayHrs(hrs, dow){
+  if(!hrs) return '';
+  if(hrs.some(function(p){ return p[2] < 0; })) return '24 小時';
+  var a = hrs.filter(function(p){ return p[0] === dow; }).sort(function(x, y){ return x[1] - y[1]; });
+  if(!a.length) return '公休';
+  return a.map(function(p){ var c = p[3] + (p[2] !== p[0] ? 1440 : 0); return m2hm(p[1]) + '～' + (c >= 1440 && p[3] !== 0 ? '隔天 ' : '') + (p[3] === 0 && p[2] !== p[0] ? '24:00' : m2hm(p[3])); }).join('、');
+}
+/* 這天有沒有開店（只看當天開始的時段；前一晚延到凌晨不算） */
+function gDayOpen(hrs, dow){ if(!hrs) return true; if(hrs.some(function(p){ return p[2] < 0; })) return true; return hrs.some(function(p){ return p[0] === dow; }); }
+function gClk(n){ return n === 1440 ? '24:00' : (n > 1440 ? '隔天 ' : '') + m2hm(n); }
+/* 這站營業狀態：startM＝當天分鐘（可 ≥1440），stay＝停留分鐘 */
+function gStatus(g, date, startM, stay, est){
+  if(!g || !g.hrs || !date) return null;
+  if(g.closed) return { k:'bad', t:'Google 標示這家已經永久歇業' };
+  var pre = est ? '預估 ' : '';
+  if(startM == null){ var d0 = dowOf(date); return gDayOpen(g.hrs, d0) ? null : { k:'off', t: mdShort(date) + '（' + wdOf(date) + '）這家公休', d: date }; }
+  var dow = dowOf(date), a = dow * 1440 + startM, iv = gIv(g.hrs), hit = null;
+  iv.forEach(function(v){ if(a >= v[0] && a < v[1]) hit = v; });
+  var off = Math.floor(startM / 1440), ad = off ? addDays(date, off) : date, adow = dowOf(ad), ds = (dow + off) * 1440, hm = m2hm(startM);
+  if(!hit){
+    if(!gDayOpen(g.hrs, adow)) return { k:'off', t: mdShort(ad) + '（' + wdOf(ad) + '）這家公休', d: ad };
+    var nxt = null, prv = null;
+    iv.forEach(function(v){ if(v[0] > a && v[0] < ds + 1440 && (nxt == null || v[0] < nxt)) nxt = v[0]; if(v[1] <= a && v[1] > ds && v[0] >= ds && (prv == null || v[1] > prv)) prv = v[1]; });
+    if(nxt != null) return { k:'bad', t: pre + hm + ' 到，' + (prv != null ? '這家午休中，' : '這家 ') + m2hm(nxt - ds) + ' 才開' };
+    return { k:'bad', t: pre + hm + ' 到，這家' + (prv != null ? ' ' + gClk(prv - ds) : '') + ' 就打烊了' };
+  }
+  if(hit[1] - hit[0] >= 10080 || hit[1] - a >= 1440) return { k:'ok', t: pre + hm + ' 到，營業中（24 小時）' };
+  var cl = gClk(hit[1] - ds), hasStay = stay !== '' && stay != null && !isNaN(Number(stay)) && Number(stay) > 0, end = a + (hasStay ? Number(stay) : 0);
+  if(hasStay && end > hit[1]) return { k:'wn', t: '營業到 ' + cl + '，預估 ' + m2hm(end - ds) + ' 才離開' };
+  if(!hasStay && hit[1] - a <= 45) return { k:'wn', t: pre + hm + ' 到，' + cl + ' 就打烊，時間有點趕' };
+  return { k:'ok', t: pre + hm + ' 到，營業中（到 ' + cl + '）' };
+}
+function gOtherDays(t, x){ if(!x.g || !x.g.hrs) return []; return itDays(t).filter(function(d){ return d !== x.date && (!t.startDate || itDayN(t, d)) && gDayOpen(x.g.hrs, dowOf(d)); }).slice(0, 4); }
+function gTypeOf(types){ types = types || []; var has = function(k){ return types.some(function(y){ return y.indexOf(k) >= 0; }); };
+  if(has('lodging') || has('hotel')) return 'stay';
+  if(has('restaurant') || has('food') || has('cafe') || has('bar') || has('bakery') || has('meal')) return 'food';
+  return 'spot'; }
+function itMoveOpenDay(x){
+  var t = trip(), ds = gOtherDays(t, x); if(!ds.length){ itMenu(x); return; }
+  var md = document.getElementById('moreModal'), b = document.getElementById('moreBody');
+  b.innerHTML = '<div class="rmh">' + itBox(x.type, 48) + '<div class="rm1"><div class="rt">' + esc(x.name) + '</div><div class="rs">移到有營業的日子</div></div></div>' +
+    ds.map(function(d){ return '<button class="b3d w sm" data-omd="' + d + '" style="margin-top:10px">' + itDayLab(t, d) + '<span style="font-weight:500;color:var(--tx2);margin-left:6px">' + esc(gDayHrs(x.g.hrs, dowOf(d))) + '</span></button>'; }).join('') +
+    '<button class="rmx" id="omdX">取消</button>';
+  var close = function(){ md.classList.remove('on'); };
+  md.onclick = function(ev){ if(ev.target === md) close(); }; md.classList.add('on');
+  document.getElementById('omdX').onclick = close;
+  b.querySelectorAll('[data-omd]').forEach(function(el){ el.onclick = function(){ var t2 = trip(), y = itById(t2, x.id); if(!y){ close(); toast('這站剛被同行夥伴刪除了'); renderItin(); return; }
+    var od = y.date, nd = el.dataset.omd; y.date = nd; itPlace(t2, y); itTouch(y); itFixFirst(t2, od); itFixFirst(t2, nd); close(); _itDay = nd; _itFlash = y.id; save(); toast('已移到' + itDayLab(t2, nd)); }; });
+}
+/* ---------- 交通時間 ---------- */
+var G_MODE = { walk:'WALK', transit:'TRANSIT', car:'DRIVE', taxi:'DRIVE' };
+function gLegKey(a, b, mode){ return a.id + '>' + b.id + '|' + (G_MODE[mode] || ''); }
+/* 傳回 { m:分鐘, est:是否估算 }；-1＝Google 沒路線；null＝失敗 */
+function gRoute1(a, b, gm, dep){
+  var body = { origin: { location: { latLng: { latitude: a.lat, longitude: a.lng } } }, destination: { location: { latLng: { latitude: b.lat, longitude: b.lng } } }, travelMode: gm, languageCode: 'zh-TW' };
+  if(gm === 'TRANSIT' && dep && dep > Date.now() + 60000) body.departureTime = new Date(dep).toISOString();
+  return gFetch('https://routes.googleapis.com/directions/v2:computeRoutes', { method:'POST', headers: gHdr('routes.duration,routes.distanceMeters'), body: JSON.stringify(body) }).then(function(r){
+    if(r.status !== 200){ gFail(r.status); return null; }
+    var rt = r.j && r.j.routes && r.j.routes[0]; return rt && rt.duration ? Math.max(1, Math.round(parseInt(rt.duration, 10) / 60)) : -1;
+  }, function(){ return null; });
+}
+var _gNo = {};
+function gCKey(a, b, mode, date){ var gm = G_MODE[mode] || ''; return a.id + '>' + b.id + '|' + gm + (gm === 'TRANSIT' && date ? '|' + date : ''); }
+/* 本機快取（30 天）；算不出來的只記 30 分鐘 */
+function gCache(a, b, mode, date){
+  var k = gCKey(a, b, mode, date), v = S.rtc && S.rtc[k];
+  if(v && typeof v === 'object' && Date.now() - (v.at || 0) < 2592000000) return v;
+  if(_gNo[k] && Date.now() - _gNo[k] < 1800000) return { m: -1 };
+  return null;
+}
+/* 傳回 { m:分鐘, est:是否估算 }；m=-1＝Google 沒路線；null＝失敗 */
+function gRoute(a, b, mode, dep, date){
+  var gm = G_MODE[mode], k = gCKey(a, b, mode, date), c = gCache(a, b, mode, date);
+  if(c) return Promise.resolve(c);
+  var put = function(r){ if(!r) return r; if(r.m < 0){ _gNo[k] = Date.now(); return r; } S.rtc = S.rtc || {}; for(var z in S.rtc){ if(typeof S.rtc[z] !== 'object') delete S.rtc[z]; } r.at = Date.now(); S.rtc[k] = r;
+    var ks = Object.keys(S.rtc); if(ks.length > 400){ ks.sort(function(x, y){ return (S.rtc[x].at || 0) - (S.rtc[y].at || 0); }).slice(0, ks.length - 300).forEach(function(z){ delete S.rtc[z]; }); } saveLocal(); return r; };
+  return gRoute1(a, b, gm, dep).then(function(m){
+    if(m == null) return null;
+    if(m > 0) return put({ m: m, est: 0 });
+    if(gm !== 'TRANSIT') return put({ m: -1, est: 0 });
+    /* 日本等地 Google 沒有大眾運輸資料：用開車時間推估（×1.5＋10 分走路等車） */
+    return gRoute1(a, b, 'DRIVE', 0).then(function(d){ if(d == null) return null; return put(d < 0 ? { m: -1, est: 0 } : { m: Math.round(d * 1.5 + 10), est: 1 }); });
+  });
+}
+function gDepAt(date, m){ if(m == null) return 0; var d = new Date(date + 'T00:00:00'); d.setMinutes(m); return d.getTime(); }
+function gNameOk(x){ var a = String(x.name || ''), b = x.g && x.g.nm ? String(x.g.nm) : ''; return !b || a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0; }
+/* 這段實際用的分鐘：自己填的優先；沒填（或自動的已過時）就用本機算好的 Google 時間，不寫進雲端 */
+function itEff(L, i){
+  var x = L[i]; if(!i || !x) return { m:'' };
+  var p = L[i-1], v = x.mins, has = v !== '' && v != null;
+  var ok = !!(p && p.g && x.g && G_MODE[x.mode]);
+  var aut = has && x.ma && x.ma.m > 0 && Number(v) === Number(x.ma.m);
+  var stale = aut && (!ok || x.ma.f !== p.g.id || x.ma.t !== x.g.id || x.ma.mode !== x.mode);
+  if(has && !stale) return { m: Number(v), auto: aut ? 1 : 0, est: aut && x.ma.est ? 1 : 0 };
+  if(!ok) return { m:'' };
+  var c = gCache(p.g, x.g, x.mode, x.date); if(!c) return { m:'', need: 1 };
+  if(c.m < 0) return { m:'', none: 1 };
+  return { m: c.m, auto: 1, est: c.est ? 1 : 0 };
+}
+function itAutoLegs(t, day){
+  if(!gOk() || !t) return;
+  var L = itDayList(t, day), todo = [];
+  L.forEach(function(x, i){ if(i && itEff(L, i).need){ var k = gCKey(L[i-1].g, x.g, x.mode, day); if(!_gBusy[k] && !(_gFail[k] && Date.now() - _gFail[k] < 600000)) todo.push(i); } });
+  if(!todo.length) return;
+  var got = 0, code = t.code;
+  var step = function(n){
+    if(n >= todo.length || !gOk()){ var t2 = trip(), a = document.querySelector('section.act'); if(got && t2 && t2.code === code && a && a.id === 'v-itin' && _itDay === day) renderItin(); return; }
+    var L2 = itDayList(trip(), day), i = todo[n], x = L2[i], p = L2[i-1];
+    if(!x || !p || !itEff(L2, i).need){ step(n + 1); return; }
+    var k = gCKey(p.g, x.g, x.mode, day), tm = itTimes(L2); _gBusy[k] = 1;
+    var dep = tm[i-1].m != null ? gDepAt(day, tm[i-1].m + (Number(p.stay) || 0)) : 0;
+    gRoute(p.g, x.g, x.mode, dep, day).then(function(r){ delete _gBusy[k]; if(r) got++; else _gFail[k] = Date.now(); step(n + 1); });
+  };
+  step(0);
+}
+/* ---------- 順路建議 ---------- */
+function gDist(a, b){ var R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r, s = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) * Math.sin(dn / 2); return 2 * R * Math.asin(Math.min(1, Math.sqrt(s))) * 1.3; }
+function gPathKm(L){ var s = 0; for(var i = 1; i < L.length; i++) s += gDist(L[i-1].g, L[i].g); return s; }
+function gFixed(x, i){ return i === 0 || (x.rsv && x.rsv.on) || itMeetOn(x) || !!x.bkr || x.type === 'stay' || !!x.time; }
+function gPerms(a){ if(a.length <= 1) return [a.slice()]; var out = []; a.forEach(function(v, i){ var rest = a.slice(0, i).concat(a.slice(i + 1)); gPerms(rest).forEach(function(p){ out.push([v].concat(p)); }); }); return out; }
+/* 傳回 { cur:[], best:[], save:分鐘, km } 或 null */
+function gOpt(L, slots, mv){  /* 可動 8 站以上：最近鄰＋2-opt（只換可動的位置） */
+  var A = L.slice(), best = gPathKm(A), imp = true, n = 0;
+  while(imp && n < 60){ imp = false; n++;
+    for(var x = 0; x < slots.length; x++) for(var y = x + 1; y < slots.length; y++){
+      var B = A.slice(), tmp = B[slots[x]]; B[slots[x]] = B[slots[y]]; B[slots[y]] = tmp;
+      var km = gPathKm(B); if(km < best - 0.05){ best = km; A = B; imp = true; } } }
+  return A;
+}
+function itRouteSug(t, day){
+  var L = itDayList(t, day); if(L.length < 3 || L.some(function(x){ return !x.g || x.g.lat == null; })) return null;
+  var slots = [], mv = []; L.forEach(function(x, i){ if(!gFixed(x, i)){ slots.push(i); mv.push(x); } });
+  if(mv.length < 2 || mv.length > 14) return null;
+  var cur = gPathKm(L), best = null, bestKm = cur;
+  if(mv.length <= 7) gPerms(mv).forEach(function(p){ var A = L.slice(); slots.forEach(function(s, k){ A[s] = p[k]; }); var km = gPathKm(A); if(km < bestKm - 0.05){ bestKm = km; best = A; } });
+  else { var A2 = gOpt(L, slots, mv), k2 = gPathKm(A2); if(k2 < cur - 0.05){ best = A2; bestKm = k2; } }
+  if(!best) return null;
+  var km = 0, mn = 0; L.forEach(function(x, i){ var e = i ? itEff(L, i).m : ''; if(e !== '' && e > 0){ km += gDist(L[i-1].g, x.g); mn += e; } });
+  var spd = km > 0.5 && mn > 0 ? mn / km : 3;  /* 每公里幾分鐘；沒資料用 3 分（約時速 20 公里） */
+  var sv = Math.round((cur - bestKm) * spd);
+  if(sv < 15) return null;
+  return { cur: L, best: best, save: sv, curMin: Math.round(cur * spd), bestMin: Math.round(bestKm * spd), est: !(km > 0.5 && mn > 0) };
+}
+function itRouteSig(L){ return L.map(function(x){ return x.id + ':' + (x.g ? x.g.id : ''); }).join(','); }
+function itRouteCard(t, day){
+  if(t._ro) return '';
+  var sg = itRouteSug(t, day); if(!sg) return '';
+  if(gOk()){ var L0 = itDayList(t, day); if(L0.some(function(x, i){ return i > 0 && itEff(L0, i).need; })) return ''; }  /* 自動分鐘還在算，等算完再提示 */
+  var key = 'rt_' + t.code + '_' + day + '_' + itRouteSig(sg.cur);
+  if(S.dismiss && S.dismiss[key]) return '';
+  return '<div class="rte"><div class="t">' + itIco('nav', 19) + '這天的順序有點繞路</div><div class="s">換個順序，交通約可少 ' + sg.save + ' 分鐘' + (sg.est ? '（用直線距離估算）' : '') + '</div><div class="bb"><button class="b3d sm" id="rtSee">看建議順序</button><button class="b3d w sm n" id="rtNo" data-rk="' + esc(key) + '">不用</button></div></div>';
+}
+function itRouteView(t, day){
+  var sg = itRouteSug(t, day); if(!sg){ toast('順序已經很順了'); renderItin(); return; }
+  var md = document.getElementById('moreModal'), b = document.getElementById('moreBody');
+  var li = function(A, mark){ return '<ol>' + A.map(function(x, i){ var mvd = mark && sg.cur[i] !== x, fx = gFixed(x, sg.cur.indexOf(x)); return '<li' + (mvd ? ' style="font-weight:800"' : '') + '>' + esc(x.name) + (fx ? '<small style="color:var(--tx3);font-weight:500"> 不動</small>' : mvd ? '<small style="color:var(--accTx);font-weight:700"> 換</small>' : '') + '</li>'; }).join('') + '</ol>'; };
+  b.innerHTML = '<div class="rt" style="font-size:20px;font-weight:800;margin-bottom:12px">建議順序（' + mdShort(day) + ' ' + wdOf(day) + '）</div>' +
+    '<div class="cmp"><div><h4>現在</h4>' + li(sg.cur) + '<div class="tot">交通約 ' + sg.curMin + ' 分</div></div><div class="new"><h4>建議</h4>' + li(sg.best, 1) + '<div class="tot">交通約 ' + sg.bestMin + ' 分</div></div></div>' +
+    '<div class="hint" style="margin-top:10px">第一站、有填幾點、有訂位、有集合時間、住宿的站不會動。換順序後交通分鐘會重新計算。</div>' +
+    '<button class="b3d" id="rtApply" style="margin-top:14px">套用建議順序</button><button class="rmx" id="rtX">先不要</button>';
+  var close = function(){ md.classList.remove('on'); };
+  md.onclick = function(ev){ if(ev.target === md) close(); };
+  md.classList.add('on');
+  document.getElementById('rtX').onclick = close;
+  document.getElementById('rtApply').onclick = function(){
+    var t2 = trip(), sg2 = itRouteSug(t2, day);
+    if(!sg2 || itRouteSig(sg2.cur) !== itRouteSig(sg.cur) || itRouteSig(sg2.best) !== itRouteSig(sg.best)){ close(); toast('這天的行程剛被改過，請再看一次建議'); renderItin(); return; }
+    var L = sg2.cur;
+    sg2.best.forEach(function(x, i){ var y = itById(t2, x.id); if(!y) return; var k = L.indexOf(y), pOld = k > 0 ? L[k-1].id : null, pNew = i > 0 ? sg2.best[i-1].id : null;
+      y.ord = i;  /* 整天重新編號，避免同值 */
+      if(pOld !== pNew && i > 0 && y.mins !== '') y.mins = '';
+      itTouch(y); });
+    itFixFirst(t2, day); close(); save();
+    toast('已換成建議順序，交通分鐘重新計算中');
+  };
+}
+/* 一段交通明顯比其他段長 */
+function itFar(L, i){
+  var mm = function(k){ var e = itEff(L, k).m; return e === '' ? 0 : Number(e); };
+  var v = mm(i); if(v < 45 || v >= 90) return false;
+  var o = []; L.forEach(function(y, k){ if(k && k !== i && mm(k)) o.push(mm(k)); });
+  if(!o.length) return v >= 60;
+  o.sort(function(a, b){ return a - b; }); var md = o[Math.floor(o.length / 2)];
+  return v >= Math.max(45, md * 2);
+}
+/* ---------- 加一站：打字跳店名 ---------- */
+function itPrevForForm(t){
+  if(_itEdit){ var cur = itById(t, _itEdit); if(cur && cur.date === _SF.date){ var A = itDayList(t, _SF.date), i = A.indexOf(cur); return i > 0 ? A[i-1] : null; } }
+  var L = itDayList(t, _SF.date).filter(function(y){ return y.id !== _itEdit; }), ym = hm2m(_SF.time);
+  if(ym == null) return L.length ? L[L.length - 1] : null;
+  var j = L.length; for(var k = 0; k < L.length; k++){ var zm = hm2m(L[k].time); if(zm != null && zm > ym){ j = k; break; } }
+  return j > 0 ? L[j-1] : null;
+}
+function itFormStartM(t){
+  var p = itPrevForForm(t), pm = null, L = itDayList(t, _SF.date), tm = itTimes(L);
+  if(p){ var i = L.indexOf(p); if(i >= 0) pm = tm[i].m; }
+  var st = hm2m(_SF.time);
+  if(st != null){ if(pm != null && (pm >= 1440 ? st < 720 : pm >= 1080 && st < 360)) st += 1440; return { m: st, est: false }; }
+  if(!p || pm == null || p.stay === '' || p.stay == null) return null;
+  return { m: pm + Number(p.stay) + (Number(_SF.mins) || 0), est: true };
+}
+function itGHrsHtml(t){
+  var g = _SF.g; if(!g) return '';
+  var h = '';
+  if(g.hrs){
+    var dow = dowOf(_SF.date);
+    h += '<div class="ghrs"><div class="gt">營業時間（Google）</div>' + [-1, 0, 1].map(function(k){ var d = (dow + k + 7) % 7; return '<div class="r' + (k === 0 ? ' on' : '') + '"><span>' + WD_NM[d] + (k === 0 ? '（這天）' : '') + '</span><span>' + gDayHrs(g.hrs, d).split('、').map(function(z){ return '<i>' + z + '</i>'; }).join('') + '</span></div>'; }).join('') + '</div>';
+    var fs = itFormStartM(t), s = gStatus(g, _SF.date, fs ? fs.m : null, _SF.stay, fs && fs.est);
+    if(s) h += '<div class="itx ' + (s.k === 'off' ? 'bad' : s.k) + '">' + itIco(s.k === 'ok' ? 'chk' : 'warn', 18) + '<span>' + esc(s.t) + '</span></div>';
+  } else h += '<div class="hint" style="margin-top:8px">Google 沒有這家的營業時間</div>';
+  return h;
+}
+function itAcNote(){
+  var t = trip(); if(t && t._demo) return '範例旅程不會查 Google 店名；自己的旅程打店名就會跳出建議';
+  if(itOff()) return '沒網路，連上網才會跳店名建議';
+  if(Date.now() < Math.max(_gDown, S.gDown || 0)) return 'Google 查詢暫停中，先自己填；稍後會自動恢復';
+  return '';
+}
+var _gAcLast = null, _gComp = false;
+function itAcShow(a){
+  var wrap = document.getElementById('sfAc'); if(!wrap) return;
+  if(!a || !a.length){ wrap.innerHTML = ''; return; }
+  wrap.innerHTML = '<div class="acl">' + a.map(function(s, i){ return '<button class="ai" data-aci="' + i + '"><b>' + esc(s.main) + '</b><small>' + esc(s.sub) + '</small></button>'; }).join('') + '<div class="gl">Google 地點</div></div>';
+  wrap.querySelectorAll('[data-aci]').forEach(function(el){ el.onmousedown = function(e){ e.preventDefault(); }; el.onclick = function(){ itAcPick(a[Number(el.dataset.aci)]); }; });
+}
+function itAcBind(box){
+  var inp = document.getElementById('sfName'), wrap = document.getElementById('sfAc'); if(!inp || !wrap) return;
+  var note = function(){ var n = document.getElementById('sfAcN'); if(n) n.textContent = itAcNote(); };
+  var run = function(){
+    clearTimeout(_gAcT); var q = inp.value.trim(), seq = ++_gAcSeq;
+    if(_gComp) return;
+    if(q.length < 2 || (_SF.g && q === _SF.name)){ itAcShow(null); return; }
+    if(!gOk()){ itAcShow(null); note(); return; }
+    if(_gAcLast && _gAcLast.q === q){ itAcShow(_gAcLast.a); return; }
+    _gAcT = setTimeout(function(){
+      var t = trip(), p = t ? itPrevForForm(t) : null;
+      gAutocomplete(q, p && p.g ? p.g : (_SF.g || null)).then(function(a){
+        note();
+        if(seq !== _gAcSeq || !document.getElementById('sfAc')) return;
+        _gAcLast = { q: q, a: a }; itAcShow(a);
+      });
+    }, 400);
+  };
+  inp.addEventListener('compositionstart', function(){ _gComp = true; clearTimeout(_gAcT); });
+  inp.addEventListener('compositionend', function(){ _gComp = false; run(); });
+  inp.addEventListener('input', function(e){ if(e.isComposing) return; run(); });
+  inp.addEventListener('focus', function(){ var q = inp.value.trim(); if(!_SF.g && _gAcLast && _gAcLast.q === q) itAcShow(_gAcLast.a); });
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing){ var f = wrap.querySelector('[data-aci]'); if(f){ e.preventDefault(); f.click(); } } });
+  inp.addEventListener('blur', function(){ setTimeout(function(){ itAcShow(null); }, 250); });
+}
+function itAcPick(s){
+  var wrap = document.getElementById('sfAc'); if(wrap) wrap.innerHTML = '<div class="hint" style="margin-top:8px">讀取店家資料中…</div>';
+  var keepF = window._itKeep; if(keepF) keepF();
+  var mySF = _SF;
+  gDetails(s.id).then(function(d){
+    if(_SF !== mySF) return;
+    var vs = document.getElementById('v-stop'); if(vs && vs.classList.contains('act') && window._itKeep) window._itKeep();
+    if(!d){ toast('抓不到這家的資料，先自己填'); _SF.name = s.main.slice(0, 40); renderStop(); return; }
+    var gf = _SF._gf || {}, own = function(k){ var v = String(_SF[k] || '').trim(); return v && v !== String(gf[k] || ''); };
+    var keptOwn = [];
+    _SF.name = (s.main || d.name).slice(0, 40);
+    if(!_SF._tman) _SF.type = gTypeOf(d.types);
+    var nloc = String(d.loc || '').slice(0, 60), nadr = String(d.laddr || d.addr || '').slice(0, 120);
+    if(own('loc') && _SF.loc !== nloc) keptOwn.push('當地名稱'); else _SF.loc = nloc;
+    if(own('addr') && _SF.addr !== nadr) keptOwn.push('地址'); else _SF.addr = nadr;
+    _SF.tel = String(d.tel || '').slice(0, 30);
+    _SF._gf = { loc: _SF.loc, addr: _SF.addr, tel: _SF.tel };
+    _SF.g = { id: d.id, nm: _SF.name, lat: Math.round(d.lat * 1e6) / 1e6, lng: Math.round(d.lng * 1e6) / 1e6, hrs: d.hrs, closed: d.closed || undefined };
+    toast(keptOwn.length ? '已帶入 Google 資料（你自己填的' + keptOwn.join('、') + '沒改）' : '已帶入 Google 資料');
+    if(!_SF.g.closed) delete _SF.g.closed;
+    if(_SF.ma && !(Number(_SF.mins) === Number(_SF.ma.m))) {} else if(_SF.ma){ _SF.mins = ''; _SF.ma = null; }
+    renderStop();
+    itFormLeg(true);
+  });
+}
+/* 表單：前一站與這站都有 Google 地點＋交通工具 → 自動算分鐘 */
+function itFormLeg(quiet, force){
+  var t = trip(); if(!t || !_SF) return;
+  var p = itPrevForForm(t), mode = _SF.mode;
+  if(!p || !p.g || !_SF.g || !G_MODE[mode]) return;
+  var auto = _SF.mins === '' || _SF.mins == null || (_SF.ma && Number(_SF.mins) === Number(_SF.ma.m));
+  if(!force && !auto) return;
+  if(!force && _SF.ma && _SF.ma.f === p.g.id && _SF.ma.t === _SF.g.id && _SF.ma.mode === mode && _SF.mins !== '') return;
+  if(!gOk()){ if(!quiet) toast(itOff() ? '現在沒有網路，連上後再按「自動算」' : (trip() && trip()._demo) ? '範例旅程不會查 Google' : 'Google 查詢暫時不能用'); return; }
+  var mySF = _SF, L = itDayList(t, _SF.date), tm = itTimes(L), i = L.indexOf(p);
+  var dep = i >= 0 && tm[i].m != null ? gDepAt(_SF.date, tm[i].m + (Number(p.stay) || 0)) : 0;
+  var b = document.getElementById('sfCalc'); if(b){ b.disabled = true; b.textContent = '計算中…'; }
+  if(force){ S.rtc = S.rtc || {}; delete S.rtc[gCKey(p.g, _SF.g, mode, _SF.date)]; delete _gNo[gCKey(p.g, _SF.g, mode, _SF.date)]; }
+  gRoute(p.g, _SF.g, mode, dep, _SF.date).then(function(m){
+    if(_SF !== mySF) return;
+    var vs = document.getElementById('v-stop'); if(vs && vs.classList.contains('act') && window._itKeep) window._itKeep();
+    if(m == null || m.m === -1){ if(!quiet || m) toast(m ? 'Google 算不出這段' + IT_MODES[mode][1] + '路線，請自己填分鐘' : '算不出來，請自己填分鐘'); renderStop(); return; }
+    _SF.mins = String(m.m); _SF.ma = { m: m.m, f: p.g.id, t: _SF.g.id, mode: mode }; if(m.est) _SF.ma.est = 1; delete _SF._mman;
+    renderStop();
+  });
+}
+
 /* ===== T1211-04 版本 3B：訂房匯入、給司機看、集合提醒、離線 ===== */
 var IT_PRE = [5, 10, 15, 30];
 function itOff(){ return typeof navigator.onLine === 'boolean' && !navigator.onLine; }
@@ -7291,4 +7714,4 @@ try{
 </body>
 </html>
 
-<!-- T1211-04 deploy -->
+<!-- T1211-05 deploy -->
