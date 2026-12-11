@@ -996,6 +996,52 @@ body.nonav #updBar{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 .itimg.big{max-height:none;cursor:zoom-out}
 .itcnt{font-size:13.5px;color:var(--tx2);margin-top:6px}
 @media (max-height:500px){.itfab{bottom:calc(70px + env(safe-area-inset-bottom));padding:10px 18px;font-size:17px}}
+.bkbtn{display:inline-flex;align-items:center;gap:5px;border:none;background:var(--accBg);color:var(--accTx);border-radius:999px;padding:9px 13px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;flex:0 0 auto;min-height:44px}
+.bkbtn.wide{display:flex;width:100%;justify-content:center;margin-top:12px;border-radius:14px}
+.bkta{min-height:130px;font-size:14.5px;line-height:1.45;resize:vertical}
+.bkf{display:block;margin-top:10px}
+.bkf>span{display:block;font-size:14.5px;color:var(--tx2);font-weight:800;margin-bottom:4px}
+.bkf>span i{font-style:normal;font-weight:400;margin-left:6px;font-size:13.5px}
+.bk2{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.bk2 input{min-width:0}
+@media (max-width:360px){.bk2{grid-template-columns:1fr}.itrow2{grid-template-columns:1fr}.bkbtn#itBk span{display:none}.bkbtn#itBk{padding:9px 12px}}
+.bkf input.miss{border-color:#E0765A;background:color-mix(in srgb,#E0765A 8%,var(--in))}
+.bkwarn{background:#FDECEC;color:#B3261E;border-radius:12px;padding:8px 11px;font-size:14.5px;font-weight:700;margin-top:8px}
+.bkwarn.am{background:var(--warnBg);color:var(--warnTx)}
+:root[data-theme="dark"] .bkwarn:not(.am){background:#4A1F1C;color:#FFB4AB}
+.itst em.itbkr,.itbkr{font-style:normal;background:#ECE6FA;color:#5B44A0;border-radius:7px;padding:1px 7px;margin-right:6px;font-size:13.5px;font-weight:800}
+:root[data-theme="dark"] .itst em.itbkr,:root[data-theme="dark"] .itbkr{background:#3A2F5C;color:#D8CCFF}
+.itacts{grid-template-columns:repeat(4,1fr);gap:6px}
+.itacts button{flex-direction:column;gap:3px;padding:9px 2px;font-size:13.5px;min-height:56px}
+.itacts button.n{background:var(--tx);color:var(--card)}
+.itacts button.dim,#sfMap.dim,.itnav.dim{opacity:.62;filter:grayscale(.6)}
+.itmeet{display:flex;align-items:center;gap:7px;min-height:44px;box-sizing:border-box;margin-top:10px;background:var(--accBg);color:var(--accTx);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:800;cursor:pointer}
+.itoff{display:flex;gap:10px;align-items:flex-start;background:var(--warnBg);color:var(--warnTx);border:1.5px solid #ECB744;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14.5px;line-height:1.45}
+.itoff b{display:block;font-size:15.5px}
+.itpre{display:flex;gap:8px;align-items:flex-start;background:var(--blueBg);color:var(--blueTx);border-radius:14px;padding:11px 12px;margin-bottom:12px;font-size:15px;line-height:1.5}
+.itpre button{border:none;background:transparent;color:inherit;font-size:18px;min-width:44px;min-height:44px;margin:-8px -6px -8px 0;cursor:pointer}
+.itin .itmeetcd{background:#fff;color:#2A2420;border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:0 4px 0 rgba(0,0,0,.12);cursor:pointer}
+.itmeetcd .mc1{font-size:15px;font-weight:900;color:#B4441E}
+.itmeetcd .mc2{font-size:19px;font-weight:900;margin-top:2px}
+.itmeetcd .mc3{font-size:14.5px;color:#6B6058}
+:root[data-theme="dark"] .itin .itmeetcd{background:#E9F5EE}
+#toast{z-index:200}
+#drvOv{display:none;position:fixed;inset:0;background:#fff;color:#111;z-index:9999;overflow:hidden}
+#drvOv .drvin{position:absolute;left:0;top:0;display:flex;gap:24px;padding:22px 26px;box-sizing:border-box;background:#fff}
+#drvOv.rot .drvin{transform:rotate(90deg) translateY(-100%);transform-origin:top left}
+#drvOv .drvl{flex:1;min-width:0;display:flex;flex-direction:column;padding-bottom:58px}
+#drvOv .drvtx{flex:1;min-height:0;overflow:hidden}
+#drvOv .drvx{position:absolute;right:14px;top:12px;width:52px;height:52px;border-radius:50%;border:none;background:#EEE;color:#333;font-size:24px;font-weight:800;cursor:pointer;z-index:2}
+#drvOv .drvbig{position:absolute;left:24px;bottom:14px;border:none;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:800;background:#FBE9E1;color:#B4441E;cursor:pointer;font-family:inherit;min-height:46px}
+#drvOv .drvh{font-size:17px;color:#777;font-weight:800;padding-right:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drvOv .drvn{font-weight:900;line-height:1.15;margin-top:8px;word-break:break-all}
+#drvOv .drva{font-weight:800;line-height:1.3;margin-top:10px;word-break:break-all}
+#drvOv .drvt{font-size:22px;font-weight:700;margin-top:8px;color:#333}
+#drvOv .drvb{margin-top:auto;display:flex;gap:10px;padding-top:12px}
+#drvOv .drvb button{border:none;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:800;background:#FBE9E1;color:#B4441E;cursor:pointer;font-family:inherit;min-height:46px}
+#drvOv .drvb button.x{background:#EEE;color:#333}
+#drvOv .drvq{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;color:#444;padding-top:40px}
+#drvOv canvas{border:1px solid #ddd;border-radius:10px}
 </style>
 </head>
 <body>
@@ -1274,8 +1320,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 79;
-var VER = 'T1211-03';
+var CODE_VERSION = 80;
+var VER = 'T1211-04';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1327,7 +1373,10 @@ var HELPQA = [
  {pin:1, q:'💳 帳單補正是什麼？（必讀）', a:'刷卡匯率預設抓「近3日最高值」先多估（請款有延遲、實際常更高）。收到信用卡帳單後：帳本點開那筆 → 最下方「帳單補正」→ 輸入帳單實際金額。未結清＝直接修正；已結清＝自動加一筆差額帳，不動已對完的帳。', k:'補正 帳單 匯率 差額 刷卡 請款 必讀'},
  {pin:1, q:'匯率來源怎麼選？', a:'記一筆 →「更多選項」→「進階：匯率來源」。「近3日最高值」＝預設，刷卡保守估；「當日均價」＝付現金用；「手動」＝自己輸入（改匯率數字會自動切手動）。', k:'匯率 來源 最高 均價 手動 三日'},
  {q:'行程怎麼排？', a:'這趟首頁「行程」卡 → 上方選第幾天 → 右下「加一站」。填地點名稱、類型、幾點、待多久、從上一站怎麼過來（走路、大眾運輸、開車、計程車＋大約幾分鐘）。幾點沒填會用上一站時間＋停留＋交通自動推算，標「預估」。每站「⋯」可往前、往後移、移到別天、刪除。', k:'行程 景點 餐廳 住宿 排 加一站 交通 時間'},
- {q:'導航、停車場、訂位怎麼用？', a:'行程每站下方：「導航」用地點名稱開 Google 地圖；「停車場」開 Google 地圖找附近停車場；「記一筆」直接帶站名、日期、分類記帳，帳本那筆會標「行程第 N 天」。修改那站打開「已訂位」可記時間、人數、訂位代號和一張截圖，同行夥伴都看得到。', k:'導航 地圖 停車 訂位 截圖 記一筆 行程'},
+ {q:'訂好的飯店怎麼放進行程？', a:'行程頁右上「匯入訂房」，把訂房確認信整封貼上去，會自動抓飯店名、地址、入住和退房日期時間、訂房代號、電話，核對後按「加進行程」，入住日、退房日各加一站。同一個訂房代號再貼一次會更新，不會重複。', k:'訂房 飯店 匯入 確認信 Booking Agoda 入住 退房'},
+ {q:'怎麼給計程車司機看地址？', a:'每站可填「當地名稱」「當地地址」（例如日文），站卡按「給司機看」會全螢幕橫放大字＋地圖 QR，司機掃了就能導航。沒網路也能開。', k:'司機 計程車 地址 大字 QR 當地 日文'},
+ {q:'集合時間怎麼提醒大家？', a:'加一站或修改時打開「集合」填時間、地點、提前幾分鐘提醒，再按「加到手機行事曆」，由手機行事曆響鈴。集合時間會同步給大家，但行事曆要每個人在自己手機按一次。旅程中，集合前一小時首頁會顯示倒數。', k:'集合 提醒 行事曆 鬧鐘 倒數'},
+ {q:'導航、停車場、訂位怎麼用？', a:'行程每站下方：「導航」用地點名稱開 Google 地圖；「給司機看」全螢幕大字給計程車司機；「停車場」開 Google 地圖找附近停車場；「記一筆」直接帶站名、日期、分類記帳，帳本那筆會標「行程第 N 天」。修改那站打開「已訂位」可記時間、人數、訂位代號和一張截圖，同行夥伴都看得到。', k:'導航 地圖 停車 訂位 截圖 記一筆 行程'},
  {q:'怎麼開始用？', a:'第一層按「＋ 新增旅程」→ 加全部成員（含自己）→ 在「成員」頁的「我是誰」點自己 → 回這趟首頁按「＋ 記一筆」。', k:'開始 建立 新手 成員'},
  {q:'誤建了旅程，怎麼刪除？', a:'這趟首頁右上齒輪 →「旅程設定」格子 → 最下方。空旅程直接刪；有帳目分「移除」（只清這支手機，旅伴不受影響）與「整團刪除」（連雲端刪、輸名稱確認、無法復原）。', k:'刪除 移除 取消 誤按 誤建 退出'},
  {q:'成員要包含自己嗎？', a:'要。分攤、付款人、結算都從成員名單選，自己也要在內。', k:'自己 成員 名單'},
@@ -1352,7 +1401,7 @@ var HELPQA = [
  {q:'怎麼備份？換手機怎麼辦？', a:'齒輪 →「備份匯出」格子：「匯出備份」存檔（含私人帳），新手機用「還原備份」。私人帳只存本機，換機前務必備份！', k:'備份 還原 換手機 匯出 csv'},
  {q:'旅伴怎麼加入？', a:'旅伴開同一個網址 → 第一層「用代碼加入」→ 輸入 6 碼代碼即可共編。也可以用下一題的「邀請朋友」QR。'},
  {q:'怎麼用 QR 邀請朋友？', a:'這趟首頁「同行夥伴」卡或齒輪頁按「邀請朋友」，朋友用手機相機掃 QR、或按「傳給朋友」用 LINE 傳連結，免註冊直接加入。', k:'邀請 QR 掃描 LINE 連結 朋友 加入', k:'加入 代碼 旅伴 同步 分享'},
- {q:'離線可以用嗎？', a:'可以，資料存本機、回網自動同步；加到主畫面就像 App。', k:'離線 斷網 pwa 主畫面'},
+ {q:'離線可以用嗎？出國沒網路呢？', a:'可以。資料都存在手機裡，行程、給司機看、訂房截圖、記帳都能用，頁面上方會顯示「離線中・最後同步時間」，連上網會自動同步。導航、停車場、地圖查需要網路。出發前在有網路的地方打開一次 App。加到主畫面就像 App。', k:'離線 斷網 沒網路 出國 同步 漫遊 pwa 主畫面'},
  {q:'「我是誰」怎麼變更？', a:'齒輪 →「成員」→ 下方「我是誰」按「變更」，點自己的名字並確認。', k:'我是誰 鎖定 變更 誤觸'},
  {q:'常用項目怎麼管理？', a:'點常用項目帶入；「編輯」裡 ✕ 刪除、➕ 把最近記過的收藏成常用。', k:'常用 模板 收藏 編輯'},
  {q:'怎麼快速轉帳給別人？', a:'結算 →「我的」→「轉給誰」按「複製帳號」→ 貼網銀 → 轉完按「我轉好了」。', k:'轉帳 帳號 複製 網銀 待付'},
@@ -1396,7 +1445,8 @@ function pushCloud(){
     try{ var _sz = new Blob([JSON.stringify(t)]).size; if(_sz > 950000){ _pendSync = false; renderSync(); toast('這趟資料太大（' + Math.round(_sz / 1024) + 'KB），無法同步，請到行程拿掉幾張訂位截圖'); return; } }catch(x){}
     var p = window._cloud.save(t.code, t);
     var done = function(){ _pendSync = false; renderSync(); };
-    if(p && p.then) p.then(done, done); else done();
+    var _sc = t.code;
+    if(p && p.then) p.then(function(ok){ if(ok !== false) lsyncMark(_sc); done(); }, done); else done();
   }, 800);
 }
 function trip(){
@@ -1875,6 +1925,7 @@ function applyChrome(v){
 }
 function go(v){
   try{ startListen(); }catch(x){}
+  try{ itDriverClose(); }catch(x){}
   var cur = document.querySelector('section.act'), curV = cur ? cur.id.slice(2) : '';
   if(v === 'help'){
     if(cur && cur.id !== 'v-help') _helpFrom = curV;
@@ -5717,7 +5768,7 @@ function startListen(){
     if(!x || x._demo || x.archived || (x.endDate && x.endDate < td) || (S.nuked && S.nuked[c])) C.stop(c); }); }
   if(t && !t._demo) C.listen(t.code, applyRemote);
 }
-function applyRemote(code, remote){
+function applyRemote(code, remote, fromCache){
   if(!remote) return;
   if(remote.__del){
     if(S.trips[code]) nukeTrip(code, false, true);
@@ -5726,6 +5777,7 @@ function applyRemote(code, remote){
   }
   if(S.nuked && S.nuked[code]) return;
   var local = S.trips[code];
+  try{ if(!fromCache) lsyncMark(code); }catch(x){}
   if(!local){ S.trips[code] = remote; }
   else {
     local.mt = local.mt || {};
@@ -5985,6 +6037,7 @@ function renderHome(){
     '<button class="sqbtn" id="hmGear" aria-label="設定">' + GEAR + '</button></div>';
   /* 行程卡（T1211-03） */
   if(t.archived) h += '<div class="arcbar"><span>這趟已封存（已結束）</span><button class="b3d w sm" id="hmUnarc">還原</button></div>';
+  h += offBarHtml(t) + preTripHtml(t);
   h += itHomeCard(t);
   /* 記帳卡（收據） */
   var _lp = homePer(t), total = 0;
@@ -6045,6 +6098,8 @@ function renderHome(){
   document.getElementById('hmAdd').onclick = goAdd;
   var sm = document.getElementById('hmSetMe'); if(sm) sm.onclick = setMeHint;
   itBindHome(box, t);
+  var _px = document.getElementById('hmPreX'); if(_px) _px.onclick = function(){ S.dismiss = S.dismiss || {}; S.dismiss['pre_' + t.code] = true; saveLocal(); renderHome(); };
+  itMeetTick();
   box.querySelectorAll('.rlast[data-eid]').forEach(function(el){ el.onclick = function(){ editExpense(el.dataset.eid); }; });
   document.getElementById('hmMem').onclick = function(){ goSet('mem'); };
   document.getElementById('hmFund').onclick = function(){ goSet('fund'); };
@@ -6153,6 +6208,7 @@ function itHomeCard(t){
   var dl = itDayList(t, day), tm = itTimes(dl);
   var h = '<div class="itin" id="hmItin"><div class="ih"><span class="it">行程</span><span class="ip">' + (all.length ? '全部 ›' : '排行程 ›') + '</span></div>' +
     '<div class="isub">' + lab + (dl.length ? '・' + dl.length + ' 站' : '') + '</div>';
+  if(cd && cd.state === 'during' && !t._demo) h += itMeetCd(t, dl);
   if(!all.length){
     return h + '<div class="isoon" id="hmItAdd">＋ 開始排行程</div></div>';
   }
@@ -6178,20 +6234,20 @@ function itHomeCard(t){
     var _cuH = cu >= 0 ? '<div class="inx">現在：' + esc(dl[cu].name) + (dl[cu].stay !== '' && dl[cu].stay != null && tm[cu].m != null ? '（到 ' + m2hm(tm[cu].m + Number(dl[cu].stay)) + '）' : '') + '</div>' : '';
     h += '<div class="itnext" data-itgo="' + x.id + '"><div style="flex:1;min-width:0"><div class="inl">' + (cu === -2 ? '現在' : nx === 0 && !(cd && cd.state === 'during') ? '第一站' : '下一站') + (tm[nx].hm ? ' ' + tm[nx].hm + (tm[nx].est ? '（預估）' : '') : '') + '</div>' +
       '<div class="inn">' + esc(x.name) + '</div>' + (mv && cu !== -2 ? '<div class="inm">' + mv + '</div>' : '') + _cuH + '</div>' +
-      '<button class="b3d sm itnav" data-itnav="' + x.id + '">' + itIco('nav', 18) + '導航</button></div>';
+      '<button class="b3d sm itnav' + (itOff() ? ' dim' : '') + '" data-itnav="' + x.id + '">' + itIco('nav', 18) + '導航</button></div>';
   } else {
     var _bf = !(cd && cd.state === 'during');
     h += '<div class="itnext"' + (dl.length ? '' : ' id="hmItAdd"') + '><div class="inn" style="font-size:16px;flex:1">' + (dl.length ? '今天的行程都走完了' : (_bf ? (t.startDate ? '第 1 天還沒排' : '這天還沒排') : '今天沒有排行程')) + '</div>' + (dl.length ? '' : '<span style="color:var(--g2);font-weight:800">＋ 加一站</span>') + '</div>';
   }
   var rs = dl.filter(function(x){ return x.rsv && x.rsv.on; });
-  if(rs.length) h += '<div class="itrs">' + rs.slice(0, 2).map(function(x){ return '<span>' + itIco('chk', 15) + esc(Array.from(String(x.name)).length > 8 ? Array.from(String(x.name)).slice(0, 8).join('') + '…' : x.name) + ' ' + esc(x.rsv.time || '') + ' 已訂位</span>'; }).join('') + '</div>';
+  if(rs.length) h += '<div class="itrs">' + rs.slice(0, 2).map(function(x){ return '<span>' + itIco('chk', 15) + esc(Array.from(String(x.name)).length > 8 ? Array.from(String(x.name)).slice(0, 8).join('') + '…' : x.name) + ' ' + esc(x.rsv.time || '') + (x.bk ? ' 已訂房' : ' 已訂位') + '</span>'; }).join('') + '</div>';
   return h + '</div>';
 }
 function itBindHome(box, t){
   var c = document.getElementById('hmItin'); if(!c) return;
   c.onclick = function(){ goItin(null); };
   var a = document.getElementById('hmItAdd'); if(a) a.onclick = function(ev){ ev.stopPropagation(); var cd = tripCD(t); goStop(null, cd && cd.state === 'during' ? todayISO() : (t.startDate || null)); };
-  box.querySelectorAll('[data-itnav]').forEach(function(el){ el.onclick = function(ev){ ev.stopPropagation(); var x = itById(t, el.dataset.itnav); if(x) itNav(x); }; });
+  box.querySelectorAll('[data-itnav]').forEach(function(el){ el.onclick = function(ev){ ev.stopPropagation(); var x = itById(t, el.dataset.itnav); if(x) itNeedNet(itNav)(x); }; });
   box.querySelectorAll('[data-itgo]').forEach(function(el){ el.onclick = function(ev){ ev.stopPropagation(); var x = itById(t, el.dataset.itgo); if(x) goItin(x.date, x.id); }; });
 }
 /* 行程頁 */
@@ -6212,50 +6268,56 @@ function renderItin(){
   var t = trip(), box = document.getElementById('itinBox'); if(!t || !box) return;
   var days = itDays(t), day = itPickDay(t); _itDay = day;
   var h = '<div class="hmtop"><button class="sqbtn" id="itBack" aria-label="回旅程首頁">' + BACK + '</button>' +
-    '<div style="flex:1;min-width:0"><div class="hn">行程</div><div class="hs">' + esc(t.name) + (t.startDate ? '・' + (tripCD(t).total || 1) + ' 天' : '') + '</div></div></div>';
+    '<div style="flex:1;min-width:0"><div class="hn">行程</div><div class="hs">' + esc(t.name) + (t.startDate ? '・' + (tripCD(t).total || 1) + ' 天' : '') + '</div></div>' +
+    '<button class="bkbtn" id="itBk" aria-label="匯入訂房">' + itIco('stay', 18) + '<span>匯入訂房</span></button></div>';
+  h += offBarHtml(t);
   if(!t.startDate) h += '<div class="ithint">還沒設定旅程日期，先用今天排。<b id="itSetDate">去設定日期 ›</b></div>';
   h += '<div class="itdays" id="itDays">' + days.map(function(d){
     var n = itDayN(t, d), c = itDayList(t, d).length;
     return '<button class="itdy' + (d === day ? ' on' : '') + (t.startDate && !itDayN(t, d) ? ' out' : '') + '" data-itd="' + d + '"><b>' + mdShort(d) + ' ' + wdOf(d) + '</b><span>' + (n || (!t.startDate ? wdOf(d) : d < t.startDate ? '出發前' : '回程後')) + '</span>' + (c ? '<i>' + c + ' 站</i>' : '<i>&nbsp;</i>') + '</button>';
   }).join('') + '</div>';
   var dl = itDayList(t, day), tm = itTimes(dl);
-  var lg = legOf(t, day);
+  var lg = legOf(t, day), _off = itOff();
   h += '<div class="itdh">' + itDayLab(t, day) + (lg && lg.name ? '・' + esc(lg.name) : '') + '</div>';
   if(t.startDate && !itDayN(t, day) && dl.length){
     var _tgt = day < t.startDate ? t.startDate : (t.endDate || t.startDate);
     h += '<div class="ithint">這天不在旅程日期內（' + dRange(t) + '）。<b id="itMoveIn">把這 ' + dl.length + ' 站移到' + itDayLab(t, _tgt) + ' ›</b></div>';
   }
   if(!dl.length){
-    h += '<div class="itempty">' + itBox('spot', 64) + '<div style="font-size:17px;font-weight:700;margin-top:10px">這天還沒有行程</div><div style="color:var(--tx2);margin-top:4px;font-size:15.5px">景點、餐廳、住宿都可以排</div><button class="b3d" id="itAdd0">＋ 加第一站</button></div>';
+    h += '<div class="itempty">' + itBox('spot', 64) + '<div style="font-size:17px;font-weight:700;margin-top:10px">這天還沒有行程</div><div style="color:var(--tx2);margin-top:4px;font-size:15.5px">景點、餐廳、住宿都可以排</div><button class="b3d" id="itAdd0">＋ 加第一站</button><button class="bkbtn wide" id="itBk0">' + itIco('stay', 18) + '有訂房確認信？貼上來匯入</button></div>';
   }
   dl.forEach(function(x, i){
     if(i > 0){
       var mv = x.mode ? '<span class="itmvc">' + itIco(x.mode, 16) + IT_MODES[x.mode][1] + (x.mins ? ' ' + x.mins + ' 分' : '') + '</span>' : '<span class="itmvc off">怎麼過去？點這裡填 ›</span>';
       h += '<div class="itmv" data-itmv="' + x.id + '">' + mv + '</div>';
     }
-    var tl = tm[i].hm ? (tm[i].hm + (x.stay && tm[i].m != null ? '～' + m2hmD(tm[i].m + Number(x.stay)).replace(/^隔天 /, tm[i].m >= 1440 ? '' : '隔天 ') : '') + (tm[i].est ? '<em>預估</em>' : '') + (tm[i].early ? '<span class="itwarn">比上一站早</span>' : '')) : '<span class="itnull">時間未定' + (i > 0 && (dl[i-1].stay === '' || dl[i-1].stay == null) && tm[i-1].m != null ? '（上一站沒填待多久）' : '') + '</span>';
+    var _bkr = x.bkr === 'in' ? '<em class="itbkr">入住</em>' : x.bkr === 'out' ? '<em class="itbkr">退房</em>' : '';
+    var tl = _bkr + (tm[i].hm ? (tm[i].hm + (x.stay && tm[i].m != null ? '～' + m2hmD(tm[i].m + Number(x.stay)).replace(/^隔天 /, tm[i].m >= 1440 ? '' : '隔天 ') : '') + (tm[i].est ? '<em>預估</em>' : '') + (tm[i].early ? '<span class="itwarn">比上一站早</span>' : '')) : '<span class="itnull">時間未定' + (i > 0 && (dl[i-1].stay === '' || dl[i-1].stay == null) && tm[i-1].m != null ? '（上一站沒填待多久）' : '') + '</span>');
     var sp = itSpent(t, x.id);
     h += '<div class="itstop' + (_itFlash === x.id ? ' flash' : '') + '" data-its="' + x.id + '">' +
       '<div class="itsh">' + itBox(x.type) + '<div style="flex:1;min-width:0"><div class="itst">' + tl + '</div><div class="itsn">' + esc(x.name) + '</div></div>' +
       '<button class="itmore" data-itm="' + x.id + '" aria-label="更多">' + itIco('more', 22) + '</button></div>' +
       (x.note ? '<div class="itnote">' + esc(x.note) + '</div>' : '') +
-      (x.rsv && x.rsv.on ? '<div class="itrsv" data-itr="' + x.id + '">' + itIco('chk', 17) + '<span>已訂位' + (x.rsv.time ? ' ' + esc(x.rsv.time) : '') + (x.rsv.ppl ? '・' + esc(x.rsv.ppl) + ' 位' : '') + (x.rsv.code ? '・代號 ' + esc(x.rsv.code) : '') + (x.rsv.img ? '・有截圖' : '') + '</span><span style="margin-left:auto">›</span></div>' : '') +
+      (x.rsv && x.rsv.on ? '<div class="itrsv" data-itr="' + x.id + '">' + itIco('chk', 17) + '<span>' + (x.bk ? '已訂房' : '已訂位') + (x.rsv.time && !x.bk ? ' ' + esc(x.rsv.time) : '') + (x.rsv.ppl ? '・' + esc(x.rsv.ppl) + ' 位' : '') + (x.rsv.code ? '・代號 ' + esc(x.rsv.code) : '') + (x.rsv.img ? '・有截圖' : '') + '</span><span style="margin-left:auto">›</span></div>' : '') +
+      (itMeetOn(x) ? '<div class="itmeet" data-itmt="' + x.id + '">' + itIco('pin', 17) + '<span>' + esc(itMeetLab(x)) + '</span><span style="margin-left:auto">›</span></div>' : '') +
       (sp ? '<div class="itsp" data-itsp="' + x.id + '"><span>已記 ' + sp.n + ' 筆</span><b>' + bigMoney(sp.cur, sp.sum) + '</b></div>' : '') +
-      '<div class="itacts"><button data-itn="' + x.id + '">' + itIco('nav', 18) + '導航</button><button data-itp="' + x.id + '">' + itIco('park', 18) + '停車場</button><button class="o" data-ita="' + x.id + '">' + itIco('plus', 18) + '記一筆</button></div></div>';
+      '<div class="itacts"><button' + (_off ? ' class="dim"' : '') + ' data-itn="' + x.id + '">' + itIco('nav', 18) + '導航</button><button' + (_off ? ' class="dim"' : '') + ' data-itp="' + x.id + '">' + itIco('park', 18) + '停車場</button><button class="n" data-itdr="' + x.id + '">' + itIco('car', 18) + '給司機看</button><button class="o" data-ita="' + x.id + '">' + itIco('plus', 18) + '記一筆</button></div></div>';
   });
   h += '<div style="height:150px"></div><button class="b3d itfab" id="itAdd">' + itIco('plus', 22, '#fff') + '加一站</button>';
   box.innerHTML = h;
   document.getElementById('itBack').onclick = function(){ go('home'); };
   var sd = document.getElementById('itSetDate'); if(sd) sd.onclick = function(){ goSet('set'); };
   document.getElementById('itAdd').onclick = function(){ goStop(null, day); };
+  document.getElementById('itBk').onclick = openBk;
   var _mi = document.getElementById('itMoveIn'); if(_mi) _mi.onclick = function(){ var _tg = day < t.startDate ? t.startDate : (t.endDate || t.startDate); var L = itDayList(t, day); L.forEach(function(y){ y.date = _tg; itPlace(t, y); itTouch(y); }); itFixFirst(t, _tg); _itDay = _tg; save(); toast('已移 ' + L.length + ' 站到' + itDayLab(t, _tg)); };
   var _a0 = document.getElementById('itAdd0'); if(_a0) _a0.onclick = function(){ goStop(null, day); };
+  var _b0 = document.getElementById('itBk0'); if(_b0) _b0.onclick = openBk;
   var _hw = document.getElementById('hdWrap'), _dd0 = document.getElementById('itDays'); if(_dd0) _dd0.style.top = ((_hw && _hw.offsetHeight) || 0) + 'px';
   box.querySelectorAll('[data-itd]').forEach(function(el){ el.onclick = function(){ _itDay = el.dataset.itd; _itFlash = null; renderItin(); }; });
   box.querySelectorAll('[data-its]').forEach(function(el){ el.onclick = function(){ goStop(el.dataset.its); }; });
   box.querySelectorAll('[data-itmv]').forEach(function(el){ el.style.cursor = 'pointer'; el.onclick = function(){ goStop(el.dataset.itmv); }; });
   var on = function(sel, fn){ box.querySelectorAll('[' + sel + ']').forEach(function(el){ el.onclick = function(ev){ ev.stopPropagation(); var x = itById(t, el.getAttribute(sel)); if(x) fn(x); }; }); };
-  on('data-itn', itNav); on('data-itp', itPark);
+  on('data-itn', itNeedNet(itNav)); on('data-itp', itNeedNet(itPark)); on('data-itdr', itDriver); on('data-itmt', itMeetView);
   on('data-ita', function(x){ goAddFromStop(x.id); });
   on('data-itm', itMenu); on('data-itr', itRsvView);
   on('data-itsp', function(x){ _ledJump = null; _ledIt = x.id; go('ledger'); });
@@ -6311,9 +6373,10 @@ function itNextOrd(t, date){ var m = -1; itDayList(t, date).forEach(function(y){
 function itRsvView(x){
   var md = document.getElementById('moreModal'), b = document.getElementById('moreBody'), r = x.rsv || {};
   var row = function(k, v){ return v ? '<div class="itrv"><span>' + k + '</span><b>' + esc(v) + '</b></div>' : ''; };
-  b.innerHTML = '<div class="rmh">' + itBox(x.type, 48) + '<div class="rm1"><div class="rt">' + esc(x.name) + '</div><div class="rs">已訂位</div></div></div>' +
-    '<div style="margin-top:12px">' + row('訂位時間', r.time) + row('人數', r.ppl ? r.ppl + ' 位' : '') + row('訂位代號', r.code) + '</div>' +
-    (r.code ? '<button class="b3d w sm" id="irCopy" style="margin-top:10px">複製訂位代號</button>' : '') +
+  b.innerHTML = '<div class="rmh">' + itBox(x.type, 48) + '<div class="rm1"><div class="rt">' + esc(x.name) + '</div><div class="rs">' + (x.bk ? '已訂房' : '已訂位') + '</div></div></div>' +
+    '<div style="margin-top:12px">' + (x.bk ? row(x.bkr === 'out' ? '退房時間' : '入住時間', r.time) : row('訂位時間', r.time)) + row('人數', r.ppl ? r.ppl + ' 位' : '') + row(x.bk ? '訂房代號' : '訂位代號', r.code) + row('地址', x.addr) +
+    (x.tel ? '<div class="itrv"><span>電話</span><b><a href="tel:' + esc(String(x.tel).replace(/[^\d+]/g, '')) + '" style="color:var(--accTx)">' + esc(x.tel) + '</a></b></div>' : '') + '</div>' +
+    (r.code ? '<button class="b3d w sm" id="irCopy" style="margin-top:10px">複製' + (x.bk ? '訂房' : '訂位') + '代號</button>' : '') +
     (r.img ? '<img src="' + r.img + '" class="itimg" alt="訂位截圖">' : '<div class="hint" style="margin:10px 0">沒有截圖</div>') +
     '<button class="rmx" id="irX">關閉</button>';
   var close = function(){ md.classList.remove('on'); };
@@ -6329,8 +6392,10 @@ function goStop(id, date){
   var x = id ? itById(t, id) : null;
   _itEdit = x ? x.id : null;
   _SF0 = x ? JSON.parse(JSON.stringify(x)) : null; _itBusy = false;
-  _SF = x ? JSON.parse(JSON.stringify(x)) : { name:'', type:'spot', date: date || itPickDay(t), time:'', stay:'', mode:'', mins:'', note:'', rsv:{ on:false, time:'', ppl:'', code:'', img:'' } };
+  _SF = x ? JSON.parse(JSON.stringify(x)) : { name:'', type:'spot', date: date || itPickDay(t), time:'', stay:'', mode:'', mins:'', note:'', loc:'', addr:'', _nid: uid(), rsv:{ on:false, time:'', ppl:'', code:'', img:'' }, meet:{ on:false, time:'', pre:15, place:'' } };
   if(!_SF.rsv) _SF.rsv = { on:false, time:'', ppl:'', code:'', img:'' };
+  if(!_SF.meet) _SF.meet = { on:false, time:'', pre:15, place:'' };
+  if(_SF.loc == null) _SF.loc = ''; if(_SF.addr == null) _SF.addr = '';
   go('stop');
 }
 function renderStop(){
@@ -6342,9 +6407,13 @@ function renderStop(){
   var isFirst = cur && cur.date === _SF.date ? itDayList(t, _SF.date).indexOf(cur) === 0 : dl.length === 0;
   var seg = function(key, map, val, ico){ return '<div class="itseg">' + Object.keys(map).map(function(k){ return '<button data-' + key + '="' + k + '" class="' + (val === k ? 'on' : '') + '">' + itIco(ico ? k : k, 24) + '<span>' + map[k][0] + '</span></button>'; }).join('') + '</div>'; };
   var r = _SF.rsv;
-  var h = '<div class="addhd"><button class="ax" id="stX" aria-label="返回"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="at">' + (_itEdit ? '修改這站' : '加一站') + '</span><span style="width:46px"></span></div>' +
-    '<div class="card itfc"><div class="lbl">地點名稱</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="例：淺草寺" value="' + esc(_SF.name) + '"><button id="sfMap">' + itIco('pin', 16) + '地圖查</button></div>' +
-    '<div class="lbl" style="margin-top:12px">類型</div>' + seg('sft', IT_TYPES, _SF.type, 1) + '</div>' +
+  var h = '<div class="addhd"><button class="ax" id="stX" aria-label="返回"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="at">' + (_itEdit ? '修改這站' : '加一站') + '</span><span style="width:46px"></span></div><div id="sfOff">' + offBarHtml(t) + '</div>' +
+    '<div class="card itfc"><div class="lbl">地點名稱</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="例：淺草寺" value="' + esc(_SF.name) + '"><button id="sfMap"' + (itOff() ? ' class="dim"' : '') + '>' + itIco('pin', 16) + '地圖查</button></div>' +
+    '<div class="lbl" style="margin-top:12px">類型</div>' + seg('sft', IT_TYPES, _SF.type, 1) +
+    (_SF.type === 'stay' && !_itEdit ? '<button class="bkbtn wide" id="sfBk">' + itIco('stay', 18) + '有訂房確認信？貼上來自動填</button>' : '') +
+    '<div class="lbl" style="margin-top:12px">當地名稱<span class="lbls">選填</span></div><input id="sfLoc" class="itin2" maxlength="60" placeholder="例：東京タワー" value="' + esc(_SF.loc) + '">' +
+    '<div class="lbl" style="margin-top:10px">當地地址<span class="lbls">選填</span></div><input id="sfAddr" class="itin2" maxlength="120" placeholder="可貼上當地文字的地址" value="' + esc(_SF.addr) + '">' +
+    '<div class="hint" style="margin-top:6px">給司機看、計程車、問路用；沒填就顯示地點名稱</div></div>' +
     '<div class="card itfc"><div class="lbl">哪一天</div>' + (t.startDate ? '<select id="sfDate" class="itsel">' + days.map(function(d){ return '<option value="' + d + '"' + (d === _SF.date ? ' selected' : '') + '>' + itDayLab(t, d) + '</option>'; }).join('') + '</select>' : '<input type="date" id="sfDate" class="itin2" value="' + esc(_SF.date) + '"><div class="hint" style="margin-top:6px">還沒設定旅程日期，可以先自己選日期。<b id="sfSetD" style="color:var(--accTx);cursor:pointer">去設定旅程日期 ›</b></div>') +
     '<div class="itrow2" style="margin-top:12px"><div><div class="lbl">幾點<span class="lbls">選填</span></div><input id="sfTime" type="time" class="itin2" value="' + esc(_SF.time) + '"></div>' +
     '<div><div class="lbl">待多久<span class="lbls">分鐘</span></div><input id="sfStay" type="text" inputmode="numeric" class="itin2" placeholder="例：90" value="' + esc(_SF.stay) + '"></div></div>' +
@@ -6356,6 +6425,12 @@ function renderStop(){
       '<div class="lbl" style="margin-top:10px">訂位代號</div><input id="sfRC" class="itin2" maxlength="30" placeholder="例：K7Q2" value="' + esc(r.code) + '">' +
       (r.img ? '<div class="itshot has"><img src="' + r.img + '" alt="訂位截圖"><button id="sfImgDel">拿掉截圖</button></div>' : '<label class="itshot">' + itIco('cam', 22) + '加訂位截圖<input type="file" accept="image/*" id="sfImg" style="display:none"></label>') +
       (_itBusy ? '<div class="hint" style="margin-top:6px;color:var(--acc)">截圖處理中…</div>' : '') + '<div class="itcnt">截圖會壓縮後同步給同行夥伴，每站 1 張；這趟已用 ' + itImgCount(t, _itEdit) + (r.img ? '＋1' : '') + ' 張，整趟約可放 ' + IT_IMG_N + ' 張</div>' : '') + '</div>' +
+    (function(){ var mt = _SF.meet;
+      return '<div class="card itfc"><label class="itsw"><b>集合</b><input type="checkbox" id="sfMeet"' + (mt.on ? ' checked' : '') + '><span class="swk"></span></label>' +
+      (mt.on ? '<div class="itrow2" style="margin-top:10px"><div><div class="lbl">集合時間</div><input id="sfMT" type="time" class="itin2" value="' + esc(mt.time) + '"></div><div><div class="lbl">提前提醒</div><select id="sfMPre" class="itsel">' + IT_PRE.map(function(n){ return '<option value="' + n + '"' + (Number(mt.pre || 15) === n ? ' selected' : '') + '>' + n + ' 分鐘</option>'; }).join('') + '</select></div></div>' +
+        '<div class="lbl" style="margin-top:10px">集合地點<span class="lbls">選填</span></div><input id="sfMPl" class="itin2" maxlength="40" placeholder="例：雷門大燈籠下" value="' + esc(mt.place || '') + '">' +
+        '<button class="b3d w sm" id="sfCal" style="margin-top:12px">加到手機行事曆</button><div class="hint" style="margin-top:6px">集合時間和地點會同步給大家；行事曆要每個人在自己手機按一次</div>'
+        : '<div class="hint" style="margin-top:6px">打開可設集合時間、地點，加到手機行事曆提醒</div>') + '</div>'; })() +
     '<div class="card itfc"><div class="lbl">備註<span class="lbls">選填</span></div><input id="sfNote" class="itin2" maxlength="80" placeholder="例：要先買門票" value="' + esc(_SF.note || '') + '"></div>' +
     '<button class="b3d" id="sfSave"' + (_itBusy ? ' disabled style="opacity:.55"' : '') + '>' + (_itBusy ? '截圖處理中…' : (_itEdit ? '更新這站' : '存這一站')) + '</button>' +
     (_itEdit ? '<button class="rmdel" id="sfDel" style="margin-top:8px">刪除這站</button>' : '') + '<div style="height:30px"></div>';
@@ -6364,14 +6439,18 @@ function renderStop(){
   var keep = function(){
     _SF.name = g('sfName').value; _SF.date = g('sfDate').value; _SF.time = g('sfTime').value; _SF.stay = String(g('sfStay').value).trim();
     if(g('sfMins')) _SF.mins = String(g('sfMins').value).trim();
-    _SF.note = g('sfNote').value;
+    _SF.note = g('sfNote').value; _SF.loc = g('sfLoc').value; _SF.addr = g('sfAddr').value;
+    if(g('sfMT')){ _SF.meet.time = g('sfMT').value; _SF.meet.pre = Number(g('sfMPre').value) || 15; _SF.meet.place = g('sfMPl').value; }
     if(g('sfRT')){ r.time = g('sfRT').value; r.ppl = String(g('sfRP').value).trim(); r.code = g('sfRC').value; }
   };
   g('stX').onclick = function(){ keep(); var dirty = _SF0 ? JSON.stringify(_SF) !== JSON.stringify(_SF0) : !!(String(_SF.name || '').trim() || _SF.note || r.code || r.img); if(dirty && !confirm('還沒存，確定離開？')) return; _SF = null; go('itin'); };
-  g('sfMap').onclick = function(){ var n = g('sfName').value.trim(); if(!n){ toast('先打地點名稱'); g('sfName').focus(); return; } itOpen(itMapUrl(n)); };
+  g('sfMap').onclick = function(){ if(itOff()){ toast('現在沒有網路，地圖要連上網才能開'); return; } var n = g('sfName').value.trim(); if(!n){ toast('先打地點名稱'); g('sfName').focus(); return; } itOpen(itMapUrl(n)); };
   box.querySelectorAll('[data-sft]').forEach(function(el){ el.onclick = function(){ keep(); _SF.type = el.dataset.sft; renderStop(); }; });
   box.querySelectorAll('[data-sfm]').forEach(function(el){ el.onclick = function(){ keep(); _SF.mode = _SF.mode === el.dataset.sfm ? '' : el.dataset.sfm; renderStop(); }; });
   g('sfDate').onchange = function(){ keep(); if(!_SF.date) _SF.date = todayISO(); renderStop(); };
+  g('sfMeet').onchange = function(){ keep(); var mt = _SF.meet; mt.on = this.checked; if(mt.on && !mt.time) mt.time = itFormEnd(trip()); renderStop(); };
+  var _cal = g('sfCal'); if(_cal) _cal.onclick = function(){ keep(); var nmx = String(_SF.name || '').trim(); itCal(trip(), { id: _itEdit || _SF._nid, date: _SF.date, name: nmx || '行程', loc: _SF.loc, addr: _SF.addr, meet: { on: true, time: _SF.meet.time, pre: _SF.meet.pre, place: String(_SF.meet.place || '').trim() } }); };
+  var _sbk = g('sfBk'); if(_sbk) _sbk.onclick = function(){ keep(); var nm0 = String(_SF.name || '').trim(); if((nm0 || _SF.note) && !confirm('改用確認信匯入，這頁剛填的內容不會保留，確定？')) return; openBk(); };
   var _ssd = g('sfSetD'); if(_ssd) _ssd.onclick = function(){ _SF = null; goSet('set'); };
   g('sfRsv').onchange = function(){ keep(); if(!this.checked && (r.code || r.img) && !confirm('關掉「已訂位」，存檔時會清掉訂位代號和截圖，確定？')){ this.checked = true; return; } r.on = this.checked; if(r.on && !r.time) r.time = _SF.time || itEstTime(trip(), _itEdit) || ''; renderStop(); };
   var fi = g('sfImg'); if(fi) fi.onchange = function(){
@@ -6396,6 +6475,8 @@ function renderStop(){
     if(r.on && ppl === null){ toast('人數請填 1～99 的數字'); var _pe = g('sfRP'); if(_pe) _pe.focus(); return; }
     var stay = itNum(_SF.stay, 1440), mins = itNum(_SF.mins, 1440);
     if(stay === null || mins === null){ toast('分鐘請填數字'); return; }
+    var mtf = _SF.meet || {};
+    if(mtf.on && hm2m(mtf.time) == null){ toast('請填集合時間，或關掉「集合」'); var _me = g('sfMT'); if(_me) _me.focus(); return; }
     var tt = trip(); if(!tt.itin) tt.itin = [];
     var o = _itEdit ? itById(tt, _itEdit) : null, now = Date.now();
     if(_itEdit && !o){
@@ -6403,7 +6484,7 @@ function renderStop(){
       if(!raw || !confirm('這站剛被同行夥伴刪除了。\n\n按「確定」還原並存入你的修改，按「取消」放棄。')){ _SF = null; _itEdit = null; go('itin'); return; }
       raw._del = false; delete raw.dby; delete raw.dat; o = raw;
     }
-    var x = o || { id: uid(), by: me() || '', at: now };
+    var x = o || { id: (_SF._nid && !itById(tt, _SF._nid) ? _SF._nid : uid()), by: me() || '', at: now };
     var base = _SF0 || {}, br = base.rsv || {};
     /* 只寫回自己改過的欄位，避免蓋掉同行夥伴剛改的 */
     var ch = function(k, v, ov){ return !o || String(v == null ? '' : v) !== String(ov == null ? '' : ov); };
@@ -6416,6 +6497,17 @@ function renderStop(){
     if(ch('mode', _SF.mode, base.mode)) x.mode = IT_MODES[_SF.mode] ? _SF.mode : '';
     if(ch('mins', mins, base.mins)) x.mins = mins;
     if(ch('note', String(_SF.note || '').trim(), base.note)) x.note = String(_SF.note || '').trim().slice(0, 80);
+    if(ch('loc', String(_SF.loc || '').trim(), base.loc)) x.loc = String(_SF.loc || '').trim().slice(0, 60);
+    if(ch('addr', String(_SF.addr || '').trim(), base.addr)) x.addr = String(_SF.addr || '').trim().slice(0, 120);
+    var nmt = mtf.on ? { on:true, time: mtf.time, pre: IT_PRE.indexOf(Number(mtf.pre)) >= 0 ? Number(mtf.pre) : 15, place: String(mtf.place || '').trim().slice(0, 40) } : { on:false, time:'', pre:15, place:'' };
+    var bmt = base.meet || {};
+    if(!o) x.meet = nmt;
+    else {  /* 逐欄比對，只寫回自己改的，避免蓋掉夥伴剛改的集合地點 */
+      var cmt = JSON.parse(JSON.stringify(x.meet || { on:false, time:'', pre:15, place:'' })), mch = false;
+      var bv = { on: !!bmt.on, time: bmt.time || '', pre: IT_PRE.indexOf(Number(bmt.pre)) >= 0 ? Number(bmt.pre) : 15, place: bmt.place || '' };
+      ['on','time','pre','place'].forEach(function(k){ if(String(nmt[k]) !== String(bv[k])){ cmt[k] = nmt[k]; mch = true; } });
+      if(mch){ if(!cmt.on){ cmt.time = ''; cmt.place = ''; } x.meet = cmt; }
+    }
     var rt = r.time;
     if(r.on && (!rt || (rt === base.time && _SF.time && _SF.time !== base.time))) rt = _SF.time || rt || '';  /* 訂位時間沒改過就跟著站的時間 */
     var nr = r.on ? { on:true, time: rt || '', ppl: ppl, code: String(r.code || '').trim().slice(0, 30), img: r.img || '' } : { on:false, time:'', ppl:'', code:'', img:'' };
@@ -6438,6 +6530,412 @@ function itMenuDel(x0){
   if(!confirm('確定刪除「' + x.name + '」這站？' + (sp ? '\n這站記的 ' + sp.n + ' 筆帳不會刪掉，只是不再連到行程。' : ''))) return;
   x._del = true; x.dby = me() || ''; x.dat = Date.now(); if(x.rsv) x.rsv.img = ''; itTouch(x); itFixFirst(t, od); save(); toast('已刪除這站');
 }
+/* ===== T1211-04 版本 3B：訂房匯入、給司機看、集合提醒、離線 ===== */
+var IT_PRE = [5, 10, 15, 30];
+function itOff(){ return typeof navigator.onLine === 'boolean' && !navigator.onLine; }
+function itNeedNet(fn){ return function(x){ if(itOff()){ toast('現在沒有網路，地圖要連上網才能開'); return; } fn(x); }; }
+function isoOfD(d){ return d.getFullYear() + '-' + _p2(d.getMonth() + 1) + '-' + _p2(d.getDate()); }
+function lsyncMark(code){ if(!code || itOff()) return; S.lsync = S.lsync || {}; S.lsync[code] = Date.now(); saveLocal(); }
+function lsyncLab(t){
+  var v = S.lsync && S.lsync[t.code]; if(!v) return '還沒同步過';
+  var d = new Date(v), iso = isoOfD(d);
+  return (iso === todayISO() ? '' : mdShort(iso) + ' ') + _p2(d.getHours()) + ':' + _p2(d.getMinutes());
+}
+var OFF_SVG = '<path d="M3 3l18 18"/><path d="M6.7 9.2A4.5 4.5 0 0 1 16 8.7"/><path d="M18.6 12A3.5 3.5 0 0 1 18 19H8"/>';
+function cloudOn(){ return !!(window._cloud && window._cloud.ready); }
+function offBarHtml(t){
+  if(!t || !itOff()) return '';
+  if(!cloudOn() && !t._demo && !(S.lsync && S.lsync[t.code])) return '<div class="itoff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto">' + OFF_SVG + '</svg><div><b>離線中・本機模式</b><span>資料只存在這支手機；行程、給司機看、訂房截圖都能看</span></div></div>';
+  return '<div class="itoff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto">' + OFF_SVG + '</svg><div><b>離線中' + (t._demo ? '' : S.lsync && S.lsync[t.code] ? '・最後同步 ' + lsyncLab(t) : '・這支手機還沒同步過') + '</b><span>行程、給司機看、訂房截圖都能看；改的東西連上網會自動同步</span></div></div>';
+}
+/* 出發前提醒：出發前一天或當天、有行程、還沒關掉過 */
+function preTripHtml(t){
+  if(!t || t._demo || !itList(t).length || (S.dismiss && S.dismiss['pre_' + t.code])) return '';
+  if(!cloudOn() && !(S.lsync && S.lsync[t.code])) return '';
+  var cd = tripCD(t); if(!cd || cd.state !== 'before' || cd.days !== 1) return '';
+  var ok = S.lsync && S.lsync[t.code] && !itOff();
+  return '<div class="itpre"><div style="flex:1"><b>明天出發</b>：行程和截圖都會存在這支手機，' + (t.domestic ? '沒網路' : '出國沒網路') + '也能看。' + (ok ? '目前已同步到 ' + lsyncLab(t) + '，同行夥伴有改的話，出發前再打開一次就會更新。' : '請在有網路的地方打開一次 App，看到「已同步」就好。') + '</div><button id="hmPreX" aria-label="關閉">✕</button></div>';
+}
+function itOnlineChange(){
+  try{ renderSync(); }catch(x){}
+  var a = document.querySelector('section.act'); if(!a) return;
+  if(a.id === 'v-itin') renderItin(); else if(a.id === 'v-home') renderHome(); else if(a.id === 'v-stop'){ var mp = document.getElementById('sfMap'); if(mp) mp.classList.toggle('dim', itOff()); var ob = document.getElementById('sfOff'); if(ob){ var t2 = trip(); ob.innerHTML = t2 ? offBarHtml(t2) : ''; } }
+}
+
+/* ---------- 集合提醒 ---------- */
+function itMeetOn(x){ return !!(x && x.meet && x.meet.on && hm2m(x.meet.time) != null); }
+function itMeetM(x){ return itMeetOn(x) ? hm2m(x.meet.time) : null; }
+/* 集合時間比這站開始早超過 6 小時＝隔天（例：23:00 居酒屋、集合 00:20） */
+function itMeetNext(t, x){
+  var mm = itMeetM(x); if(mm == null) return false;
+  var st = hm2m(x.time); if(st == null && t && x.id){ st = hm2m(itEstTime(t, x.id)); }
+  return st != null && mm < st && st - mm > 360;
+}
+function itMeetAt(t, x){ var mm = itMeetM(x); if(mm == null) return null; var d = new Date(x.date + 'T00:00:00'); d.setDate(d.getDate() + (itMeetNext(t, x) ? 1 : 0)); d.setHours(Math.floor(mm / 60), mm % 60, 0, 0); return d; }
+/* 這站結束時間（填的或推算的開始＋停留） */
+function itEndHm(t, x, time, stay){
+  var st = hm2m(time != null ? time : x.time);
+  if(st == null && x && x.id){ var e = itEstTime(t, x.id); st = hm2m(e); }
+  if(st == null) return '';
+  var s = stay != null ? stay : x.stay;
+  return m2hm(st + (s !== '' && s != null && !isNaN(Number(s)) ? Number(s) : 0));
+}
+/* 加一站表單：這站開始（填的或推算）＋停留 */
+function itFormEnd(t){
+  var st = hm2m(_SF.time);
+  if(st == null){
+    if(_itEdit){ st = hm2m(itEstTime(t, _itEdit)); }
+    else {
+      var L = itDayList(t, _SF.date), tm = itTimes(L), k = L.length - 1;
+      if(k >= 0 && tm[k].m != null && L[k].stay !== '' && L[k].stay != null) st = tm[k].m + Number(L[k].stay) + (Number(_SF.mins) || 0);
+    }
+  }
+  if(st == null) return '';
+  var s0 = _SF.stay; return m2hm(st + (s0 !== '' && s0 != null && !isNaN(Number(s0)) ? Number(s0) : 0));
+}
+function icsEsc(s){ return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsFold(l){ var out = [], a = Array.from(l), cur = '', n = 0; a.forEach(function(ch){ var b = unescape(encodeURIComponent(ch)).length; if(n + b > 73){ out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; }); out.push(cur); return out.join('\r\n'); }
+function itIcs(t, x){
+  var mt = x.meet, mm = hm2m(mt.time), d0 = itMeetNext(t, x) ? addDays(x.date, 1) : x.date, d = d0.replace(/-/g, '');
+  var em = mm + 15, ed = em >= 1440 ? addDays(d0, 1).replace(/-/g, '') : d;
+  var z = new Date(), stamp = z.getUTCFullYear() + _p2(z.getUTCMonth() + 1) + _p2(z.getUTCDate()) + 'T' + _p2(z.getUTCHours()) + _p2(z.getUTCMinutes()) + _p2(z.getUTCSeconds()) + 'Z';
+  var pre = IT_PRE.indexOf(Number(mt.pre)) >= 0 ? Number(mt.pre) : 15;
+  var where = [mt.place, x.loc || x.name, x.addr].filter(function(s){ return s && String(s).trim(); }).join('・');
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//tsplit//travel//TW', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    'UID:' + x.id + '-meet@tsplit', 'DTSTAMP:' + stamp,
+    'DTSTART:' + d + 'T' + mt.time.replace(':', '') + '00', 'DTEND:' + ed + 'T' + m2hm(em).replace(':', '') + '00',
+    'SUMMARY:' + icsEsc('集合：' + (mt.place || x.name)), 'LOCATION:' + icsEsc(where),
+    'DESCRIPTION:' + icsEsc((t ? t.name + '・' : '') + x.name + '（旅遊分帳行程）'),
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('集合提醒：' + (mt.place || x.name)), 'TRIGGER:-PT' + pre + 'M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'];
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
+function itCal(t, x){
+  if(!itMeetOn(x)){ toast('先填集合時間'); return; }
+  var ics = itIcs(t, x), fn = '集合_' + Array.from(String(x.name || '行程')).slice(0, 12).join('').replace(/[\\\/:*?"<>|]/g, '') + '.ics';
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  try{
+    if(ios){ location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); }
+    else {
+      var u = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      var a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(u); }catch(e){} }, 1500);
+    }
+    setTimeout(function(){ toast('已產生行事曆檔，打開它就能加入手機行事曆'); }, 300);
+  }catch(e){ toast('無法產生行事曆檔：' + ((e && e.message) || '')); }
+}
+function itMeetLab(x, t){ return '集合 ' + (itMeetNext(t || trip(), x) ? '隔天 ' : '') + x.meet.time + (x.meet.place ? '・' + x.meet.place : ''); }
+function itMeetView(x){
+  var t = trip(), md = document.getElementById('moreModal'), b = document.getElementById('moreBody'), m = x.meet;
+  var row = function(k, v){ return v ? '<div class="itrv"><span>' + k + '</span><b>' + esc(v) + '</b></div>' : ''; };
+  b.innerHTML = '<div class="rmh">' + itBox(x.type, 48) + '<div class="rm1"><div class="rt">' + esc(x.name) + '</div><div class="rs">' + itDayLab(t, x.date) + '</div></div></div>' +
+    '<div style="margin-top:12px">' + row('集合時間', (itMeetNext(t, x) ? '隔天 ' : '') + m.time) + row('集合地點', m.place) + row('提前提醒', (m.pre || 15) + ' 分鐘') + '</div>' +
+    '<button class="b3d w sm" id="imCal" style="margin-top:12px">加到手機行事曆</button>' +
+    '<div class="hint" style="margin-top:6px">每個人要在自己的手機按一次</div>' +
+    '<button class="b3d w sm" id="imEd" style="margin-top:10px">修改集合</button>' +
+    '<button class="rmx" id="imX">關閉</button>';
+  var close = function(){ md.classList.remove('on'); };
+  md.onclick = function(ev){ if(ev.target === md) close(); };
+  md.classList.add('on');
+  document.getElementById('imX').onclick = close;
+  document.getElementById('imCal').onclick = function(){ itCal(t, x); };
+  document.getElementById('imEd').onclick = function(){ close(); goStop(x.id); };
+}
+/* 首頁集合倒數：集合前 60 分到集合後 10 分 */
+function itMeetCd(t){
+  var now = Date.now(), td = todayISO(), up = null, past = null;
+  itList(t).filter(function(x){ return itMeetOn(x) && (x.date === td || x.date === addDays(td, -1) || x.date === addDays(td, 1)); }).forEach(function(x){
+    var at = itMeetAt(t, x); if(!at) return; var df = Math.round((at.getTime() - now) / 60000);
+    if(df >= 0 && df <= 60){ if(!up || df < up.df) up = { x: x, df: df }; }
+    else if(df < 0 && df >= -10){ if(!past || df > past.df) past = { x: x, df: df }; }
+  });
+  var best = up || past; if(!best) return '';
+  var df = best.df, x = best.x;
+  var cdt = df > 0 ? '還有 ' + df + ' 分' : df === 0 ? '現在集合' : '已過 ' + (-df) + ' 分';
+  return '<div class="itmeetcd" data-itgo="' + x.id + '"><div class="mc1">集合 ' + esc(x.meet.time) + '・' + cdt + '</div><div class="mc2">' + esc(x.meet.place || x.name) + '</div>' + (x.meet.place ? '<div class="mc3">' + esc(x.name) + '</div>' : '') + '</div>';
+}
+var _meetTick = null;
+function itMeetTick(){
+  if(_meetTick) return;
+  _meetTick = setInterval(function(){
+    var a = document.querySelector('section.act'); if(!a || a.id !== 'v-home') return;
+    var t = trip(); if(!t || t._demo) return;
+    var td = todayISO(); if(itList(t).some(function(x){ return itMeetOn(x) && (x.date === td || x.date === addDays(td, -1)); })){ var y = window.scrollY; renderHome(); try{ window.scrollTo(0, y); }catch(e){} }
+  }, 30000);
+}
+
+/* ---------- 給司機看 ---------- */
+var _drvLock = null;
+function itDriver(x){
+  var nm = String(x.loc || x.name || '').trim(), ad = String(x.addr || '').trim(), tel = String(x.tel || '').trim();
+  var q = ad || (nm + itCity(x));
+  var ov = document.getElementById('drvOv');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'drvOv'; document.body.appendChild(ov); }
+  if(ov._lay){ window.removeEventListener('resize', ov._lay); ov._lay = null; }
+  ov.innerHTML = '<div class="drvin"><div class="drvl"><div class="drvh">請帶我到這裡　Please take me here</div><div class="drvtx" id="drvTx"><div class="drvn" id="drvN">' + esc(nm) + '</div>' +
+    (ad ? '<div class="drva" id="drvA">' + esc(ad) + '</div>' : '') + (tel ? '<div class="drvt" id="drvT">TEL ' + esc(tel) + '</div>' : '') + '</div></div>' +
+    '<div class="drvq"><canvas id="drvQ" width="440" height="440"></canvas><div>司機掃這裡導航</div></div>' +
+    '<button id="drvX" class="drvx" aria-label="關閉">✕</button><button id="drvBig" class="drvbig">字再大一點</button></div>';
+  ov.style.display = 'block'; ov._big = 0;
+  var cv = document.getElementById('drvQ'); if(!drawQR(cv.getContext('2d'), itMapUrl(q), 0, 0, 440)) cv.parentNode.style.display = 'none';
+  var lay = function(){
+    var rot = window.innerHeight > window.innerWidth; ov.classList.toggle('rot', rot);
+    var inr = ov.querySelector('.drvin'), W = rot ? window.innerHeight : window.innerWidth, H = rot ? window.innerWidth : window.innerHeight;
+    inr.style.width = W + 'px'; inr.style.height = H + 'px';
+    var n = document.getElementById('drvN'), a = document.getElementById('drvA'), tl = document.getElementById('drvT'), box = document.getElementById('drvTx');
+    var qs = Math.max(110, Math.min(H * 0.6, W * 0.32)); cv.style.width = cv.style.height = qs + 'px';
+    var avH = box.clientHeight, avW = box.clientWidth;
+    var k = ov._big ? 1.35 : 1, nMax = Math.round(Math.min(H * 0.3, 130) * k), aMax = Math.round(Math.min(H * 0.13, 52) * k);
+    var r = 1, set = function(){ n.style.fontSize = Math.max(14, Math.round(nMax * r)) + 'px'; if(a) a.style.fontSize = Math.max(13, Math.round(aMax * r)) + 'px'; if(tl) tl.style.fontSize = Math.max(13, Math.round(Math.min(aMax, 26) * r)) + 'px'; };
+    set();
+    while(r > 0.12 && (box.scrollHeight > avH + 1 || box.scrollWidth > avW + 1)){ r -= 0.04; set(); }
+    ov._fit = r;
+  };
+  ov._lay = lay; lay();
+  window.addEventListener('resize', lay);
+  try{ if(navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function(l){ _drvLock = l; }, function(){}); }catch(e){}
+  try{ if(screen.orientation && screen.orientation.lock && document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().then(function(){ return screen.orientation.lock('landscape'); }).catch(function(){}); } }catch(e){}
+  document.getElementById('drvBig').onclick = function(){ var was = ov._fit; ov._big = ov._big ? 0 : 1; this.textContent = ov._big ? '字小一點' : '字再大一點'; lay(); if(ov._big && ov._fit < 0.99 && ov._fit <= was * 1.02){ toast('字已經是最大了'); } };
+  document.getElementById('drvX').onclick = itDriverClose;
+}
+function itDriverClose(){
+  var ov = document.getElementById('drvOv'); if(!ov) return;
+  ov.style.display = 'none'; if(ov._lay){ window.removeEventListener('resize', ov._lay); ov._lay = null; }
+  try{ if(_drvLock){ _drvLock.release(); _drvLock = null; } }catch(e){}
+  try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); }catch(e){}
+}
+
+/* ---------- 訂房匯入 ---------- */
+var _BK = null;
+var BK_MON = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
+var BK_MN = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+function bkNorm(s){ return String(s || '').replace(/\r/g, '').replace(/[！-｝]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[‐‑–—―]/g, '-').replace(/ |　/g, ' '); }
+function bkOk(y, mo, d){ if(!y || !mo || !d || mo > 12 || d > 31 || y < 2000 || y > 2100) return ''; return y + '-' + _p2(mo) + '-' + _p2(d); }
+/* 回傳 { d:'YYYY-MM-DD', ny:沒寫年份 } */
+function bkDate2(s, yH){
+  s = bkNorm(s); var m, MN = BK_MN;
+  if((m = /(\d{4})\s*[\/\-.年년]\s*(\d{1,2})\s*[\/\-.月월]\s*(\d{1,2})/.exec(s))) return { d: bkOk(+m[1], +m[2], +m[3]) };
+  if((m = new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + MN + ',?\\s+(\\d{4})', 'i').exec(s))) return { d: bkOk(+m[3], BK_MON[m[2].toLowerCase().slice(0, 3)], +m[1]) };
+  if((m = new RegExp(MN + '\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})', 'i').exec(s))) return { d: bkOk(+m[3], BK_MON[m[1].toLowerCase().slice(0, 3)], +m[2]) };
+  if((m = /(?:^|[^\d])(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})(?!\d)/.exec(s))){
+    var a = +m[1], b = +m[2], y = +m[3];
+    if(a > 12) return { d: bkOk(y, b, a) };            /* 日/月/年 */
+    if(b > 12) return { d: bkOk(y, a, b) };            /* 月/日/年 */
+    return { d: bkOk(y, a, b), amb: bkOk(y, b, a) };    /* 兩種都可能，先當月/日，另存日/月 */
+  }
+  if(yH && (m = /(\d{1,2})\s*[月월]\s*(\d{1,2})\s*[日일]/.exec(s))) return { d: bkOk(yH, +m[1], +m[2]), ny: 1 };
+  if(yH && (m = new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s+' + MN + '(?![a-z])', 'i').exec(s))) return { d: bkOk(yH, BK_MON[m[2].toLowerCase().slice(0, 3)], +m[1]), ny: 1 };
+  if(yH && (m = new RegExp(MN + '\\s+(\\d{1,2})(?![\\d:])', 'i').exec(s))) return { d: bkOk(yH, BK_MON[m[1].toLowerCase().slice(0, 3)], +m[2]), ny: 1 };
+  if(yH && (m = /(?:^|[^\d\/])(\d{1,2})\/(\d{1,2})(?![\d\/:])/.exec(s))) return { d: bkOk(yH, +m[1], +m[2]), ny: 1 };
+  return { d: '' };
+}
+function bkDate(s, yH){ return bkDate2(s, yH).d; }
+/* last＝時間區間取後面那個（退房） */
+function bkTime(s, last){
+  s = bkNorm(s).replace(/(?:GMT|UTC)\s*[+\-]\s*\d{1,2}(?::?\d{2})?/gi, ' ');
+  var m, ap = function(h, p){ p = String(p || '').toLowerCase(); if(p === 'p' && h < 12) h += 12; if(p === 'a' && h === 12) h = 0; return h; };
+  var ok = function(h, mi){ return h >= 0 && h < 24 && mi >= 0 && mi < 60 ? _p2(h) + ':' + _p2(mi) : ''; };
+  if((m = /(\d{1,2}):(\d{2})\s*(?:([ap])\.?\s*m\.?(?![a-z]))?\s*(?:-|~|～|至|到|until|to)\s*(\d{1,2}):(\d{2})\s*(?:([ap])\.?\s*m\.?(?![a-z]))?/i.exec(s))){
+    return last ? ok(ap(+m[4], m[6]), +m[5]) : ok(ap(+m[1], m[3] || (m[6] && +m[1] <= +m[4] ? m[6] : '')), +m[2]);
+  }
+  if((m = /(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?(?![a-z])/i.exec(s))) return ok(ap(+m[1], m[3]), +(m[2] || 0));
+  if((m = /(\d{1,2}):(\d{2})/.exec(s))) return ok(+m[1], +m[2]);
+  if((m = /(\d{1,2})\s*[時点點시]\s*(?:(\d{1,2})\s*[分분]|(半))?/.exec(s))){
+    var h = +m[1], pre = s.slice(Math.max(0, m.index - 4), m.index);
+    if(/午後|下午|晚上|오후/.test(pre) && h < 12) h += 12;
+    return ok(h, m[3] ? 30 : +(m[2] || 0));
+  }
+  return '';
+}
+var BK_IN = /(チェックイン|check[\s\-]?in|arrival|到着日|宿泊日|入住|抵達|체크인)/ig;
+var BK_OUT = /(チェックアウト|check[\s\-]?out|departure|出発日|退房|離店|체크아웃)/ig;
+/* 標籤要在行首，或後面接冒號／換行（排除句子裡的 check-in 字樣） */
+function bkLabelOk(txt, m){
+  var b = txt.slice(Math.max(0, m.index - 12), m.index), a = txt.slice(m.index + m[0].length, m.index + m[0].length + 14);
+  if(/(^|\n)[ \t*•・\-\[【(（]*$/.test(b)) return true;
+  return /^\s*(?:日期|日時|時間|日|date|time)?\s*(?:[:：]|\n)/i.test(a);
+}
+function bkFind(txt, re, stopRe, yH, last){
+  var m, r = { d: '', t: '', ny: 0, amb: '' }; re.lastIndex = 0;
+  while((m = re.exec(txt))){
+    if(!bkLabelOk(txt, m)) continue;
+    var w = txt.slice(m.index + m[0].length, m.index + m[0].length + 160);
+    stopRe.lastIndex = 0; var sm = stopRe.exec(w); if(sm) w = w.slice(0, sm.index);
+    var dd = bkDate2(w, yH), tm = bkTime(w, last);
+    if(!r.d && dd.d){ r.d = dd.d; r.ny = dd.ny || 0; r.amb = dd.amb || ''; }
+    if(!r.t && tm) r.t = tm;
+    if(r.d && r.t) break;
+  }
+  if(r.d && !r.t){  /* 時間寫在句子裡（例：check-out time is 12:00 noon） */
+    re.lastIndex = 0;
+    while((m = re.exec(txt))){
+      var w2 = txt.slice(m.index + m[0].length, m.index + m[0].length + 60);
+      stopRe.lastIndex = 0; var sm2 = stopRe.exec(w2); if(sm2) w2 = w2.slice(0, sm2.index);
+      if(bkDate2(w2, yH).d) continue;
+      var t2 = bkTime(w2, last); if(t2){ r.t = t2; break; }
+    }
+  }
+  return r;
+}
+function bkLine(txt, re){ var m = re.exec(txt); if(!m) return ''; return String(m[m.length - 1] || '').replace(/^[\s:：\-]+/, '').replace(/\s{3,}.*$/, '').trim(); }
+function bkAddY(d, n){ return d ? (Number(d.slice(0, 4)) + n) + d.slice(4) : d; }
+function bkParse(raw, yH, tripStart){
+  var txt = bkNorm(raw), r = { name:'', addr:'', din:'', tin:'', dout:'', tout:'', code:'', tel:'' };
+  var ci = bkFind(txt, BK_IN, BK_OUT, yH, false), co = bkFind(txt, BK_OUT, BK_IN, yH, true);
+  r.din = ci.d; r.tin = ci.t; r.dout = co.d; r.tout = co.t;
+  if(ci.amb && tripStart && ci.amb.slice(0, 7) === tripStart.slice(0, 7) && ci.d.slice(0, 7) !== tripStart.slice(0, 7)){ r.din = ci.amb; if(co.amb) r.dout = co.amb; }
+  if(!r.din || !r.dout){
+    var all = [], re = /(\d{4}\s*[\/\-.年년]\s*\d{1,2}\s*[\/\-.月월]\s*\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})/ig, m;
+    while((m = re.exec(txt))){ var d = bkDate(m[0], yH); if(d && all.indexOf(d) < 0) all.push(d); }
+    if(!r.din && all.length) r.din = all.slice().sort()[0];
+    if(!r.dout && r.din){ var nx = all.filter(function(z){ return z > r.din; }).sort()[0]; if(nx) r.dout = nx; }
+  }
+  /* 泊數 */
+  if(r.din && !r.dout){ var nm = /(\d{1,2})\s*(?:泊|晚|nights?|박)(?![a-z])/i.exec(txt); if(nm && +nm[1] > 0 && +nm[1] < 60) r.dout = addDays(r.din, +nm[1]); }
+  /* 跨年：沒寫年份時，退房早於入住就加一年；入住比旅程早 60 天以上也加一年 */
+  if(r.din && tripStart && ci.ny && r.din < addDays(tripStart, -60)){ r.din = bkAddY(r.din, 1); if(r.dout && co.ny) r.dout = bkAddY(r.dout, 1); }
+  if(r.din && r.dout && r.dout <= r.din && (co.ny || ci.ny)){ var nd = bkAddY(r.dout, 1); if(nd > r.din && nd <= addDays(r.din, 60)) r.dout = nd; }
+  /* 訂房代號：逐一找，取第一個含數字的；不跨兩行以上 */
+  var cre = /(予約番号|予約No\.?|予約ID|確認番号|訂房代號|訂房編號|訂房確認碼|訂單編號|訂單號碼|訂單號|預訂編號|預訂號碼|預訂代號|確認號碼|確認編號|確認碼|예약\s*번호|booking\s*(?:number|no\.?|id|reference|ref\.?|confirmation(?:\s*(?:number|no\.?))?)|confirmation\s*(?:number|no\.?|code|#)|reservation\s*(?:number|no\.?|id|code)|itinerary\s*(?:#|number|no\.?))[ \t]*[:#：]?[ \t]*\n?[ \t]*([A-Za-z0-9][A-Za-z0-9\-.]{3,30})/ig, cm;
+  while((cm = cre.exec(txt))){ var cv = cm[2].replace(/\.+$/, ''); if(/\d/.test(cv)){ r.code = cv; break; } }
+  if(!r.code){ var hm = /\b(HM[A-Z0-9]{8})\b/.exec(txt); if(hm) r.code = hm[1]; }
+  /* 飯店名稱 */
+  var BAD = /(予約|ありがとう|thank|confirm|訂單|預訂|感謝|check|チェック|\.com|rewards|bonvoy|member|會員|receipt|收據)/i;
+  r.name = bkLine(txt, /(?:^|\n)[ \t]*(?:ホテル名|施設名|宿泊施設名?|宿泊先|飯店名稱|飯店名|酒店名稱|住宿名稱|住宿地點|旅館名|호텔명|숙소명|hotel\s*name|property\s*name|property|hotel|accommodation|飯店|酒店|住宿)[ \t]*[:：][ \t]*([^\n]+)/i);
+  var tryRe = function(re){ if(r.name) return; var mm = re.exec(txt); if(mm && mm[1] && mm[1].trim().length >= 2) r.name = mm[1].trim(); };
+  tryRe(/(?:thank you for choosing|reservation at|booking at|stay at|staying at|welcome to)\s+([^\n.!,]+?)(?:\s+(?:is|has been|was)\s+confirmed|[.!,\n]|$)/i);
+  tryRe(/(?:confirmed|confirmation)\s*[-|:]\s*([^\n]{3,50})/i);
+  tryRe(/在\s*([^\n，,。]{2,40}?)\s*的(?:訂單|預訂|訂房|住宿)/);
+  if(!r.name){ var cre2 = /(?:^|\n)[ \t]*([^\n]{3,40}?)\s*已確認/g, c2; while((c2 = cre2.exec(txt))){ var v2 = c2[1].trim(); if(!/^(您的|你的|your)|訂房|預訂|訂單|reservation|booking/i.test(v2)){ r.name = v2; break; } } }
+  if(!r.name){ var bm = /【[^】\n]*】\s*([^\n]{2,40})/.exec(txt); if(bm && !BAD.test(bm[1])) r.name = bm[1].trim(); }
+  if(!r.name){
+    txt.split(/\n/).some(function(l){ l = l.trim(); if(l.length >= 3 && l.length <= 50 && /(ホテル|旅館|hotel|inn\b|resort|hostel|飯店|酒店|民宿|旅店|호텔|ryokan|lodge|suites)/i.test(l) && !BAD.test(l) && !/[:：]/.test(l)){ r.name = l; return true; } return false; });
+  }
+  if(!r.name || !r.addr){ /* 地址那行的上一行常是飯店名稱 */ }
+  r.name = r.name.replace(/^[【\[「]|[】\]」]$/g, '').replace(/\s*(?:已確認|is confirmed).*$/i, '').trim().slice(0, 40);
+  /* 地址 */
+  r.addr = bkLine(txt, /(?:^|\n)[ \t]*(?:住所|所在地|飯店地址|酒店地址|住宿地址|地址|주소|(?:hotel\s+|property\s+)?address)[ \t]*[:：]?[ \t]*\n?[ \t]*([^\n]+)/i);
+  if(!r.addr){
+    txt.split(/\n/).some(function(l){ l = l.trim(); if(/\b\d{3}-\d{4}\b/.test(l) && !/(tel|phone|電話|fax|check|チェック|予約|入住|退房)/i.test(l) && l.length >= 8){ r.addr = l; return true; } return false; });
+  }
+  if(!r.addr){ var am = /(?:^|\n)[ \t]*((?:東京都|北海道|大阪府|京都府|[^\s\n:：]{2,3}県)[^\n]{4,60})/.exec(txt); if(am) r.addr = am[1].trim(); }
+  r.addr = r.addr.slice(0, 120);
+  if(!r.name && r.addr){
+    var ls = txt.split(/\n/).map(function(l){ return l.trim(); }), ai = -1;
+    ls.forEach(function(l, k){ if(ai < 0 && l.indexOf(r.addr) >= 0) ai = k; });
+    for(var k = ai - 1; k >= 0 && k >= ai - 2; k--){ var l = ls[k]; if(!l) continue; if(l.length >= 3 && l.length <= 50 && !/[:：#]/.test(l) && !BAD.test(l) && !/^(address|住所|地址|주소)$/i.test(l) && !/\d{5,}/.test(l)){ r.name = l.slice(0, 40); } break; }
+  }
+  var tm2 = /(?:tel|電話番号|電話|phone|聯絡電話|contact\s*(?:number|no\.?)|전화)\.?\s*[:：]?\s*(\+?\d[\d \-()]{6,20}\d)/i.exec(txt); if(tm2) r.tel = tm2[1].replace(/\s+/g, ' ').trim();
+  return r;
+}
+function bkYearHint(t){ return Number(String((t && t.startDate) || todayISO()).slice(0, 4)); }
+function openBk(){
+  var t = trip(); if(!t) return;
+  _BK = { txt:'', name:'', addr:'', din:'', tin:'', dout:'', tout:'', code:'', tel:'', img:'', busy:false, got:false };
+  renderBk();
+}
+function renderBk(){
+  var t = trip(), md = document.getElementById('moreModal'), b = document.getElementById('moreBody'); if(!_BK || !t) return;
+  var B = _BK;
+  var inp = function(id, v, ph, tp, req){ return '<input id="' + id + '" class="itin2' + (req && !v ? ' miss' : '') + '" ' + (tp ? 'type="' + tp + '" ' : '') + 'value="' + esc(v) + '" placeholder="' + (ph || '') + '">'; };
+  var h = '<div class="rmh">' + itBox('stay', 48) + '<div class="rm1"><div class="rt">匯入訂房</div><div class="rs">Booking、Agoda、飯店官網的確認信都可以</div></div></div>' +
+    '<div class="lbl" style="margin-top:14px">把訂房確認信整封貼上來</div><textarea id="bkTxt" class="itin2 bkta" placeholder="在信件裡全選 → 複製 → 貼在這裡">' + esc(B.txt) + '</textarea>' +
+    '<button class="b3d w sm" id="bkGo" style="margin-top:8px">抓資料</button>';
+  if(B.got){
+    var wn = [];
+    if(!B.name) wn.push('飯店名稱');
+    if(!B.din) wn.push('入住日期');
+    var outE = B.din && B.dout && B.dout <= B.din;
+    var outT = function(d){ return d && t.startDate && (d < t.startDate || (t.endDate && d > t.endDate)); };
+    h += '<div class="lbl" style="margin-top:14px">抓到的資料（可以直接改）</div>' +
+      (wn.length ? '<div class="bkwarn">沒抓到：' + wn.join('、') + '，請自己補</div>' : '') +
+      '<div class="bkf"><span>飯店</span>' + inp('bkName', B.name, '飯店名稱', '', 1) + '</div>' +
+      '<div class="bkf"><span>地址<i>選填</i></span>' + inp('bkAddr', B.addr, '當地地址') + '</div>' +
+      '<div class="bkf"><span>入住</span><div class="bk2">' + inp('bkDin', B.din, '', 'date', 1) + inp('bkTin', B.tin, '', 'time') + '</div></div>' +
+      '<div class="bkf"><span>退房<i>選填</i></span><div class="bk2">' + inp('bkDout', B.dout, '', 'date') + inp('bkTout', B.tout, '', 'time') + '</div></div>' +
+      (outE ? '<div class="bkwarn">退房日要在入住日之後</div>' : '') +
+      (!outE && (outT(B.din) || outT(B.dout)) ? '<div class="bkwarn am">日期不在旅程日期（' + dRange(t) + '）內，還是可以加進去</div>' : '') +
+      '<div class="bkf"><span>訂房代號<i>選填</i></span>' + inp('bkCode', B.code, '例：5821-4471') + '</div>' +
+      '<div class="bkf"><span>電話<i>選填</i></span>' + inp('bkTel', B.tel, '飯店電話') + '</div>' +
+      (B.img ? '<div class="itshot has"><img src="' + B.img + '" alt="訂房截圖"><button id="bkImgDel">拿掉截圖</button></div>' : '<label class="itshot">' + itIco('cam', 22) + '加訂房截圖（選填）<input type="file" accept="image/*" id="bkImg" style="display:none"></label>') +
+      (B.busy ? '<div class="hint" style="margin-top:6px;color:var(--acc)">截圖處理中…</div>' : '') +
+      '<button class="b3d g" id="bkSave" style="margin-top:14px"' + (B.busy ? ' disabled' : '') + '>' + (B.busy ? '截圖處理中…' : B.dout ? '加進行程（入住、退房兩站）' : '加進行程（入住一站）') + '</button>';
+  }
+  h += '<button class="rmx" id="bkX">取消</button>';
+  b.innerHTML = h;
+  var g = function(id){ return document.getElementById(id); };
+  var close = function(){ md.classList.remove('on'); _BK = null; };
+  md.onclick = function(ev){ if(ev.target === md && !(String(g('bkTxt').value).trim() || B.got)) close(); };
+  md.classList.add('on');
+  var keep = function(){
+    B.txt = g('bkTxt').value;
+    if(!B.got) return;
+    B.name = g('bkName').value.trim(); B.addr = g('bkAddr').value.trim(); B.din = g('bkDin').value; B.tin = g('bkTin').value;
+    B.dout = g('bkDout').value; B.tout = g('bkTout').value; B.code = g('bkCode').value.trim(); B.tel = g('bkTel').value.trim();
+  };
+  var parse = function(){
+    keep(); if(!String(B.txt).trim()){ toast('先把確認信貼上來'); return; }
+    var p = bkParse(B.txt, bkYearHint(t), t.startDate || '');
+    ['name','addr','din','tin','dout','tout','code','tel'].forEach(function(k){ B[k] = p[k] || ''; });  /* 換貼另一封信時不殘留上一封 */
+    B.got = true; renderBk();
+    var n = ['name','din','dout','code'].filter(function(k){ return p[k]; }).length;
+    toast(n ? '抓到了，請核對一下' : '沒抓到資料，請自己填');
+  };
+  g('bkGo').onclick = parse;
+  g('bkTxt').addEventListener('paste', function(){ setTimeout(parse, 50); });
+  g('bkX').onclick = function(){ keep(); if((String(B.txt).trim() || B.got) && !confirm('還沒加進行程，確定取消？')) return; close(); };
+  if(!B.got) return;
+  ['bkDin','bkDout'].forEach(function(id){ g(id).onchange = function(){ keep(); renderBk(); }; });
+  var fi = g('bkImg'); if(fi) fi.onchange = function(){
+    var f = fi.files && fi.files[0]; if(!f) return; keep(); B.busy = true; renderBk();
+    itShrink(f).then(function(u){ B.busy = false; if(_BK !== B) return;
+      if(itImgTotal(trip(), null) + u.length > IT_IMG_MAX) toast('這趟的截圖已滿（約 ' + itImgCount(trip(), null) + ' 張），請先到其他站拿掉舊的');
+      else B.img = u;
+      renderBk(); }).catch(function(e){ B.busy = false; if(_BK === B) renderBk(); toast('截圖讀取失敗：' + ((e && e.message) || '')); });
+  };
+  var idl = g('bkImgDel'); if(idl) idl.onclick = function(){ keep(); B.img = ''; renderBk(); };
+  g('bkSave').onclick = function(){
+    if(B.busy) return; keep();
+    if(!B.name){ toast('請填飯店名稱'); g('bkName').focus(); return; }
+    if(!B.din){ toast('請填入住日期'); g('bkDin').focus(); return; }
+    if(B.dout && B.dout <= B.din){ toast('退房日要在入住日之後'); return; }
+    if(bkSave(B) !== false) close();
+  };
+}
+/* 有訂房代號時站 id 固定，兩支手機各自匯入同一封信會合併成同一組 */
+function bkIdBase(code){ var c = String(code || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 24); return c.length >= 4 ? 'bk' + c : ''; }
+function bkSave(B){
+  var t = trip(), now = Date.now(); if(!t.itin) t.itin = [];
+  var base = bkIdBase(B.code);
+  var hit = itList(t).filter(function(x){ return x.bk && ((B.code && x.rsv && x.rsv.code === B.code) || (!B.code && x.name === B.name && x.bkr === 'in' && x.date === B.din)); })[0];
+  var old = hit ? itList(t).filter(function(x){ return x.bk === hit.bk; }) : [];
+  if(old.length && !confirm('這筆訂房已經匯入過，要用確認信的日期、時間、地址、電話更新嗎？（站名不會改）')) return false;
+  if(old.length && !B.img){ var oi = old.filter(function(x){ return x.bkr === 'in' && x.rsv && x.rsv.img; })[0]; if(oi) B.img = oi.rsv.img; }
+  var inOld = old.filter(function(x){ return x.bkr === 'in'; })[0];
+  if(B.img && itImgTotal(t, inOld ? inOld.id : (base ? base + '_in' : null)) + B.img.length > IT_IMG_MAX){ toast('這趟的截圖已滿，先不放截圖'); B.img = ''; }
+  var gid = old.length ? old[0].bk : (base || 'b' + uid());
+  var put = function(role, date, time){
+    var x = old.filter(function(z){ return z.bkr === role; })[0], keepName = !!x;
+    if(!x && base){ x = (t.itin || []).filter(function(z){ return z.id === base + '_' + role; })[0] || null; if(x){ x._del = false; delete x.dby; delete x.dat; keepName = false; } }
+    var od = x ? x.date : null, ot = x ? x.time : null;
+    var rsv = { on:true, time: time || '', ppl: (x && x.rsv && x.rsv.ppl) || '', code: B.code.slice(0, 30), img: role === 'in' ? (B.img || '') : '' };
+    if(!x){ x = { id: base ? base + '_' + role : uid(), type:'stay', stay:'', mode:'', mins:'', note:'', by: me() || '', at: now }; t.itin.push(x); }
+    else { x.eby = me() || ''; x.eat = now; }
+    if(!keepName){ x.name = B.name.slice(0, 40); x.loc = B.name.slice(0, 60); }
+    x.type = 'stay'; x.date = date; x.time = time || ''; x.addr = B.addr.slice(0, 120); x.tel = B.tel.slice(0, 30);
+    x.bk = gid; x.bkr = role; x.rsv = rsv; x._mt = now;
+    if(x.date !== od || x.time !== ot) itPlace(t, x);
+    itFixFirst(t, x.date); if(od && od !== x.date) itFixFirst(t, od);
+    return x;
+  };
+  var xi = put('in', B.din, B.tin);
+  if(B.dout) put('out', B.dout, B.tout);
+  _itDay = B.din; _itFlash = xi.id;
+  save(); go('itin');
+  toast(old.length ? '已更新訂房' : (B.dout ? '已加入入住、退房兩站' : '已加入入住'));
+  return true;
+}
+
 /* 在景點記一筆 */
 var IT_CAT = { spot:'tix', food:'food', stay:'stay', other:'misc' };
 function goAddFromStop(sid){
@@ -6675,8 +7173,8 @@ function closestActiveTripCode(){
   document.getElementById('addX').onclick = function(){ document.getElementById('btnCancelAdd').onclick(); };
   document.getElementById('btnRcpTop').onclick = function(){ document.getElementById('receiptCam').click(); };
   document.getElementById('btnRcpLib2').onclick = function(){ document.getElementById('receiptLib').click(); };
-  window.addEventListener('online', renderSync);
-  window.addEventListener('offline', renderSync);
+  window.addEventListener('online', itOnlineChange);
+  window.addEventListener('offline', itOnlineChange);
   document.getElementById('btnCopy').onclick = copyAsNew;
   document.getElementById('btnAdj').onclick = openAdj;
   document.getElementById('adjAmt').oninput = adjPreview;
@@ -6749,7 +7247,7 @@ try{
       ready: true,
       save: function(code, data){
         return fsM.setDoc(fsM.doc(db, 'trips', code), { d: JSON.stringify(data), _ts: Date.now() })
-          .catch(function(e){ console.error('[cloud] save fail', e); });
+          .then(function(){ return true; }).catch(function(e){ console.error('[cloud] save fail', e); return false; });
       },
       load: async function(code){
         const s = await fsM.getDoc(fsM.doc(db, 'trips', code));
@@ -6774,7 +7272,7 @@ try{
           if(s.exists()){
             var dd = s.data();
             if(dd.del){ cb(code, { __del: 1 }); return; }
-            try{ cb(code, JSON.parse(dd.d)); }catch(e){ console.error('[cloud] parse fail', e); }
+            try{ cb(code, JSON.parse(dd.d), !!s.metadata.fromCache); }catch(e){ console.error('[cloud] parse fail', e); }
           }
         }, function(e){ console.error('[cloud] listen fail', e); });
       }
@@ -6793,4 +7291,4 @@ try{
 </body>
 </html>
 
-<!-- T1211-03 deploy -->
+<!-- T1211-04 deploy -->
