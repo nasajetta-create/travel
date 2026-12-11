@@ -1,4 +1,4 @@
-var C = 'tsplit-v83'; /* T1211-07 */
+var C = 'tsplit-v84'; /* T1211-08 */
 /* 首頁快取 key 一律不帶網址參數（?join=、?src= 都對到同一份） */
 function homeKey(req){ var u = new URL(req.url); u.search = ''; u.hash = ''; return u.href; }
 self.addEventListener('install', function(e){

@@ -1094,12 +1094,16 @@ body.nonav #updBar{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 .swrow .swt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.swrow .sw1{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.swrow .sw2{color:var(--tx3);font-size:13.5px}
 .addhd .arc.ico{flex-direction:column;gap:1px}.addhd .arc.ico svg{width:21px;height:21px}.arcl{font-size:10.5px;font-weight:700;line-height:1}
 .dnl .crow .cn{min-width:0;overflow:hidden;text-overflow:ellipsis}.dnl .crow .cn{flex:1 1 auto}.dnl .crow .cv{flex:0 0 auto;margin-left:auto;text-align:right}
-@media (max-width:360px){.donut2.sm{width:96px;height:96px}.donut2.sm .dc{inset:17px}.donut2.sm .dc span{font-size:11px}.dnw{gap:9px}.dnl .crow{gap:6px}.dnl .crow .cn{font-size:14.5px}header .hsync,header .hq{width:36px;height:36px;border-radius:12px;margin-left:6px}.donut2.sm .dc b{font-size:13px!important}}
-header .hsync,header .hq{width:44px;height:44px;border-radius:14px}
+@media (max-width:360px){.donut2.sm{width:96px;height:96px}.donut2.sm .dc{inset:17px}.donut2.sm .dc span{font-size:11px}.dnw{gap:9px}.dnl .crow{gap:6px}.dnl .crow .cn{font-size:14.5px}.donut2.sm .dc b{font-size:13px!important}}
 .addhd .arc.ico{border:none;background:var(--card);box-shadow:var(--shadowS),0 3px 0 var(--b3w);color:var(--acc)}
 .pkbtns:empty{display:none}
-header .hsync,header .hq{width:40px;height:40px;border-radius:13px;background:var(--card);box-shadow:var(--shadowS),0 3px 0 var(--b3w);display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:8px;font-size:0;flex:0 0 auto;cursor:pointer}
+header .hsync,header .hq{width:46px;height:46px;border-radius:15px;background:var(--card);box-shadow:var(--shadowS),0 3px 0 var(--b3w);display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:8px;font-size:0;flex:0 0 auto;cursor:pointer}
 header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
+/* T1211-08 */
+@media (max-width:360px){header .hsync,header .hq,.sqbtn{width:40px;height:40px;border-radius:13px}header .hsync,header .hq{margin-left:6px}}
+.dndot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.tinfo .tib,.tcard .tib{flex:0 0 auto}.tinfo .tn{overflow-wrap:anywhere}
+[data-kb]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1378,8 +1382,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 83;
-var VER = 'T1211-07';
+var CODE_VERSION = 84;
+var VER = 'T1211-08';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1533,12 +1537,17 @@ function legById(t, id){ var L = t.legs || []; for(var i=0;i<L.length;i++){ if(L
 function legOf(t, date){ var L = t.legs || []; for(var i=0;i<L.length;i++){ var g = L[i]; if(g.start && g.end && date >= g.start && date <= g.end) return g; } return null; }
 /* T1211-06：分段日期重疊、起訖顛倒提示 */
 function legOvHint(t, g){
+  if(g.start && !g.end) return '<div class="tfchg" style="margin-top:6px">還沒填結束日，這段不會套用</div>';
   if(!g.start || !g.end) return '';
+  if(g.end >= g.start){ var _any = false, _d = g.start, _n = 0; while(_d <= g.end && _n++ < 400){ if(legOf(t, _d) === g){ _any = true; break; } _d = addDay(_d, 1); } if(!_any) return '<div class="tfchg" style="margin-top:6px">這段的日子都被其他段用掉了，沒有任何一天會算在這段</div>'; }
   if(g.end < g.start) return '<div class="tfchg" style="margin-top:6px">結束日早於開始日，這段不會套用</div>';
   var L = t.legs || [], me0 = L.indexOf(g), out = [];
   L.forEach(function(o, i){ if(o === g || !o.start || !o.end || o.end < o.start) return;
     var a = g.start > o.start ? g.start : o.start, b = g.end < o.end ? g.end : o.end; if(a > b) return;
-    var w = legOf(t, a); out.push('和「' + esc(o.name || o.country || '未命名') + '」重疊 ' + mdShort(a) + (a !== b ? '～' + mdShort(b) : '') + '，這幾天的帳算在' + (w === g ? '這段' : '「' + esc((w && (w.name || w.country)) || '未命名') + '」')); });
+    var nm = function(w){ return w === g ? '這段' : '「' + esc((w && (w.name || w.country)) || '未命名') + '」'; };
+    var runs = [], d = a, n = 0; while(d <= b && n++ < 400){ var w = legOf(t, d), r = runs[runs.length - 1]; if(r && r.w === w) r.e = d; else runs.push({ w: w, s: d, e: d }); d = addDay(d, 1); }
+    var rg = function(x, y){ return mdShort(x) + (x !== y ? '～' + mdShort(y) : ''); };
+    out.push('和「' + esc(o.name || o.country || '未命名') + '」重疊 ' + rg(a, b) + '，' + (runs.length === 1 ? (a === b ? '這天' : '這幾天') + '的帳算在' + nm(runs[0].w) : runs.map(function(r){ return rg(r.s, r.e) + ' 算在' + nm(r.w); }).join('、'))); });
   return out.length ? '<div class="tfchg" style="margin-top:6px">' + out.join('<br>') + '</div>' : '';
 }
 function legLabel(g){ return g ? (esc(g.name || '未命名') + (g.country ? ' · ' + esc(g.country) : '')) : '未分段'; }
@@ -1914,7 +1923,7 @@ function bindGuard(box){
   var a = box.querySelector('#actSec'); if(a) a.ontoggle = function(){ S.actOpen = a.open; saveLocal(); };
   var d = box.querySelector('#delSec'); if(d) d.ontoggle = function(){ S.delOpen = d.open; saveLocal(); };
 }
-function toast(m){ var el = document.getElementById('toast'); el.textContent = m; el.style.opacity = 1; el._at = Date.now(); clearTimeout(el._t); el._t = setTimeout(function(){ el.style.opacity = 0; }, 2000); }
+function toast(m){ var el = document.getElementById('toast'); el.textContent = m; el.style.opacity = 1; el._at = Date.now(); clearTimeout(el._t); el._t = setTimeout(function(){ el.style.opacity = 0; }, Math.min(6000, Math.max(2000, String(m).length * 90))); }  /* T1211-08：長提示多停一下 */
 function copyText(s, msg){
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(s).then(function(){ toast(msg||'已複製'); }, function(){ fbCopy(s,msg); }); }
   else fbCopy(s, msg);
@@ -2383,6 +2392,16 @@ function amtRaw(v){ v = String(v == null ? '' : v);
   if(/\d\.\d{3},\d{1,2}\s*$/.test(v) || /^\s*\d{1,3}(\.\d{3})+,\d+/.test(v)) v = v.replace(/\./g, '').replace(',', '.');  /* 歐洲格式 1.234,56 */
   v = v.replace(/[０-９．]/g, function(c){ return c === '．' ? '.' : String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9.]/g, ''); var i = v.indexOf('.'); if(i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 4);
   var ip = v.indexOf('.'), ia = ip >= 0 ? v.slice(0, ip) : v; ia = ia.replace(/^0+(?=\d)/, ''); if(ia.length > 12){ ia = ia.slice(0, 12); amtRaw.cut = 1; } v = ia + (ip >= 0 ? v.slice(ip) : '');  /* T1211-06：最多 12 位數，避免太長被切 */
+  return v; }
+/* T1211-08：貼上的金額判讀（12,50＝12.5、1.234.567＝1234567、1 234,56＝1234.56）；打字時不套用 */
+function amtPasteNorm(v){ v = String(v == null ? '' : v).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[，]/g, ',').replace(/[．]/g, '.');
+  var gs = v.match(/[.,]?\d(?:[\d.,'’]|[ \u00a0](?=\d{3}(?!\d)))*/g) || [];  /* 只取數字最多的那一組（「2人 ¥3,500」取 3,500） */
+  var best = ''; gs.forEach(function(x){ if(x.replace(/\D/g, '').length > best.replace(/\D/g, '').length) best = x; }); v = best.replace(/[.,'’\s]+$/, '');
+  if(/^0,\d+$/.test(v)) return v.replace(',', '.');
+  v = v.replace(/[^\d.,\s\u00a0'’]/g, '').trim().replace(/[\s\u00a0'’]+(?=\d{3}\b)/g, '').replace(/\s+/g, '');
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v) && (v.split('.').length > 2 || /,/.test(v))) return v.replace(/\./g, '').replace(',', '.');
+  if(/^\d+,\d{1,2}$/.test(v)) return v.replace(',', '.');
+  if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v)) return v.replace(/,/g, '');
   return v; }
 function amtShow(v){ v = amtRaw(v); if(v === '') return ''; var i = v.indexOf('.'), a = i >= 0 ? v.slice(0, i) : v, b = i >= 0 ? v.slice(i) : ''; a = a.replace(/^0+(?=\d)/, ''); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + b; }
 function amtInput(el){
@@ -3098,7 +3117,7 @@ var SEC_SVG = {
   oth:'<path d="M9 5l-5 2v12l5-2 6 2 5-2V5l-5 2-6-2z"/><path d="M9 5v12M15 7v12"/>',
   look:'<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-.4-.2-.8-.5-1-.3-.3-.5-.6-.5-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/>'
 };
-function secIcon(key){ var t = SEC_TINT[key] || SEC_TINT.set; return '<span style="display:inline-flex;width:38px;height:38px;border-radius:12px;background:' + lighten(t[1], 0.86) + ';background:color-mix(in srgb,' + t[1] + ' 14%,var(--card));align-items:center;justify-content:center;vertical-align:middle;margin-right:9px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="' + t[1] + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (SEC_SVG[key] || '') + '</svg></span>'; }
+function secIcon(key){ var t = SEC_TINT[key] || SEC_TINT.set; return '<span style="display:inline-flex;flex:none;width:38px;height:38px;border-radius:12px;background:' + lighten(t[1], 0.86) + ';background:color-mix(in srgb,' + t[1] + ' 14%,var(--card));align-items:center;justify-content:center;vertical-align:middle;margin-right:9px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="' + t[1] + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (SEC_SVG[key] || '') + '</svg></span>'; }
 /* 依字數縮字級（大數字不被切）：base 為 cap 字以內的 px */
 function fsFit(txt, base, cap){ var n = String(txt).length; return n <= cap ? base : Math.max(Math.round(base * cap / n), Math.round(base * .5)); }
 function budDots(pc){ var n = Math.round(Math.min(100, pc) / 10), h = ''; for(var i = 0; i < 10; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>'; return '<span class="bdots">' + h + '</span>'; }
@@ -3128,6 +3147,10 @@ function renderLedger(){
   var tiles = '<div class="tile tb"><div class="tl">大家共花</div><div class="tv" style="font-size:' + fsFit(fmt(total), 29, 7) + 'px">' + fmt(total) + '</div><div class="ts2">' + t.home + '</div></div>';
   if(MU && myAll && myUnpaid > 0.5){
     tiles += '<div class="tile tr" id="dashUnpaid"><div class="tl">我要付</div><div class="tv" style="font-size:' + fsFit(fmt(myUnpaid), 29, 7) + 'px">' + fmt(myUnpaid) + '</div><div class="ts2">' + t.home + '・去結算 ›</div></div>';
+  } else if(MU && pi.back > 0.5 && !(pi.inc > 0.5)){
+    tiles += '<div class="tile tn" id="dashUnpaid"><div class="tl">要退回</div><div class="tv" style="color:var(--warnTx);font-size:' + fsFit(fmt(pi.back), 29, 7) + 'px">' + fmt(pi.back) + '</div><div class="ts2">對方多轉了・去結算 ›</div></div>';
+  } else if(MU && pi.over > 0.5){
+    tiles += '<div class="tile tn" id="dashUnpaid"><div class="tl">多轉了</div><div class="tv" style="color:var(--warnTx);font-size:' + fsFit(fmt(pi.over), 29, 7) + 'px">' + fmt(pi.over) + '</div><div class="ts2">等對方退回・去結算 ›</div></div>';
   } else if(MU){
     tiles += '<div class="tile tg"><div class="tl">我要付</div><div class="tv" style="display:flex;align-items:center;gap:6px">' + svgi('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/>', 30) + '結清</div><div class="ts2">不用再轉</div></div>';
   } else if(t.members.length){
@@ -3418,7 +3441,31 @@ function settleModel(t){
       }
     });
   });
-  finalCalc.transfers = greedyTf(ub2);
+  /* T1211-08：轉帳方向對調或對象換了，之前已轉（有記金額）的那筆照算進餘額 */
+  var _np = 'NET|' + (_sp ? _sp.id + '|' : ''), _uu = finalCalc.units || {}, _dk = {};
+  days.forEach(function(dy){ _dk[dy.date] = dy.keys; });
+  var _orph = [];
+  Object.keys(t.tfDone || {}).forEach(function(k){
+    var e = t.tfDone[k]; if(!e || e.a == null || !(e.a > 0)) return;
+    var m, d = null;
+    if(k.indexOf(_np) === 0){ m = /^([^|>]+)>([^|>]+)$/.exec(k.slice(_np.length)); }
+    else if(/^\d{4}-\d\d-\d\d\|/.test(k)){ d = k.slice(0, 10); if(!inPer(_sp, d)) return; if((_dk[d] || []).indexOf(k) >= 0) return; m = /^([^|>]+)>([^|>]+)$/.exec(k.slice(11)); }
+    if(!m || !_uu[m[1]] || !_uu[m[2]]) return;
+    _orph.push({ key: k, from: m[1], to: m[2], a: e.a, net: !d });
+  });
+  var _tfOf = function(list){ var u = {}; Object.keys(ub2).forEach(function(k){ u[k] = ub2[k]; }); list.forEach(function(o){ u[o.from] = (u[o.from] || 0) + o.a; u[o.to] = (u[o.to] || 0) - o.a; }); return greedyTf(u); };
+  /* 以「最後轉帳清單」為準：清單裡沒有的已轉都算進餘額，反覆到穩定（最多 8 次） */
+  var _all = _orph, _inc = [], _ft = greedyTf(ub2), _sig = '';
+  for(var _it = 0; _it < 8; _it++){
+    var _ks = _ft.map(function(f){ return _np + f.from + '>' + f.to; });
+    var _ni = _all.filter(function(o){ return !o.net || _ks.indexOf(o.key) < 0 || _inc.indexOf(o) >= 0 && _it > 4; });
+    var _s2 = _ni.map(function(o){ return o.key; }).join(',');
+    if(_s2 === _sig) break;
+    _sig = _s2; _inc = _ni; _ft = _tfOf(_inc);
+  }
+  var _kf = _ft.map(function(f){ return _np + f.from + '>' + f.to; });
+  _inc = _inc.filter(function(o){ return !o.net || _kf.indexOf(o.key) < 0; }); _ft = _tfOf(_inc);
+  finalCalc.transfers = _ft; finalCalc.orph = _inc;
   finalCalc.transfers.forEach(function(f){ tfReg(t, 'NET|' + (_sp ? _sp.id + '|' : '') + f.from + '>' + f.to, f.amt); });
   var ft = fundTotals(t, _sp);
   var contribBy = {};
@@ -3463,6 +3510,8 @@ function tfAmtNow(t, key){ var m = t && _tfAmt[t.code]; return m && m[key] != nu
 function tfChg(t, key){ var e = t.tfDone[key]; if(!e || e.a == null) return false; var r = tfAmtNow(t, key); return r != null && Math.round(r) !== Math.round(e.a); }
 /* 金額變了：之前已轉的 a 是真的錢，只要補差額（或對方要退） */
 function tfRem(t, key, amt){ return tfChg(t, key) ? Math.max(0, amt - t.tfDone[key].a) : amt; }
+/* T1211-08：多轉了（金額變小）＝等對方退回的金額 */
+function tfOver(t, key, amt){ return tfChg(t, key) ? Math.max(0, t.tfDone[key].a - amt) : 0; }
 function tfOn(t, key){ return !!t.tfDone[key] && !tfChg(t, key); }
 function tfMark(t, key, ok){ var now = Date.now(), e = { ts: now }; if(ok) e.ok = now; var a = tfAmtNow(t, key); if(a != null) e.a = Math.round(a * 100) / 100; t.tfDone[key] = e; }
 function tfChgLab(t, key){
@@ -3613,6 +3662,7 @@ function bindPay(box, rerender){
   box.querySelectorAll('[data-rcv]').forEach(function(el){
     el.onclick = function(ev){
       ev.stopPropagation();
+      var _k = el.dataset.rcv, _na = tfAmtNow(t, _k); if(_na != null && tfOver(t, _k, _na) > 0.5 && tfRem(t, _k, _na) < 0.5){ toast('對方多轉了 ' + fmt(tfOver(t, _k, _na)) + '，請先退回，再請對方勾一次'); return; }
       if(!confirm('確認已收到這筆款項？')) return;
       tfMark(t, el.dataset.rcv, true);
       bumpMeta('tfDone'); saveLocal(); pushCloud(); rerender(); toast('已核銷 ✅');
@@ -3929,10 +3979,18 @@ function renderSettle(){
       var _setTxt = function(m){ var s0 = t.settled[m.id], a0 = Number(s0.amt) || 0; return esc(m.name || '?') + ' ' + (a0 < 0 ? '付 ' : (a0 > 0 ? '收 ' : '')) + (member(s0.via) ? esc(mname(s0.via)) + ' ' : '') + fmt(Math.abs(a0)) + (s0.date ? '（' + mdShort(s0.date) + '）' : ''); };
       if(_myMs.length && _mySet.length === _myMs.length && !outPend.length && !outWait.length && !incOpen.length){
         html += '<div class="bigst g"><div class="bl">已提前結清</div><div class="bs" style="margin-top:6px;font-size:16px">' + _mySet.map(_setTxt).join('<br>') + '</div></div>';
+      } else if(outPend.length && sumOf(outPend) < 0.5){
+        var _ov = 0; outPend.forEach(function(it){ _ov += tfOver(t, it.key, it.amt); });
+        html += '<div class="bigst a"><div class="bl">' + who + '多轉了 ' + fmt(_ov) + '</div><div class="bs" style="margin-top:4px">等對方退回，收到後再勾一次</div></div>';
       } else if(outPend.length){
-        html += '<div class="bigst r"><div class="bl">' + who + '要付</div><div class="bv">' + fmt(sumOf(outPend)) + '</div><div class="bs">' + t.home + '・轉給 ' + nU(outPend, 'to') + (hasFam(t) ? ' 戶' : ' 人') + '</div></div>';
+        var _ov2 = 0, _op2 = outPend.filter(function(it){ _ov2 += tfOver(t, it.key, it.amt); return tfRem(t, it.key, it.amt) > 0.5; });
+        html += '<div class="bigst r"><div class="bl">' + who + '要付</div><div class="bv">' + fmt(sumOf(outPend)) + '</div><div class="bs">' + t.home + '・轉給 ' + nU(_op2, 'to') + (hasFam(t) ? ' 戶' : ' 人') + (_ov2 > 0.5 ? '<br>另有多轉 ' + fmt(_ov2) + '，等對方退回' : '') + '</div></div>';
       } else if(outWait.length){
         html += '<div class="bigst a"><div class="bl">' + who + '已轉 ' + fmt(sumOf(outWait)) + '</div><div class="bs" style="margin-top:4px">等對方確認收到</div></div>';
+      } else if(incOpen.length && sumOf(incOpen) < 0.5){
+        var _bk = 0; incOpen.forEach(function(it){ if(tfState(t, it.key) === 0) _bk += tfOver(t, it.key, it.amt); });
+        html += _bk > 0.5 ? '<div class="bigst a"><div class="bl">' + who + '要退回 ' + fmt(_bk) + '</div><div class="bs" style="margin-top:4px">對方多轉了，退回後請對方再勾一次</div></div>'
+          : '<div class="bigst g"><div class="bl">' + who + '要收</div><div class="bv">0</div></div>';
       } else if(incOpen.length){
         html += '<div class="bigst g"><div class="bl">' + who + '要收</div><div class="bv">' + fmt(sumOf(incOpen)) + '</div><div class="bs">' + t.home + '・來自 ' + nU(incOpen, 'from') + (hasFam(t) ? ' 戶' : ' 人') + '</div></div>';
       } else {
@@ -3947,7 +4005,7 @@ function renderSettle(){
             '<div class="payto">' + uAv(toU, 50) + '<div style="min-width:0"><div class="pn">' + uName(toU) + '</div><div class="pb">' + (toU.bank ? esc(toU.bank) : '尚未登記帳戶') + '</div></div><div class="pa">' + fmt(it.amt) + '</div></div>' +
             (st === 1 ? '<div style="margin-top:8px">' + tfStLab(st, toU.name) + '</div>' : tfChgLab(t, it.key)) +
             '<div class="pbtns">' + (toU.acct || toU.bankc ? '<button class="b3d w sm" data-cpa="' + encodeURIComponent(toU.acct || toU.bankc) + '">' + svgi(IC.copy, 18) + '複製帳號</button>' : '') +
-            '<label class="b3d sm' + (st ? ' w' : '') + '"><input type="checkbox" data-tfk="' + it.key + '"' + (st ? ' checked' : '') + '>' + (st ? '已轉好・還原' : svgi('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20) + '我轉好了') + '</label></div>';
+            '<label class="b3d sm' + (st ? ' w' : '') + '"><input type="checkbox" data-tfk="' + it.key + '"' + (st ? ' checked' : '') + '>' + (st ? '已轉好・還原' : svgi('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20) + (tfRem(t, it.key, it.amt) < 0.5 && tfOver(t, it.key, it.amt) > 0.5 ? '已收到退回' : '我轉好了')) + '</label></div>';
         });
         html += '</div>';
       }
@@ -3956,7 +4014,7 @@ function renderSettle(){
         inc.forEach(function(it){
           var fromU = units[it.from], st = tfState(t, it.key);
           html += '<div class="rgrow">' + uAv(fromU, 36) + '<div class="rw"><b>' + uName(fromU) + '</b>' + (st === 1 ? '<small>已轉，請確認</small>' : '') + '</div><span class="ra">' + fmt(it.amt) + '</span>' +
-            (st === 2 ? '<span class="stag d">已收</span>' : st === 1 ? '' : '<span class="stag n">未轉</span><button class="btn mini" data-rcv="' + it.key + '" style="padding:3px 10px;font-size:12px">已收到</button>') + tfBtns(t, it.key, it.to) + '</div>' + tfChgLab(t, it.key);
+            (st === 2 ? '<span class="stag d">已收</span>' : st === 1 ? '' : tfRem(t, it.key, it.amt) < 0.5 && tfOver(t, it.key, it.amt) > 0.5 ? '<span class="stag w">要退回 ' + fmt(tfOver(t, it.key, it.amt)) + '</span>' : '<span class="stag n">未轉</span><button class="btn mini" data-rcv="' + it.key + '" style="padding:3px 10px;font-size:12px">已收到</button>') + tfBtns(t, it.key, it.to) + '</div>' + tfChgLab(t, it.key);
         });
         html += '</div>';
       }
@@ -4299,7 +4357,7 @@ function reportData(t, M){
     var h = homeAmt(e);
     if(!minD || e.date < minD) minD = e.date;
     if(!maxD || e.date > maxD) maxD = e.date;
-    byCat[e.cat] = (byCat[e.cat] || 0) + h;
+    var _ck = catInfo(e.cat)[0]; byCat[_ck] = (byCat[_ck] || 0) + h;
     if(e.payer === FUND) fund += h; else if(e.card) card += h; else cash += h;
     if(!top || h > top.h) top = { h: h, desc: e.desc, date: e.date };
   });
@@ -4689,7 +4747,7 @@ function renderStats(){
     var h = homeAmt(e);
     total += h;
     if(!e.priv) gtotal += h;
-    byCat[e.cat] = (byCat[e.cat] || 0) + h;
+    var _ck = catInfo(e.cat)[0]; byCat[_ck] = (byCat[_ck] || 0) + h;
     byDay[e.date] = (byDay[e.date] || 0) + h;
     if(!e.priv) byPayer[e.payer] = (byPayer[e.payer] || 0) + h;
     if(e.payer === FUND) fund += h; else if(e.card) card += h; else cash += h;
@@ -4738,7 +4796,7 @@ function renderStats(){
   html += '<div class="card"><div class="ttl2">錢花去哪' + (es.length !== ges.length ? '（含私人）' : '') + '</div>' +
     '<div class="dnw"><div class="donut2 sm" style="background:conic-gradient(' + stops.join(',') + ')"><div class="dc"><b style="font-size:' + fsFit(bigAmt(total), 18, 7) + 'px">' + bigAmt(total) + '</b><span>總支出</span></div></div><div class="dnl">' +
     cats.map(function(c){
-      return '<div class="crow">' + catBox(c, 36) + '<span class="cn">' + catInfo(c)[2] + '</span><span class="cv" style="font-size:' + (bigAmt(byCat[c]).length > 9 ? 14 : 16) + 'px">' + bigAmt(byCat[c]) + '</span></div>';
+      return '<div class="crow"><span class="dndot" style="background:' + (CAT_COLORS[c] || '#888') + '"></span>' + catBox(c, 36) + '<span class="cn">' + catInfo(c)[2] + '</span><span class="cv" style="font-size:' + (bigAmt(byCat[c]).length > 9 ? 14 : 16) + 'px">' + bigAmt(byCat[c]) + '</span></div>';
     }).join('') + '</div></div></div>';
   /* 每天花多少：日曆磚塊 */
   var dkeys = Object.keys(byDay).sort();
@@ -4752,7 +4810,7 @@ function renderStats(){
   var abbr = function(v){ if(v >= 1e8) return (Math.round(v / 1e7) / 10) + '億'; if(v >= 1e6) return Math.round(v / 1e4) + '萬'; if(v >= 1e5) return (Math.round(v / 1e3) / 10) + '萬'; return fmt(v); };
   var brick = function(d, showW){
     var v = byDay[d] || 0, L = lvl(v), vs = v > 0.5 ? (showW ? fmt(v) : abbr(v)) : '—';
-    return '<div class="brk l' + L + '"' + (L ? ' data-day="' + d + '"' : '') + '>' + (showW ? '<div class="bw">週' + wdOf(d) + '</div>' : '') +
+    return '<div class="brk l' + L + '"' + (L ? ' tabindex="0" role="button" data-kb="1" data-day="' + d + '"' : '') + '>' + (showW ? '<div class="bw">週' + wdOf(d) + '</div>' : '') +
       '<div class="bd">' + ((Number(d.slice(8,10)) === 1 && !showW) || (showW && !t.startDate) ? mdShort(d) : Number(d.slice(8,10))) + '</div><div class="ba"' + (showW ? ' style="font-size:' + fsFit(vs, 16, 6) + 'px"' : '') + '>' + vs + '</div></div>';
   };
   if(_span > 62){
@@ -4760,7 +4818,7 @@ function renderStats(){
     dkeys.forEach(function(d){ var k = d.slice(0, 7); if(byMon[k] == null){ byMon[k] = 0; monKeys.push(k); mFirst[k] = d; } byMon[k] += byDay[d]; });
     monKeys.forEach(function(k){ if(byMon[k] > mx2) mx2 = byMon[k]; });
     html += '<div class="card"><div class="ttl2">每月花多少（顏色越深花越多）</div><div class="calm">' +
-      monKeys.map(function(k){ var L = lvl(byMon[k], mx2); return '<div class="brk l' + L + '"' + (L ? ' data-day="' + mFirst[k] + '"' : '') + '><div class="bw">' + k.slice(0, 4) + '</div><div class="bd">' + Number(k.slice(5, 7)) + ' 月</div><div class="ba">' + abbr(byMon[k]) + '</div></div>'; }).join('') +
+      monKeys.map(function(k){ var L = lvl(byMon[k], mx2); return '<div class="brk l' + L + '"' + (L ? ' tabindex="0" role="button" data-kb="1" data-day="' + mFirst[k] + '"' : '') + '><div class="bw">' + k.slice(0, 4) + '</div><div class="bd">' + Number(k.slice(5, 7)) + ' 月</div><div class="ba">' + abbr(byMon[k]) + '</div></div>'; }).join('') +
       '</div><div class="hint" style="margin-top:8px;text-align:center">跨度較長，改按月顯示・點方塊看該月帳目</div></div>';
   } else {
   html += '<div class="card"><div class="ttl2">每天花多少（顏色越深花越多）</div>';
@@ -4818,7 +4876,7 @@ function ctyStatsHtml(t, es, p){
     if(o.days) sub.push(o.days + ' 天');
     sub.push(o.n + ' 筆');
     sub = sub.map(function(x){ return '<span style="white-space:nowrap">' + x + '</span>'; });
-    return '<div class="ctyr" data-cty="' + encodeURIComponent(c) + '"><div class="cl1"><div class="cn1">' + esc(c) + '<span class="cpc">' + (tot > 0 ? Math.round(o.h / tot * 100) : 0) + '%</span></div><div class="cs1">' + sub.join('・') + '</div></div>' +
+    return '<div class="ctyr" tabindex="0" role="button" data-kb="1" data-cty="' + encodeURIComponent(c) + '"><div class="cl1"><div class="cn1">' + esc(c) + '<span class="cpc">' + (tot > 0 ? Math.round(o.h / tot * 100) : 0) + '%</span></div><div class="cs1">' + sub.join('・') + '</div></div>' +
       '<div class="cr1"><div class="cv1">' + fmt(o.h) + '</div>' + (o.days ? '<div class="cd1">每天 ' + fmt(o.h / o.days) + '</div>' : '') + '</div>' + CHEV + '</div>';
   }).join('') + '<div class="hint" style="margin-top:8px">依帳的日期落在哪個所在地分段自動分國家；點國家看該國帳目</div></div>';
 }
@@ -4828,7 +4886,7 @@ function curStatsHtml(t, byCur){
   ks.sort(function(a, b){ return byCur[b].home - byCur[a].home; });
   return '<div class="card curc"><div class="ttl2">各幣別花多少</div>' + ks.map(function(c){
     var x = byCur[c];
-    return '<div class="curr" data-curf="' + esc(c) + '" style="cursor:pointer"><span class="ctag">' + esc(c) + '</span><div class="cm"><div class="ca">' + _fmtNat(x.amt, c) + '</div><div class="cn">' + x.n + ' 筆</div></div>' +
+    return '<div class="curr" tabindex="0" role="button" data-kb="1" data-curf="' + esc(c) + '" style="cursor:pointer"><span class="ctag">' + esc(c) + '</span><div class="cm"><div class="ca">' + _fmtNat(x.amt, c) + '</div><div class="cn">' + x.n + ' 筆</div></div>' +
       '<div class="ch"><div class="cx">≈ ' + t.home + '</div><div class="cy">' + fmt(x.home) + '</div></div>' + CHEV + '</div>';
   }).join('') + '<div class="hint" style="margin-top:8px">原幣合計，右邊換算成 ' + t.home + '（刷卡含手續費）；不含借款；點幣別看那些帳</div></div>';
 }
@@ -5916,7 +5974,12 @@ function clearDemo(){
 }
 
 /* ───── 雲端 ───── */
+document.addEventListener('focusin', function(ev){ var el = ev.target; if(!el || !el.getAttribute || !el.getAttribute('data-kb')) return; var r = el.getBoundingClientRect(); if(r.bottom > innerHeight - 170 || r.top < 90) try{ el.scrollIntoView({ block: 'center' }); }catch(x){} });
+document.addEventListener('keydown', function(ev){ var el = ev.target; if(!el || !el.getAttribute || !el.getAttribute('data-kb')) return; if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); el.click(); } });  /* T1211-08 */
+/* T1211-08：換到別的旅程就把範例還原（改過的範例不留著） */
+function demoDrop(){ if(S.cur === DEMO_CODE || !S.trips[DEMO_CODE]) return; delete S.trips[DEMO_CODE]; if(S.me) delete S.me[DEMO_CODE]; if(S.privExp) delete S.privExp[DEMO_CODE]; if(S.lock) delete S.lock[DEMO_CODE]; if(S.nuked) delete S.nuked[DEMO_CODE]; saveLocal(); }
 function startListen(){
+  try{ demoDrop(); var _db = document.getElementById('demoBar'), _tt = trip(); if(_db) _db.style.display = (_tt && _tt._demo) ? 'flex' : 'none'; }catch(x){}
   var t = trip(), C = window._cloud;
   if(!C || !C.ready) return;
   /* T1211-02：停掉已封存、已結束或已刪除旅程的舊監聽；目前旅程與進行中旅程照舊 */
@@ -5961,7 +6024,8 @@ function applyRemote(code, remote, fromCache){
     if(grpNewer('tfDone')){ local.tfDone = remote.tfDone || {}; setMt('tfDone'); }
     local.metaMt = Math.max(local.metaMt || 0, remote.metaMt || 0);
     var map = {}, rpush = false, rseen = {};
-    ['info','members','fund','templates','tfDone'].forEach(function(g){ if((local.mt[g] || 0) > ((remote.mt && remote.mt[g]) || remote.metaMt || 0)) rpush = true; });  /* 本機設定比雲端新（例如舊版蓋掉）：補推 */
+    ['info','members','fund','templates','tfDone'].forEach(function(g){ if((local.mt[g] || 0) > ((remote.mt && remote.mt[g]) || remote.metaMt || 0)) rpush = true; });
+    if(local.rtDis && Object.keys(local.rtDis).some(function(k){ return !(remote.rtDis && remote.rtDis[k]); })) rpush = true;  /* T1211-08：舊版 App 把關掉的順路卡清掉了：補推 */  /* 本機設定比雲端新（例如舊版蓋掉）：補推 */
     (local.expenses || []).forEach(function(e){ map[e.id] = e; });
     (remote.expenses || []).forEach(function(re){
       var le = map[re.id]; rseen[re.id] = 1;
@@ -6026,23 +6090,24 @@ function syncText(){
 }
 /* 我的待付（與帳本原邏輯相同：總結算淨額、未勾選者） */
 function myPayInfo(t){
-  var r = { MU: null, unpaid: 0, all: 0, toMe: 0, M: null };
+  var r = { MU: null, unpaid: 0, all: 0, toMe: 0, M: null, over: 0 };
   if(!me()) return r;
   var meM = member(me()); if(!meM) return r;
   r.MU = unitId(t, meM);
   var Ms = settleModel(t); r.M = Ms;
   if(!S.netOff){
-    (Ms.finalCalc.transfers || []).forEach(function(f){ if(f.from !== r.MU) return; r.all++; if(!tfOn(t, netKey(t, f.from, f.to))) r.unpaid += tfRem(t, netKey(t, f.from, f.to), f.amt); });
+    (Ms.finalCalc.transfers || []).forEach(function(f){ if(f.from !== r.MU) return; r.all++; var k0 = netKey(t, f.from, f.to); if(!tfOn(t, k0)){ r.unpaid += tfRem(t, k0, f.amt); r.over += tfOver(t, k0, f.amt); } });
   } else {
-    Ms.days.forEach(function(dy){ dy.calc.transfers.forEach(function(f, i){ if(f.from !== r.MU) return; r.all++; if(!tfOn(t, dy.keys[i])) r.unpaid += tfRem(t, dy.keys[i], f.amt); }); });
+    Ms.days.forEach(function(dy){ dy.calc.transfers.forEach(function(f, i){ if(f.from !== r.MU) return; r.all++; if(!tfOn(t, dy.keys[i])){ r.unpaid += tfRem(t, dy.keys[i], f.amt); r.over += tfOver(t, dy.keys[i], f.amt); } }); });
   }
   r.toMe = netItems(t, Ms).filter(function(it){ return it.to === r.MU && tfState(t, it.key) === 1; }).length;
   /* 4-2／4-3：已轉待確認、要收的金額（只供顯示） */
-  r.wait = 0; r.inc = 0;
+  r.wait = 0; r.inc = 0; r.back = 0;
   netItems(t, Ms).forEach(function(it){
     var st = tfState(t, it.key);
     if(it.from === r.MU && st === 1) r.wait += it.amt;
     if(it.to === r.MU && st !== 2) r.inc += st === 0 ? tfRem(t, it.key, it.amt) : it.amt;
+    if(it.to === r.MU && st === 0) r.back += tfOver(t, it.key, it.amt);
   });
   return r;
 }
@@ -6064,8 +6129,10 @@ function myPayInfoHome(t){ return withHomePer(t, function(p){ var r = myPayInfo(
 /* 首頁／第一層的我的狀態：[類型, 金額]；類型 owe/wait/inc/ok */
 function myStatus(pi){
   if(pi.unpaid > 0.5) return ['owe', pi.unpaid];
+  if(pi.over > 0.5) return ['back', pi.over];
   if(pi.wait > 0.5) return ['wait', pi.wait];
   if(pi.inc > 0.5) return ['inc', pi.inc];
+  if(pi.back > 0.5) return ['refund', pi.back];
   return ['ok', 0];
 }
 function catBox(key, px){
@@ -6138,6 +6205,8 @@ function pickCardHtml(code){
         var pi = myPayInfoHome(t), ms = myStatus(pi);
         if(pi.MU){
           if(ms[0] === 'owe') owe = '<div class="to">我還要付 ' + bigMoney(t.home, ms[1]) + '</div>';
+          else if(ms[0] === 'refund') owe = '<div class="to" style="color:var(--warnTx)">要退回 ' + bigMoney(t.home, ms[1]) + '</div>';
+          else if(ms[0] === 'back') owe = '<div class="to" style="color:var(--warnTx)">多轉了 ' + bigMoney(t.home, ms[1]) + '，等對方退回</div>';
           else if(ms[0] === 'wait') owe = '<div class="to" style="color:var(--warnTx)">已轉 ' + bigMoney(t.home, ms[1]) + '，待確認</div>';
           else if(ms[0] === 'inc') owe = '<div class="to" style="color:var(--ok)">我要收 ' + bigMoney(t.home, ms[1]) + '</div>';
         }
@@ -6211,6 +6280,8 @@ function renderHome(){
   if(pi.MU){
     var _ms = myStatus(pi), _wh = (unitId(t, member(me())).charAt(0) === 'f') ? '我家' : '我';
     oweH = _ms[0] === 'owe' ? '<div class="rl">' + _wh + '還要付' + _hp + '</div><div class="rbig">' + bigMoney(t.home, _ms[1]) + '</div>'
+         : _ms[0] === 'refund' ? '<div class="rl">' + _wh + '要退回（對方多轉）' + _hp + '</div><div class="rbig" style="color:var(--warnTx)">' + bigMoney(t.home, _ms[1]) + '</div>'
+         : _ms[0] === 'back' ? '<div class="rl">' + _wh + '多轉了，等對方退回' + _hp + '</div><div class="rbig" style="color:var(--warnTx)">' + bigMoney(t.home, _ms[1]) + '</div>'
          : _ms[0] === 'wait' ? '<div class="rl">' + _wh + '已轉，待確認' + _hp + '</div><div class="rbig" style="color:var(--warnTx)">' + bigMoney(t.home, _ms[1]) + '</div>'
          : _ms[0] === 'inc' ? '<div class="rl">' + _wh + '要收' + _hp + '</div><div class="rbig ok">' + bigMoney(t.home, _ms[1]) + '</div>'
          : '<div class="rl">' + _wh + '還要付' + _hp + '</div><div class="rbig ok">已結清</div>';
@@ -6296,6 +6367,8 @@ function itBox(type, px){ var y = IT_TYPES[type] || IT_TYPES.other; px = px || 4
   return '<span class="itbx" style="width:' + px + 'px;height:' + px + 'px;border-radius:' + Math.round(px * .3) + 'px;background:' + y[3] + ';background:color-mix(in srgb,' + y[2] + ' 15%,var(--card));color:' + y[2] + '">' + itIco(type, Math.round(px * .52), y[2]) + '</span>'; }
 /* T1211-06 逐欄合併：記下每站被讀到時的樣子（不存檔、不上雲），itTouch 時比對出改了哪些欄位，記在 _fm */
 var IT_NOFM = { _mt:1, _fm:1 };
+/* T1211-08：刪除後「連帶改到」的欄位（排序、交通）不算重新修改，不會讓刪掉的站復活 */
+var IT_DERIV = { _del:1, dby:1, dat:1, ord:1, mode:1, mins:1, ma:1, mf:1 };
 function itSnapStr(x){ var o = {}; Object.keys(x).forEach(function(k){ if(!IT_NOFM[k]) o[k] = JSON.stringify(x[k]); }); return o; }
 function itSnap(x){ if(x && !x.__s){ try{ Object.defineProperty(x, '__s', { value: itSnapStr(x), writable: true, configurable: true, enumerable: false }); }catch(e){} } return x; }
 function itList(t){ return ((t && t.itin) || []).filter(function(x){ itSnap(x); return !x._del; }); }
@@ -6371,6 +6444,11 @@ function itMerge(l, r){
     if(k in src) out[k] = JSON.parse(JSON.stringify(src[k])); else delete out[k];
   });
   var fm = {}; Object.keys(lf).concat(Object.keys(rf)).forEach(function(k){ fm[k] = Math.max(lf[k] || 0, rf[k] || 0); });
+  if(out._del){  /* T1211-08：刪除之後另一邊又改了這站 → 以較晚的修改為準（和帳目規則一致） */
+    var dOf = function(x, f){ return x._del ? (f._del || x.dat || x._mt || 0) : 0; }, dl = dOf(l, lf), dr = dOf(r, rf), dT = Math.max(dl, dr), rev = 0, rsrc = null;
+    [[l, lf, dl], [r, rf, dr]].forEach(function(p){ if(p[0]._del && p[2] === dT) return; Object.keys(p[1]).forEach(function(k){ if(!IT_DERIV[k] && p[1][k] > dT && p[1][k] > rev){ rev = p[1][k]; rsrc = p[0]; } }); });
+    if(rev){ out._del = false; fm._del = rev; if(rsrc.rsv && rsrc.rsv.img && out.rsv && !out.rsv.img) out.rsv.img = rsrc.rsv.img; }
+  }
   out._fm = fm; out._mt = Math.max(l._mt || 0, r._mt || 0);
   var co = canonJ(out); if(co !== canonJ(Object.assign({}, l, { _fm: fm, _mt: out._mt })) && co !== canonJ(Object.assign({}, r, { _fm: fm, _mt: out._mt }))) out._mt += 1;  /* 兩邊合出新內容：時間 +1，舊版 App 也會收 */
   return out;
@@ -6577,6 +6655,8 @@ function itPlace(t, y){
 function itFixFirst(t, date){ var f = itDayList(t, date)[0]; if(f && (f.mode || f.mins || f.ma || f.mf)){ f.mode = ''; f.mins = ''; delete f.ma; delete f.mf; itTouch(f); } }
 /* 手填分鐘的來源：上一站 id＋它連的 Google 店家（店家換了也算換站） */
 function itMfOf(p){ return p ? p.id + (p.g && p.g.id ? '@' + p.g.id : '') : ''; }
+/* T1211-08：上一站換了才算（同一站只是連上或取消 Google 不算；同一站換成別家店算） */
+function itMfChg(mf, p){ if(!mf || !p) return false; var a = String(mf).split('@'); if(a[0] !== p.id) return true; return !!(a[1] && p.g && p.g.id && a[1] !== p.g.id); }
 function itNextOrd(t, date){ var m = -1; itDayList(t, date).forEach(function(y){ if((y.ord || 0) > m) m = y.ord || 0; }); return m + 1; }
 function itRsvView(x){
   var md = document.getElementById('moreModal'), b = document.getElementById('moreBody'), r = x.rsv || {};
@@ -6631,7 +6711,7 @@ function renderStop(){
     (isFirst ? '' : '<div class="card itfc"><div class="lbl">從上一站怎麼過來</div>' + seg('sfm', IT_MODES, _SF.mode) +
       '<div class="lbl" style="margin-top:12px">大約幾分鐘' + (_SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) ? '<em class="auto">' + (_SF.ma.est ? '估算' : '自動') + '</em>' : '') + '</div>' + (function(){
         var p = itPrevForForm(t), can = !!(p && p.g && _SF.g && G_MODE[_SF.mode]);
-        var chgH = cur && cur.mf && p && cur.mf !== itMfOf(p) && _SF.mins !== '' && _SF.mins != null && !(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m)) ? '<div class="itx wn" style="margin-top:8px">' + itIco('warn', 18) + '<span>上一站換成「' + esc(p.name) + '」了，這 ' + esc(_SF.mins) + ' 分鐘是之前填的，要不要改？存檔就當作確認</span></div>' : '';
+        var chgH = cur && itMfChg(cur.mf, p) && _SF.mins !== '' && _SF.mins != null && !(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m)) ? '<div class="itx wn" style="margin-top:8px">' + itIco('warn', 18) + '<span>上一站換成「' + esc(p.name) + '」了，這 ' + esc(_SF.mins) + ' 分鐘是之前填的，要不要改？存檔就當作確認</span></div>' : '';
         var cc = can && (_SF.mins === '' || _SF.mins == null) ? gCache(p.g, _SF.g, _SF.mode, _SF.date) : null;
         return '<div class="minrow"><input id="sfMins" type="text" inputmode="numeric" class="itin2" placeholder="' + (cc && cc.m > 0 ? '自動約 ' + cc.m + ' 分，可不填' : '例：20') + '" value="' + esc(_SF.mins) + '">' + (can ? '<button class="gcalc" id="sfCalc">' + (_SF.ma && Number(_SF.mins) === Number(_SF.ma.m) ? '重新計算' : '自動算') + '</button>' : '') + '</div>' +
           (can && _SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) && _SF.ma.f === p.g.id && _SF.ma.t === _SF.g.id ? (_SF.ma.est ? '<div class="hint" style="margin-top:6px">Google 在這個地區沒有大眾運輸資料，用開車時間推估約 ' + _SF.ma.m + ' 分（含走路、等車），建議自己確認。你手動改過就以你填的為準。</div>' : '<div class="hint" style="margin-top:6px">Google 算的：' + esc(p.name) + ' → ' + esc(_SF.name || '這站') + '，' + IT_MODES[_SF.mode][1] + '約 ' + _SF.ma.m + ' 分。你手動改過就以你填的為準。</div>')
@@ -6919,7 +6999,7 @@ function itEff(L, i){
   var ok = !!(p && p.g && x.g && G_MODE[x.mode]);
   var aut = has && x.ma && x.ma.m > 0 && Number(v) === Number(x.ma.m);
   var stale = aut && (!ok || x.ma.f !== p.g.id || x.ma.t !== x.g.id || x.ma.mode !== x.mode);
-  if(has && !stale) return { m: Number(v), auto: aut ? 1 : 0, est: aut && x.ma.est ? 1 : 0, chg: !aut && x.mf && p && x.mf !== itMfOf(p) && x.mf !== p.id + (p.g ? '' : '') ? 1 : 0 };
+  if(has && !stale) return { m: Number(v), auto: aut ? 1 : 0, est: aut && x.ma.est ? 1 : 0, chg: !aut && itMfChg(x.mf, p) ? 1 : 0 };
   if(!ok) return { m:'' };
   var c = gCache(p.g, x.g, x.mode, x.date); if(!c) return { m:'', need: 1 };
   if(c.m < 0) return { m:'', none: 1 };
@@ -7102,7 +7182,7 @@ function itAcPick(s){
     var vs = document.getElementById('v-stop'); if(vs && vs.classList.contains('act') && window._itKeep) window._itKeep();
     if(!d){ toast('抓不到這家的資料，先自己填'); _SF.name = s.main.slice(0, 40); renderStop(); return; }
     var gf = _SF._gf || {}, own = function(k){ var v = String(_SF[k] || '').trim(); return v && v !== String(gf[k] || ''); };
-    var keptOwn = [];
+    var keptOwn = [], _hadG = !!_SF.g;
     _SF.name = (s.main || d.name).slice(0, 40);
     if(!_SF._tman) _SF.type = gTypeOf(d.types);
     var nloc = String(d.loc || '').slice(0, 60), nadr = String(d.laddr || d.addr || '').slice(0, 120);
@@ -7111,7 +7191,8 @@ function itAcPick(s){
     _SF.tel = String(d.tel || '').slice(0, 30);
     _SF._gf = { loc: _SF.loc, addr: _SF.addr, tel: _SF.tel };
     _SF.g = { id: d.id, nm: _SF.name, lat: Math.round(d.lat * 1e6) / 1e6, lng: Math.round(d.lng * 1e6) / 1e6, hrs: d.hrs, closed: d.closed || undefined };
-    toast(keptOwn.length ? '已帶入 Google 資料（你自己填的' + keptOwn.join('、') + '沒改）' : '已帶入 Google 資料');
+    var _pv = itPrevForForm(trip()), _mn = Number(_SF.mins), _mk = _SF.mins !== '' && _SF.mins != null && _mn > 0 && !(_SF.ma && _mn === Number(_SF.ma.m)) && _pv && _pv.g && G_MODE[_SF.mode];  /* T1211-08：自己填的分鐘不改，但要講 */
+    toast((keptOwn.length ? '已帶入 Google 資料（你自己填的' + keptOwn.join('、') + '沒改）' : '已帶入 Google 資料') + (_mk ? '；交通 ' + _mn + ' 分鐘是你自己填的，' + (_hadG ? '換了店家也' : '') + '沒有改，要重算請按「自動算」' : ''));
     if(!_SF.g.closed) delete _SF.g.closed;
     if(_SF.ma && !(Number(_SF.mins) === Number(_SF.ma.m))) {} else if(_SF.ma){ _SF.mins = ''; _SF.ma = null; }
     renderStop();
@@ -7723,6 +7804,9 @@ function closestActiveTripCode(){
   document.getElementById('eDesc').onfocus = function(){ if(F && F.kind !== 'loan') showTplDrop(); };
   document.getElementById('eDesc').onblur = function(){ setTimeout(hideTplDrop, 180); };
   document.getElementById('eAmt').oninput = function(){ amtInput(this); fitAmt(); updateConv(); csHint(); updSplitPer(); };
+  document.getElementById('eAmt').addEventListener('paste', function(ev){ var tx = ev.clipboardData && ev.clipboardData.getData('text'); if(!tx) return; ev.preventDefault(); var el = this, ins = amtPasteNorm(tx); if(!ins){ toast('貼上的內容裡沒有金額'); return; }
+    var ok = false; try{ ok = document.execCommand('insertText', false, ins); }catch(x){}  /* 用 insertText 才能 Ctrl+Z 還原 */
+    if(!ok){ var a = el.selectionStart == null ? el.value.length : el.selectionStart, b = el.selectionEnd == null ? a : el.selectionEnd; el.value = el.value.slice(0, a) + ins + el.value.slice(b); try{ el.setSelectionRange(a + ins.length, a + ins.length); }catch(x){} el.oninput(); } });
   document.getElementById('eAmt').onkeydown = function(ev){
     var p0 = this.selectionStart, p1 = this.selectionEnd; if(p0 == null || p0 !== p1) return;
     if(ev.key === 'Backspace' && p0 > 0 && this.value.charAt(p0 - 1) === ','){ try{ this.setSelectionRange(p0 - 1, p0 - 1); }catch(x){} }
@@ -7730,6 +7814,7 @@ function closestActiveTripCode(){
   };
   document.getElementById('eCur').onchange = function(){
     F.cur = this.value; F.rate = '';
+    try{ var _sc = trip() && F.cur === trip().home; document.getElementById('rateWrap').style.display = _sc ? 'none' : ''; if(_sc){ F.rate = 1; document.getElementById('eRate').value = 1; } if(typeof rateLineUpd === 'function') rateLineUpd(); }catch(x){}  /* T1211-08：換幣別馬上顯示匯率欄 */
     var lk = lockObj();
     if(lk.on){ lk.cur = F.cur; lk.rate = ''; saveLocal(); }
     autoRate(true);
@@ -7910,4 +7995,4 @@ try{
 </body>
 </html>
 
-<!-- T1211-07 deploy -->
+<!-- T1211-08 deploy -->
