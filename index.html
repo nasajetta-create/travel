@@ -623,6 +623,7 @@ label.b3d input{display:none}
 .rgrp .rgh .rv{margin-left:auto;font-size:22px;font-weight:800;white-space:nowrap}
 .rgrow{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16.5px}
 .rgrow:last-child{border-bottom:none}
+.rgrow + .tfchg{margin:-2px 0 10px}
 .rgrow input{width:21px;height:21px;flex:0 0 auto;accent-color:var(--acc)}
 .rgrow .rw{flex:1;min-width:0}
 .rgrow .rw small{display:block;font-size:13px;color:var(--tx3)}
@@ -1044,7 +1045,9 @@ body.nonav #updBar{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 #drvOv canvas{border:1px solid #ddd;border-radius:10px}
 
 /* T1211-05 Google 地點 */
-#sfAc .acl{max-height:300px;overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(60,40,20,.18),0 0 0 1.5px var(--acc);margin-top:8px;overflow:hidden}
+/* T1211-06 */.tfchg{font-size:13px;font-weight:600;color:var(--warnTx);background:var(--warnBg);border-radius:8px;padding:3px 8px;margin-top:4px;line-height:1.45}
+#sfAc .acok,#sfAc .acoff{font-style:normal;font-size:12.5px;font-weight:700;border-radius:7px;padding:1px 6px;margin-right:6px;vertical-align:1px}#sfAc .acok{background:var(--okBg);color:var(--ok)}#sfAc .acoff{background:var(--warnBg);color:var(--warnTx)}
+#sfAc .acl{max-height:300px;overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(60,40,20,.18),0 0 0 1.5px var(--acc);margin-top:8px}
 #sfAc .ai{display:block;width:100%;text-align:left;border:none;background:transparent;font-family:inherit;color:var(--tx);padding:12px 13px;border-bottom:1px solid var(--line);cursor:pointer}
 #sfAc .ai b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px}
 #sfAc .ai small{display:block;font-size:14px;color:var(--tx2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1081,7 +1084,7 @@ body.nonav #updBar{bottom:calc(20px + env(safe-area-inset-bottom))!important}
 <body>
 <div id="wrap">
 <div id="hdWrap" style="position:sticky;top:0;z-index:10">
-<div id="demoBar" style="display:none;background:#f0b429;color:#663c06;align-items:center;justify-content:space-between;padding:6px 14px;font-size:13px;font-weight:600"><span>範例旅程（只能看）</span><button id="demoExit" style="border:none;background:rgba(255,255,255,.55);color:#663c06;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;cursor:pointer">結束範例</button></div>
+<div id="demoBar" style="display:none;background:#f0b429;color:#663c06;align-items:center;justify-content:space-between;padding:6px 14px;font-size:13px;font-weight:600"><span>範例旅程・可隨便試，結束就還原</span><button id="demoExit" style="white-space:nowrap;flex:0 0 auto;border:none;background:rgba(255,255,255,.55);color:#663c06;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;cursor:pointer">結束範例</button></div>
 <header id="appHdr" style="position:static">
   <div id="hBoard" style="display:none"><div id="hBoardNum"></div><div id="hBoardCap"></div></div>
   <div class="hico" id="hIco"></div>
@@ -1354,8 +1357,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 81;
-var VER = 'T1211-05';
+var CODE_VERSION = 82;
+var VER = 'T1211-06';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1507,6 +1510,16 @@ function trip(){
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function legById(t, id){ var L = t.legs || []; for(var i=0;i<L.length;i++){ if(L[i].id === id) return L[i]; } return null; }
 function legOf(t, date){ var L = t.legs || []; for(var i=0;i<L.length;i++){ var g = L[i]; if(g.start && g.end && date >= g.start && date <= g.end) return g; } return null; }
+/* T1211-06：分段日期重疊、起訖顛倒提示 */
+function legOvHint(t, g){
+  if(!g.start || !g.end) return '';
+  if(g.end < g.start) return '<div class="tfchg" style="margin-top:6px">結束日早於開始日，這段不會套用</div>';
+  var L = t.legs || [], me0 = L.indexOf(g), out = [];
+  L.forEach(function(o, i){ if(o === g || !o.start || !o.end || o.end < o.start) return;
+    var a = g.start > o.start ? g.start : o.start, b = g.end < o.end ? g.end : o.end; if(a > b) return;
+    var w = legOf(t, a); out.push('和「' + esc(o.name || o.country || '未命名') + '」重疊 ' + mdShort(a) + (a !== b ? '～' + mdShort(b) : '') + '，這幾天的帳算在' + (w === g ? '這段' : '「' + esc((w && (w.name || w.country)) || '未命名') + '」')); });
+  return out.length ? '<div class="tfchg" style="margin-top:6px">' + out.join('<br>') + '</div>' : '';
+}
 function legLabel(g){ return g ? (esc(g.name || '未命名') + (g.country ? ' · ' + esc(g.country) : '')) : '未分段'; }
 function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1968,7 +1981,7 @@ function go(v){
   if(v !== curV){ if(v === 'settle') _stSub = null; if(v === 'stats') _stsSub = null;
     var _te = document.getElementById('toast'); if(_te && Date.now() - (_te._at || 0) > 400){ clearTimeout(_te._t); _te.style.opacity = 0; } }  /* 1-9：換頁清掉舊提示 */
   if(v !== 'trip' && v !== 'help') _setTile = null;
-  if(v !== 'ledger' && v !== 'add'){ _ledCty = null; _ledIt = null; }
+  if(v !== 'ledger' && v !== 'add'){ _ledCty = null; _ledIt = null; _ledCur = null; }
   if(v !== 'stop' && curV === 'stop') _SF = null;
   ['pick','home','itin','stop','ledger','add','settle','stats','trip','help'].forEach(function(k){
     document.getElementById('v-'+k).classList.toggle('act', k===v);
@@ -2297,12 +2310,16 @@ function fundPayerBadge(){
 /* T1211-02：金額欄千分位；F.amt 仍存不含逗號的數字字串 */
 function amtRaw(v){ v = String(v == null ? '' : v);
   if(/\d\.\d{3},\d{1,2}\s*$/.test(v) || /^\s*\d{1,3}(\.\d{3})+,\d+/.test(v)) v = v.replace(/\./g, '').replace(',', '.');  /* 歐洲格式 1.234,56 */
-  v = v.replace(/[０-９．]/g, function(c){ return c === '．' ? '.' : String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9.]/g, ''); var i = v.indexOf('.'); if(i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 4); return v; }
+  v = v.replace(/[０-９．]/g, function(c){ return c === '．' ? '.' : String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9.]/g, ''); var i = v.indexOf('.'); if(i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 4);
+  var ip = v.indexOf('.'), ia = ip >= 0 ? v.slice(0, ip) : v; ia = ia.replace(/^0+(?=\d)/, ''); if(ia.length > 12){ ia = ia.slice(0, 12); amtRaw.cut = 1; } v = ia + (ip >= 0 ? v.slice(ip) : '');  /* T1211-06：最多 12 位數，避免太長被切 */
+  return v; }
 function amtShow(v){ v = amtRaw(v); if(v === '') return ''; var i = v.indexOf('.'), a = i >= 0 ? v.slice(0, i) : v, b = i >= 0 ? v.slice(i) : ''; a = a.replace(/^0+(?=\d)/, ''); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + b; }
 function amtInput(el){
   var pos = el.selectionStart == null ? el.value.length : el.selectionStart;
   var nd = amtRaw(el.value.slice(0, pos)).length;
-  var raw = amtRaw(el.value); F.amt = raw;
+  amtRaw.cut = 0; var prev = F.amt, raw = amtRaw(el.value);
+  if(amtRaw.cut){ el.value = amtShow(prev); var pp = Math.max(0, pos - 1); try{ el.setSelectionRange(pp, pp); }catch(x){} toast('金額最多 12 位數'); return; }  /* 打滿了就擋掉新打的，不改原金額 */
+  F.amt = raw;
   var shown = amtShow(raw); if(el.value !== shown){ el.value = shown;
     var k = 0, p = 0; while(p < shown.length && k < nd){ if(/[0-9.]/.test(shown[p])) k++; p++; }
     try{ el.setSelectionRange(p, p); }catch(x){} }
@@ -3087,11 +3104,16 @@ function renderLedger(){
       _ctyBar = '<div class="ctybar"><span>只看 <b>' + esc(_lix.name) + '</b>・' + es.length + ' 筆・<span style="white-space:nowrap">合計 ' + curSym(t.home) + ' ' + fmt(_is) + '</span></span><button class="b3d w sm" id="ledItBk">‹ 回行程</button><button class="b3d w sm" id="ctyAll">看全部</button></div>';
     }
   }
+  if(_ledCur && !_ledIt){  /* T1211-06 點幣別看帳 */
+    es = es.filter(function(e){ return e.cur === _ledCur; });
+    var _us = 0, _un = 0; es.forEach(function(e){ if(e.kind !== 'loan'){ _us += Number(e.amt) || 0; _un++; } });
+    _ctyBar = '<div class="ctybar"><span>只看 <b>' + esc(_ledCur) + '</b>・' + _un + ' 筆・合計 ' + esc(_ledCur) + ' ' + _fmtNat(_us, _ledCur) + (_un < es.length ? '<span style="white-space:nowrap">（另有借款 ' + (es.length - _un) + ' 筆）</span>' : '') + '</span><button class="b3d w sm" id="ctyAll">看全部</button></div>';
+  }
   if(_ledCty && !(t.legs && t.legs.length)) _ledCty = null;
   if(_ledCty && !_ledIt){
     es = es.filter(function(e){ return ctyOf(t, e.date) === _ledCty; });
     var _cs = 0, _cn = 0; es.forEach(function(e){ if(e.kind !== 'loan'){ _cs += homeAmt(e); _cn++; } });
-    _ctyBar = '<div class="ctybar"><span>只看 <b>' + esc(_ledCty) + '</b>・' + _cn + ' 筆・合計 ' + fmt(_cs) + (_cn < es.length ? '（另有借款 ' + (es.length - _cn) + ' 筆）' : '') + '</span><button class="b3d w sm" id="ctyAll">看全部</button></div>';
+    _ctyBar = '<div class="ctybar"><span>只看 <b>' + esc(_ledCty) + '</b>・' + _cn + ' 筆・合計 ' + fmt(_cs) + (_cn < es.length ? '<span style="white-space:nowrap">（另有借款 ' + (es.length - _cn) + ' 筆）</span>' : '') + '</span><button class="b3d w sm" id="ctyAll">看全部</button></div>';
   }
   es.sort(function(a,b){ if(a.date !== b.date) return a.date > b.date ? -1 : 1; return (b._mt||0) - (a._mt||0); });
   var useLeg = S.divMode === 'leg' && t.legs && t.legs.length;
@@ -3126,7 +3148,7 @@ function renderLedger(){
   var html = groups.map(function(g){ return (showGrp ? '<div class="lmhead">' + g.lab + '</div>' : '') + '<div class="lcard">' + g.rows + '</div>'; }).join('');
   var divSeg = (t.legs && t.legs.length) ? '<div class="seg" style="margin:2px 0 10px"><span data-div="ym"' + (S.divMode !== 'leg' ? ' class="on"' : '') + '>年月</span><span data-div="leg"' + (S.divMode === 'leg' ? ' class="on"' : '') + '>所在地</span></div>' : '';
   list.innerHTML = banner + _top + myCard + _ctyBar + (_ctyBar ? '' : divSeg) + html + (es.length ? '<div class="hint" style="text-align:center;margin:4px 0 10px">點一下＝修改・長按＝再記一筆同樣的・往左滑＝刪除</div>' : '<div class="empty">' + (_ledIt ? '這站還沒記帳' : '這個國家沒有帳') + '</div>') + _bot;
-  var _ca = document.getElementById('ctyAll'); if(_ca) _ca.onclick = function(){ _ledCty = null; _ledIt = null; renderLedger(); window.scrollTo(0, 0); };
+  var _ca = document.getElementById('ctyAll'); if(_ca) _ca.onclick = function(){ _ledCty = null; _ledIt = null; _ledCur = null; renderLedger(); window.scrollTo(0, 0); };
   itBindTags(list);
   var _lb = document.getElementById('ledItBk'); if(_lb) _lb.onclick = function(){ var _x = itById(t, _ledIt); _ledIt = null; if(_x) goItin(_x.date, _x.id); else go('itin'); };
   if(!S.dismiss['lhint2'] && !t._demo){ S.dismiss['lhint2'] = true; saveLocal(); setTimeout(function(){ toast('點整列＝編輯，長按＝再記一筆同樣的，往左滑刪除'); }, 600); }
@@ -3304,7 +3326,8 @@ function settleModel(t){
     var dayTotal = 0; es.forEach(function(e){ if(e.kind !== 'loan') dayTotal += homeAmt(e); });
     var r = calcOver(t, es);
     var keys = r.transfers.map(function(f){ return d + '|' + f.from + '>' + f.to; });
-    var done = r.transfers.length === 0 || keys.every(function(k){ return !!t.tfDone[k]; });
+    r.transfers.forEach(function(f, i){ tfReg(t, keys[i], f.amt); });
+    var done = r.transfers.length === 0 || keys.every(function(k){ return tfOn(t, k); });
     return { date: d, es: es, total: dayTotal, calc: r, keys: keys, done: done };
   });
   var settled = 0;
@@ -3317,13 +3340,15 @@ function settleModel(t){
   days.forEach(function(dy){
     if(dy.done) return;
     dy.calc.transfers.forEach(function(f, i){
-      if(t.tfDone[dy.keys[i]]){
-        ub2[f.from] = (ub2[f.from] || 0) + f.amt;
-        ub2[f.to] = (ub2[f.to] || 0) - f.amt;
+      var pa = tfOn(t, dy.keys[i]) ? f.amt : tfChg(t, dy.keys[i]) ? t.tfDone[dy.keys[i]].a : 0;  /* 金額變了：已轉的部分照算 */
+      if(pa){
+        ub2[f.from] = (ub2[f.from] || 0) + pa;
+        ub2[f.to] = (ub2[f.to] || 0) - pa;
       }
     });
   });
   finalCalc.transfers = greedyTf(ub2);
+  finalCalc.transfers.forEach(function(f){ tfReg(t, 'NET|' + (_sp ? _sp.id + '|' : '') + f.from + '>' + f.to, f.amt); });
   var ft = fundTotals(t, _sp);
   var contribBy = {};
   (t.fund || []).forEach(function(c){ if(!c._del && inPer(_sp, c.date)){ contribBy[c.mid] = (contribBy[c.mid] || 0) + (Number(c.amt) || 0); } });
@@ -3331,7 +3356,7 @@ function settleModel(t){
   if(ft.bal > 0.5 && ft.fin > 0){
     Object.keys(contribBy).forEach(function(mid){
       var r = ft.bal * contribBy[mid] / ft.fin;
-      if(r > 0.5) refunds.push({ mid: mid, amt: r });
+      if(r > 0.5){ refunds.push({ mid: mid, amt: r }); tfReg(t, fKeyFor(_sp, mid), r); }
     });
   }
   var overall = calcOver(t, ges);
@@ -3360,9 +3385,23 @@ function myUnit(t){
   var m = member(me());
   return m ? unitId(t, m) : null;
 }
+/* T1211-06：勾已轉時記下金額；之後金額變了就當作還沒轉，請大家重新確認 */
+var _tfAmt = {};
+function tfReg(t, key, amt){ if(!t) return; (_tfAmt[t.code] = _tfAmt[t.code] || {})[key] = amt; }
+function tfAmtNow(t, key){ var m = t && _tfAmt[t.code]; return m && m[key] != null ? m[key] : null; }
+function tfChg(t, key){ var e = t.tfDone[key]; if(!e || e.a == null) return false; var r = tfAmtNow(t, key); return r != null && Math.round(r) !== Math.round(e.a); }
+/* 金額變了：之前已轉的 a 是真的錢，只要補差額（或對方要退） */
+function tfRem(t, key, amt){ return tfChg(t, key) ? Math.max(0, amt - t.tfDone[key].a) : amt; }
+function tfOn(t, key){ return !!t.tfDone[key] && !tfChg(t, key); }
+function tfMark(t, key, ok){ var now = Date.now(), e = { ts: now }; if(ok) e.ok = now; var a = tfAmtNow(t, key); if(a != null) e.a = Math.round(a * 100) / 100; t.tfDone[key] = e; }
+function tfChgLab(t, key){
+  if(!tfChg(t, key)) return '';
+  var a = t.tfDone[key].a, y = tfAmtNow(t, key), d = Math.round(y) - Math.round(a), day = /^\d{4}-\d\d-\d\d\|/.test(key);
+  var s = '之前已轉 ' + fmt(a) + '，現在金額是 ' + fmt(y) + '，' + (day && !S.netOff ? '差額已併進總結算' : d > 0 ? '只要再補 ' + fmt(d) + '，補完再勾一次' : '多轉了 ' + fmt(-d) + '，請收款人退回，確認後再勾一次');
+  return '<div class="tfchg">' + s + '</div>'; }
 function tfState(t, key){
   var ent = t.tfDone[key];
-  if(!ent) return 0;
+  if(!ent || tfChg(t, key)) return 0;
   return ent.ok ? 2 : 1;
 }
 function tfStLab(st, toName){
@@ -3382,7 +3421,7 @@ function tfRow(t, units, f, key, showBank){
   var toU = units[f.to], fromU = units[f.from];
   return '<div class="tf' + (st === 2 ? ' done' : '') + '"><input type="checkbox" data-tfk="' + key + '"' + (st ? ' checked' : '') + '>' +
     '<div style="flex:1"><div class="who">' + uLabel(fromU) + ' → <span ' + saTag(toU.name, toU.bankc, toU.acct) + '>' + uLabel(toU) + '</span></div>' +
-    (st ? '<div style="margin-top:2px">' + tfStLab(st, toU.name) + tfBtns(t, key, f.to) + '</div>' : '') +
+    (st ? '<div style="margin-top:2px">' + tfStLab(st, toU.name) + tfBtns(t, key, f.to) + '</div>' : tfChgLab(t, key)) +
     (showBank && !st ? (toU.bank ? '<div class="bank">收款：' + esc(toU.bank) + ' <button class="btn sub mini" data-cpa="' + encodeURIComponent(toU.acct || toU.bankc) + '" style="padding:2px 8px;font-size:12px">複製帳號</button></div>'
                           : '<div class="bank">（' + esc(toU.name) + ' 尚未登記帳戶）</div>') : '') +
     '</div><div class="amt">' + money(t.home, f.amt) + '</div></div>';
@@ -3408,7 +3447,7 @@ function payRowHtml(t, it, showFrom){
     (showFrom ? uLabel(fromU) + ' → ' : '→ ') +
     '<span ' + saTag(toU.name, toU.bankc, toU.acct) + '>' + uLabel(toU) + '</span></div>' +
     (st ? '<div style="margin-top:2px">' + tfStLab(st, toU.name) + tfBtns(t, it.key, it.to) + '</div>'
-        : (toU.bank ? '<div class="bank">收款：' + esc(toU.bank) + ' <button class="btn sub mini" data-cpa="' + encodeURIComponent(toU.acct || toU.bankc) + '" style="padding:2px 8px;font-size:12px">複製帳號</button></div>' : '')) +
+        : tfChgLab(t, it.key) + (toU.bank ? '<div class="bank">收款：' + esc(toU.bank) + ' <button class="btn sub mini" data-cpa="' + encodeURIComponent(toU.acct || toU.bankc) + '" style="padding:2px 8px;font-size:12px">複製帳號</button></div>' : '')) +
     '</div><div class="amt">' + money(t.home, it.amt) + '</div></div>';
 }
 function buildPayCard(t, M, onLedger){
@@ -3423,7 +3462,7 @@ function buildPayCard(t, M, onLedger){
   var toMe = mu ? items.filter(function(it){ return it.to === mu && tfState(t, it.key) === 1; }) : [];
   if(!active.length && !toMe.length && !doneL.length) return '';
   var pendSum = 0, waitSum = 0;
-  active.forEach(function(it){ if(tfState(t, it.key) === 0) pendSum += it.amt; else waitSum += it.amt; });
+  active.forEach(function(it){ if(tfState(t, it.key) === 0) pendSum += tfRem(t, it.key, it.amt); else waitSum += it.amt; });
   var open = !!S.pvOpen;
   var html = '<div class="card" style="border:2px solid var(--warnBd)">' +
     '<div data-pvtog="1" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;cursor:pointer;padding:4px 0">' +
@@ -3480,12 +3519,13 @@ function bindPay(box, rerender){
     cb.onchange = function(){
       var key = cb.dataset.tfk;
       var ent = t.tfDone[key];
+      if(cb.checked && !S.netOff && /^\d{4}-\d\d-\d\d\|/.test(key) && tfChg(t, key)){ cb.checked = false; toast('這天金額變了，已轉的部分和差額都算進總結算了，請到總結算處理'); return; }
       if(cb.checked){
         if(!confirm('標記這筆為「已轉帳」？')){ cb.checked = false; return; }
-        t.tfDone[key] = { ts: Date.now() };
+        tfMark(t, key);
       } else {
         var toUnit = key.split('>').pop();
-        if(ent && ent.ok && myUnit(t) !== toUnit){ cb.checked = true; toast('這筆已核銷，需收款人先取消核銷'); return; }
+        if(ent && ent.ok && !tfChg(t, key) && myUnit(t) !== toUnit){ cb.checked = true; toast('這筆已核銷，需收款人先取消核銷'); return; }
         if(!confirm(ent && ent.ok ? '取消核銷並還原這筆？' : '還原這筆「已轉帳」標記？')){ cb.checked = true; return; }
         delete t.tfDone[key];
       }
@@ -3503,7 +3543,7 @@ function bindPay(box, rerender){
     el.onclick = function(ev){
       ev.stopPropagation();
       if(!confirm('確認已收到這筆款項？')) return;
-      var now = Date.now(); t.tfDone[el.dataset.rcv] = { ts: now, ok: now };
+      tfMark(t, el.dataset.rcv, true);
       bumpMeta('tfDone'); saveLocal(); pushCloud(); rerender(); toast('已核銷 ✅');
     };
   });
@@ -3767,7 +3807,7 @@ function finalCardHtml(t, M){
       var ktag = '';
       if(pc[f.from] > 1){ pi[f.from] = (pi[f.from] || 0) + 1; ktag = ' <span style="font-size:11.5px;font-weight:600;color:#b45309;border:1.5px solid #f2b866;background:#fff7e8;border-radius:6px;padding:0 5px">第 ' + pi[f.from] + '/' + pc[f.from] + ' 筆</span>'; }
       h += '<div class="tf' + (st === 2 ? ' done' : '') + '"><input type="checkbox" data-tfk="' + key + '"' + (st ? ' checked' : '') + '><div style="flex:1"><div class="who">' + uLabel(fromU) + ' →' + ktag + '</div>' + (nm ? '<div class="bank">' + esc(nm) + '</div>' : '') +
-        (st ? '<div style="margin-top:2px">' + tfStLab(st, units[f.to].name) + tfBtns(t, key, f.to) + '</div>' : '') + '</div><div class="amt">' + money(t.home, f.amt) + '</div></div>';
+        (st ? '<div style="margin-top:2px">' + tfStLab(st, units[f.to].name) + tfBtns(t, key, f.to) + '</div>' : tfChgLab(t, key)) + '</div><div class="amt">' + money(t.home, f.amt) + '</div></div>';
     });
   });
   var mu = Object.keys(pc).filter(function(k){ return pc[k] > 1; });
@@ -3810,7 +3850,7 @@ function renderSettle(){
       var outPend = out.filter(function(it){ return tfState(t, it.key) === 0; });
       var outWait = out.filter(function(it){ return tfState(t, it.key) === 1; });
       var incOpen = inc.filter(function(it){ return tfState(t, it.key) !== 2; });
-      var sumOf = function(a){ var s = 0; a.forEach(function(it){ s += it.amt; }); return s; };
+      var sumOf = function(a){ var s = 0; a.forEach(function(it){ s += tfState(t, it.key) === 0 ? tfRem(t, it.key, it.amt) : it.amt; }); return s; };
       var nU = function(a, k){ var o = {}; a.forEach(function(it){ o[it[k]] = 1; }); return Object.keys(o).length; };
       var _myMs = t.members.filter(function(m){ return unitId(t, m) === mu; });
       var _mySet = _myMs.filter(function(m){ return isSettled(t, m.id); });
@@ -3834,7 +3874,7 @@ function renderSettle(){
           var toU = units[it.to], st = tfState(t, it.key);
           html += (i ? '<div style="border-top:1px solid var(--line);margin:14px 0"></div>' : '') +
             '<div class="payto">' + uAv(toU, 50) + '<div style="min-width:0"><div class="pn">' + uName(toU) + '</div><div class="pb">' + (toU.bank ? esc(toU.bank) : '尚未登記帳戶') + '</div></div><div class="pa">' + fmt(it.amt) + '</div></div>' +
-            (st === 1 ? '<div style="margin-top:8px">' + tfStLab(st, toU.name) + '</div>' : '') +
+            (st === 1 ? '<div style="margin-top:8px">' + tfStLab(st, toU.name) + '</div>' : tfChgLab(t, it.key)) +
             '<div class="pbtns">' + (toU.acct || toU.bankc ? '<button class="b3d w sm" data-cpa="' + encodeURIComponent(toU.acct || toU.bankc) + '">' + svgi(IC.copy, 18) + '複製帳號</button>' : '') +
             '<label class="b3d sm' + (st ? ' w' : '') + '"><input type="checkbox" data-tfk="' + it.key + '"' + (st ? ' checked' : '') + '>' + (st ? '已轉好・還原' : svgi('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20) + '我轉好了') + '</label></div>';
         });
@@ -3845,7 +3885,7 @@ function renderSettle(){
         inc.forEach(function(it){
           var fromU = units[it.from], st = tfState(t, it.key);
           html += '<div class="rgrow">' + uAv(fromU, 36) + '<div class="rw"><b>' + uName(fromU) + '</b>' + (st === 1 ? '<small>已轉，請確認</small>' : '') + '</div><span class="ra">' + fmt(it.amt) + '</span>' +
-            (st === 2 ? '<span class="stag d">已收</span>' : st === 1 ? '' : '<span class="stag n">未轉</span><button class="btn mini" data-rcv="' + it.key + '" style="padding:3px 10px;font-size:12px">已收到</button>') + tfBtns(t, it.key, it.to) + '</div>';
+            (st === 2 ? '<span class="stag d">已收</span>' : st === 1 ? '' : '<span class="stag n">未轉</span><button class="btn mini" data-rcv="' + it.key + '" style="padding:3px 10px;font-size:12px">已收到</button>') + tfBtns(t, it.key, it.to) + '</div>' + tfChgLab(t, it.key);
         });
         html += '</div>';
       }
@@ -3857,7 +3897,7 @@ function renderSettle(){
       /* 4-5：已完成的轉帳（已核銷、按日結清） */
       var _doneL = [];
       out.forEach(function(it){ if(tfState(t, it.key) === 2) _doneL.push('→ ' + esc(units[it.to].name) + '　' + fmt(it.amt) + '　已核銷'); });
-      M.days.forEach(function(dy){ dy.calc.transfers.forEach(function(f, i){ if(!t.tfDone[dy.keys[i]] || (f.from !== mu && f.to !== mu)) return; var u0 = dy.calc.units || units;
+      M.days.forEach(function(dy){ dy.calc.transfers.forEach(function(f, i){ if(!tfOn(t, dy.keys[i]) || (f.from !== mu && f.to !== mu)) return; var u0 = dy.calc.units || units;
         _doneL.push(mdShort(dy.date) + ' 按日　' + (f.from === mu ? '→ ' + esc((u0[f.to] || {}).name || '?') : '← ' + esc((u0[f.from] || {}).name || '?')) + '　' + fmt(f.amt) + (dy.done ? '　已結清' : '　已轉')); }); });
       if(_doneL.length){
         html += '<details class="card donel"><summary>已完成 ' + _doneL.length + ' 筆</summary><div style="font-size:15px;line-height:1.9;margin-top:6px">' + _doneL.join('<br>') + '</div></details>';
@@ -3869,10 +3909,10 @@ function renderSettle(){
       var _owe0 = -df, _dayP = 0, _tfP = 0, _rem = 0;
       M.days.forEach(function(dy){
         if(dy.done){ _dayP += -((dy.calc.ub || {})[mu] || 0); return; }
-        dy.calc.transfers.forEach(function(f, i){ if(t.tfDone[dy.keys[i]]){ if(f.from === mu) _dayP += f.amt; if(f.to === mu) _dayP -= f.amt; } });
+        dy.calc.transfers.forEach(function(f, i){ if(tfOn(t, dy.keys[i])){ if(f.from === mu) _dayP += f.amt; if(f.to === mu) _dayP -= f.amt; } });
       });
-      var _fin = 0; out.forEach(function(it){ _fin += it.amt; if(tfState(t, it.key) !== 0){ _tfP += it.amt; } else _rem += it.amt; });
-      inc.forEach(function(it){ _fin -= it.amt; if(tfState(t, it.key) === 2) _tfP -= it.amt; else _rem -= it.amt; });
+      var _fin = 0; out.forEach(function(it){ _fin += it.amt; if(tfState(t, it.key) !== 0){ _tfP += it.amt; } else { var _rr = tfRem(t, it.key, it.amt); _rem += _rr; _tfP += it.amt - _rr; } });
+      inc.forEach(function(it){ _fin -= it.amt; if(tfState(t, it.key) === 2) _tfP -= it.amt; else { var _ri = tfState(t, it.key) === 0 ? tfRem(t, it.key, it.amt) : it.amt; _rem -= _ri; _tfP -= it.amt - _ri; } });
       var _oth = _owe0 - _dayP - _fin;
       var _ln = function(lab, v){ return Math.abs(v) < 0.5 ? '' : '<div class="cr"><span>' + lab + '</span><b>' + (v > 0 ? '−' : '＋') + fmt(Math.abs(v)) + '</b></div>'; };
       var _sg = function(v){ return Math.abs(v) < 0.5 ? '0' : (v > 0 ? '付 ' : '收 ') + fmt(Math.abs(v)); };
@@ -3912,7 +3952,7 @@ function renderSettle(){
           if(pc[f.from] > 1){ pidx[f.from] = (pidx[f.from] || 0) + 1; ktag = ' <span class="stag w">第 ' + pidx[f.from] + '/' + pc[f.from] + ' 筆</span>'; }
           var nm = unitMemNames(t, fromU);
           html += '<div class="rgrow"><input type="checkbox" data-tfk="' + key + '"' + (st ? ' checked' : '') + '><div class="rw"><b>' + uName(fromU) + '</b> 付' + ktag + (nm ? '<small>' + esc(nm) + '</small>' : '') + '</div>' +
-            '<span class="ra">' + fmt(f.amt) + '</span>' + (st === 2 ? '<span class="stag d">已收</span>' : st === 1 ? '<span class="stag w">待確認</span>' : '<span class="stag n">未轉</span>') + tfBtns(t, key, f.to) + '</div>';
+            '<span class="ra">' + fmt(f.amt) + '</span>' + (st === 2 ? '<span class="stag d">已收</span>' : st === 1 ? '<span class="stag w">待確認</span>' : '<span class="stag n">未轉</span>') + tfBtns(t, key, f.to) + '</div>' + tfChgLab(t, key);
         });
         html += '</div>';
       });
@@ -3948,7 +3988,7 @@ function allSettled(t, M){
   if(!(M.totalSpend > 0.5)) return false;
   var done = 0, items = netItems(t, M), i;
   for(i = 0; i < items.length; i++){ if(tfState(t, items[i].key) !== 2) return false; done++; }
-  for(i = 0; i < M.refunds.length; i++){ if(!t.tfDone[fKeyFor(M.per, M.refunds[i].mid)]) return false; done++; }
+  for(i = 0; i < M.refunds.length; i++){ if(!tfOn(t, fKeyFor(M.per, M.refunds[i].mid))) return false; done++; }
   for(i = 0; i < M.days.length; i++){ var dy = M.days[i];  /* 按日：每筆都要收款人確認 */
     if(!dy.done) continue;
     for(var j = 0; j < (dy.keys || []).length; j++){ if(tfState(t, dy.keys[j]) !== 2) return false; done++; } }
@@ -4077,7 +4117,7 @@ function renderSettleDetail(){
       html += '<div class="lbl" style="margin-top:6px">餘額退還（依入金比例，勾＝已退）</div>';
       M.refunds.forEach(function(f){
         var key = fKey(t, f.mid);
-        var done = !!t.tfDone[key];
+        var done = tfOn(t, key);
         var rm = member(f.mid) || {};
         if(done && t.tfDone[key].roll){
           var _rp = perById(t, t.tfDone[key].roll);
@@ -4086,7 +4126,7 @@ function renderSettleDetail(){
           return;
         }
         html += '<div class="tf' + (done ? ' done' : '') + '"><input type="checkbox" data-tfk="' + key + '"' + (done ? ' checked' : '') + '>' +
-          '<div style="flex:1"><div class="who">' + svgi(IC_BANK, 16) + ' → <span ' + saTag(mname(f.mid), rm.bank, rm.acct) + '>' + bdg(f.mid, 18) + ' ' + esc(mname(f.mid)) + '</span></div></div>' +
+          '<div style="flex:1"><div class="who">' + svgi(IC_BANK, 16) + ' → <span ' + saTag(mname(f.mid), rm.bank, rm.acct) + '>' + bdg(f.mid, 18) + ' ' + esc(mname(f.mid)) + '</span></div>' + tfChgLab(t, key) + '</div>' +
           '<div class="amt">' + money(t.home, f.amt) + '</div></div>';
       });
     }
@@ -4177,7 +4217,7 @@ function settleText(t, M){
   }
   if(M.ft.fin > 0){
     L.push('🏦基金：入 ' + fmt(M.ft.fin) + '｜支 ' + fmt(M.ft.fout) + '｜餘 ' + fmt(M.ft.bal));
-    M.refunds.forEach(function(f){ L.push('　退 ' + mname(f.mid) + ' ' + fmt(f.amt) + (t.tfDone[fKey(t, f.mid)] ? ' ✅' : '')); });
+    M.refunds.forEach(function(f){ L.push('　退 ' + mname(f.mid) + ' ' + fmt(f.amt) + (tfOn(t, fKey(t, f.mid)) ? ' ✅' : '')); });
   }
   return L.join('\n');
 }
@@ -4675,11 +4715,14 @@ function renderStats(){
     el.onclick = function(){ _ledJump = el.dataset.day; go('ledger'); };
   });
   box.querySelectorAll('[data-cty]').forEach(function(el){
-    el.onclick = function(){ _ledCty = decodeURIComponent(el.dataset.cty); go('ledger'); };
+    el.onclick = function(){ _ledCty = decodeURIComponent(el.dataset.cty); _ledCur = null; go('ledger'); };
+  });
+  box.querySelectorAll('[data-curf]').forEach(function(el){
+    el.onclick = function(){ _ledCur = el.dataset.curf; _ledCty = null; go('ledger'); };
   });
 }
 /* ───── T1211-02 各國、各幣別統計 ───── */
-var _ledCty = null;
+var _ledCty = null, _ledCur = null;
 function ctyOf(t, d){ var g = legOf(t, d); return g ? (g.country || g.name || '未命名') : '未分段'; }
 function ctyStatsHtml(t, es, p){
   if(!(t.legs && t.legs.length)) return '';
@@ -4714,9 +4757,9 @@ function curStatsHtml(t, byCur){
   ks.sort(function(a, b){ return byCur[b].home - byCur[a].home; });
   return '<div class="card curc"><div class="ttl2">各幣別花多少</div>' + ks.map(function(c){
     var x = byCur[c];
-    return '<div class="curr"><span class="ctag">' + esc(c) + '</span><div class="cm"><div class="ca">' + _fmtNat(x.amt, c) + '</div><div class="cn">' + x.n + ' 筆</div></div>' +
-      '<div class="ch"><div class="cx">≈ ' + t.home + '</div><div class="cy">' + fmt(x.home) + '</div></div></div>';
-  }).join('') + '<div class="hint" style="margin-top:8px">原幣合計，右邊換算成 ' + t.home + '（刷卡含手續費）；不含借款</div></div>';
+    return '<div class="curr" data-curf="' + esc(c) + '" style="cursor:pointer"><span class="ctag">' + esc(c) + '</span><div class="cm"><div class="ca">' + _fmtNat(x.amt, c) + '</div><div class="cn">' + x.n + ' 筆</div></div>' +
+      '<div class="ch"><div class="cx">≈ ' + t.home + '</div><div class="cy">' + fmt(x.home) + '</div></div>' + CHEV + '</div>';
+  }).join('') + '<div class="hint" style="margin-top:8px">原幣合計，右邊換算成 ' + t.home + '（刷卡含手續費）；不含借款；點幣別看那些帳</div></div>';
 }
 /* ───── 旅程 ───── */
 var _memEdit = null;
@@ -4807,7 +4850,7 @@ function renderTrip(){
       '<div class="wbtn" id="wJoin"><b>' + btnIco(IC.key) + '用代碼加入旅程</b><div class="hint" style="margin-top:3px">旅伴已建好，向他要 6 碼旅程代碼</div>' +
       '<div class="row" id="wJoinForm" style="display:none;margin-top:10px"><input type="text" id="joinCode" placeholder="輸入 6 碼代碼" style="text-transform:uppercase"><button class="btn sub mini fix" id="btnJoin">加入</button></div></div>' +
       '<button class="btn sub mini" id="btnHelp2" style="margin-top:16px">' + btnIco(IC_Q) + '使用說明</button>' +
-      '<button class="btn sub mini" id="btnDemo" style="margin-top:8px">' + btnIco(IC.book) + '看範例（免註冊、只能看）</button></div>';
+      '<button class="btn sub mini" id="btnDemo" style="margin-top:8px">' + btnIco(IC.book) + '看範例（免註冊、可以隨便試）</button></div>';
     function wTog(boxId, formId, otherId, inpId){
       document.getElementById(boxId).onclick = function(ev){
         if(ev.target.closest('#' + formId)) return;
@@ -4874,6 +4917,7 @@ function renderTrip(){
           '<div class="fld3"><input class="fld3-amt" data-lg="name" data-lid="' + g.id + '" value="' + esc(g.name) + '" placeholder="城市，例：維也納"><span style="display:flex;align-items:center;padding:0 8px;color:var(--tx3);border-left:1px solid var(--inBd);border-right:1px solid var(--inBd)">·</span><input class="fld3-amt" data-lg="country" data-lid="' + g.id + '" value="' + esc(g.country) + '" placeholder="國家"></div>' +
           '<div class="fld3" style="margin-top:6px"><input type="date" class="fld3-amt" data-lg="start" data-lid="' + g.id + '" value="' + esc(g.start) + '"><span style="display:flex;align-items:center;padding:0 8px;color:var(--tx3);border-left:1px solid var(--inBd);border-right:1px solid var(--inBd)">→</span><input type="date" class="fld3-amt" data-lg="end" data-lid="' + g.id + '" value="' + esc(g.end) + '"></div>' +
           '<div style="margin-top:6px"><select class="fld3-amt" data-lg="cur" data-lid="' + g.id + '" style="width:100%"><option value="">當地幣別（記帳自動帶，選填）</option>' + CURS.map(function(c){ return '<option' + (g.cur === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
+          legOvHint(t, g) +
           '<button class="btn sub mini" data-lgdel="' + g.id + '" style="margin-top:6px;color:var(--danger)">' + btnIco(IC.trash) + '刪除此段</button>' +
         '</div>';
       }).join('') +
@@ -5047,7 +5091,7 @@ function renderTrip(){
     '<div class="fbtn"><input type="text" id="joinCode" placeholder="輸入 6 碼旅程代碼" style="text-transform:uppercase"><button class="fba" id="btnJoin">加入</button></div>' +
     '<div class="lbl" style="margin-top:10px">建立新旅程</div>' +
     '<div class="fbtn"><input type="text" id="newTripName" placeholder="旅程名稱，例：東京行"><button class="fba" id="btnNewTrip">建立</button></div>' +
-    '<button class="btn sub mini" id="btnDemo2" style="margin-top:10px;width:100%">' + btnIco(IC.book) + '看範例（免註冊、只能看）</button>';
+    '<button class="btn sub mini" id="btnDemo2" style="margin-top:10px;width:100%">' + btnIco(IC.book) + '看範例（免註冊、可以隨便試）</button>';
   if(act.length > 1 || (act.length >= 1 && !t)){
     lh += '<div class="lbl" style="margin-top:10px">切換旅程（依開始日期新→舊）</div><div class="chips">' +
       act.map(function(c){ return '<span class="chip' + (S.cur === c ? ' on' : '') + '" data-sw="' + c + '">' + esc(S.trips[c].name) + (S.trips[c].startDate ? ' <span style="font-size:10px;color:var(--tx3)">' + S.trips[c].startDate.slice(5).replace('-','/') + '</span>' : '') + '</span>'; }).join('') + '</div>';
@@ -5207,7 +5251,13 @@ function renderTrip(){
       bumpMeta('info'); save(); renderTrip();
     };
     var _bAddLeg = document.getElementById('btnAddLeg');
-    if(_bAddLeg) _bAddLeg.onclick = function(){ t.legs = t.legs || []; t.legs.push({ id: uid(), name: '', country: '', cur: '', start: t.startDate || '', end: t.endDate || '' }); bumpMeta('info'); save(); renderTrip(); };
+    if(_bAddLeg) _bAddLeg.onclick = function(){ t.legs = t.legs || [];
+      /* T1211-06：新分段從上一段的隔天開始，不再預設整趟日期 */
+      var le = ''; t.legs.forEach(function(g){ if(g.end && g.end > le) le = g.end; });
+      if(le && t.endDate && le >= t.endDate){ toast('分段已排到旅程最後一天；要再加，請先把前一段的結束日改早'); return; }
+      var st = le ? addDay(le, 1) : (t.startDate || ''); if(st && t.endDate && st > t.endDate) st = t.endDate;
+      var en = t.endDate && st && t.endDate >= st ? t.endDate : st;
+      t.legs.push({ id: uid(), name: '', country: '', cur: '', start: st, end: en }); bumpMeta('info'); save(); renderTrip(); };
     document.getElementById('btnAddM').onclick = function(){
       var nid = uid();
       t.members.push({ id: nid, name: '', bank: '', acct: '', weight: 1, casual: false, famId: null });
@@ -5400,6 +5450,7 @@ function renderTrip(){
     document.getElementById('btnCsv').onclick = function(){ csvExport(t); };
     var bDel = document.getElementById('btnDelTrip');
     if(bDel) bDel.onclick = function(){
+      if(t._demo){ clearDemo(); toast('已結束範例旅程'); return; }  /* 範例旅程只在本機 */
       var empty = !t.expenses.some(function(e){ return !e._del; }) && !(t.fund || []).some(function(c){ return !c._del; }) && !itList(t).length;
       if(empty){
         if(!confirm('刪除「' + t.name + '」？（雲端紀錄一併刪除）')) return;
@@ -5412,6 +5463,7 @@ function renderTrip(){
     };
     var bRm = document.getElementById('btnRmLocal');
     if(bRm) bRm.onclick = function(){
+      if(t._demo){ clearDemo(); toast('已結束範例旅程'); return; }
       if(!confirm('從這支手機移除「' + t.name + '」？\n雲端與旅伴不受影響，之後可用代碼 ' + t.code + ' 重新加入。\n⚠️ 這支手機的私人帳會一起清掉，需要請先匯出備份。')) return;
       nukeTrip(t.code, false);
     };
@@ -5646,7 +5698,8 @@ function importBackup(file){
 function nukeTrip(code, cloudToo, byRemote){
   var _wasCur = S.cur === code;
   var nm = (S.trips[code] || {}).name || code;
-  if(window._cloud && window._cloud.ready){
+  if((S.trips[code] || {})._demo || code === DEMO_CODE){ cloudToo = false; byRemote = false; }  /* 範例旅程不碰雲端 */
+  if(window._cloud && window._cloud.ready && code !== DEMO_CODE){
     if(cloudToo && window._cloud.del) window._cloud.del(code);
     else if(window._cloud.stop) window._cloud.stop(code);
   }
@@ -5783,11 +5836,12 @@ function loadDemo(){
   S.cur = DEMO_CODE; F = null; editId = null; _convCur = null;
   S.tsec = {}; S.pvOpen = false; S.pvAdv = false;
   saveLocal(); renderAll(); go('home');
-  toast('這是範例旅程，點各分頁看看');
+  toast('這是範例旅程，可以隨便記帳、改設定試試看，結束就還原');
 }
 function clearDemo(){
   delete S.trips[DEMO_CODE];
   if(S.me) delete S.me[DEMO_CODE];
+  if(S.privExp) delete S.privExp[DEMO_CODE]; if(S.lock) delete S.lock[DEMO_CODE]; if(S.nuked) delete S.nuked[DEMO_CODE];
   if(S.cur === DEMO_CODE) S.cur = closestActiveTripCode() || '';
   saveLocal(); renderAll(); go(Object.keys(S.trips).length ? 'pick' : 'trip');
 }
@@ -5829,6 +5883,7 @@ function applyRemote(code, remote, fromCache){
       local.legs = remote.legs || [];
       local.locked = remote.locked || null; local.lockLog = remote.lockLog || [];
       local.periods = remote.periods || [];
+      local.rtDis = Object.assign({}, local.rtDis || {}, remote.rtDis || {});  /* 關掉的卡片兩邊都保留 */
       setMt('info');
     }
     if(grpNewer('members')){ local.members = remote.members || []; local.families = remote.families || []; local.settled = remote.settled || {}; setMt('members'); }
@@ -5836,17 +5891,22 @@ function applyRemote(code, remote, fromCache){
     if(grpNewer('templates')){ local.templates = remote.templates || []; setMt('templates'); }
     if(grpNewer('tfDone')){ local.tfDone = remote.tfDone || {}; setMt('tfDone'); }
     local.metaMt = Math.max(local.metaMt || 0, remote.metaMt || 0);
-    var map = {};
+    var map = {}, rpush = false, rseen = {};
+    ['info','members','fund','templates','tfDone'].forEach(function(g){ if((local.mt[g] || 0) > ((remote.mt && remote.mt[g]) || remote.metaMt || 0)) rpush = true; });  /* 本機設定比雲端新（例如舊版蓋掉）：補推 */
     (local.expenses || []).forEach(function(e){ map[e.id] = e; });
     (remote.expenses || []).forEach(function(re){
-      var le = map[re.id];
-      if(!le || (re._mt || 0) > (le._mt || 0)) map[re.id] = re;
+      var le = map[re.id]; rseen[re.id] = 1;
+      if(!le){ map[re.id] = re; return; }
+      var w = newerOf(le, re); map[re.id] = w; if(w !== re && canonJ(w) !== canonJ(re)) rpush = true;
     });
+    (local.expenses || []).forEach(function(e){ if(!rseen[e.id]) rpush = true; });
     local.expenses = Object.keys(map).map(function(k){ return map[k]; });
-    var imap = {};  /* T1211-03 行程逐站合併 */
+    var imap = {}, iseen = {};  /* T1211-03 行程逐站合併；T1211-06 逐欄合併 */
     (local.itin || []).forEach(function(x){ imap[x.id] = x; });
-    (remote.itin || []).forEach(function(rx){ var lx = imap[rx.id]; if(!lx || (rx._mt || 0) > (lx._mt || 0)) imap[rx.id] = rx; });
+    (remote.itin || []).forEach(function(rx){ iseen[rx.id] = 1; var m = itMerge(imap[rx.id], rx); if(m !== rx && canonJ(m) !== canonJ(rx)) rpush = true; imap[rx.id] = m; });
+    (local.itin || []).forEach(function(x){ if(!iseen[x.id]) rpush = true; });  /* 雲端少了這站（例如舊版 App 蓋掉）：補推回去 */
     local.itin = Object.keys(imap).map(function(k){ return imap[k]; });
+    if(rpush && code === S.cur && !local._demo){ saveLocal(); setTimeout(pushCloud, 50); }
   }
   saveLocal(); renderAll();
 }
@@ -5903,9 +5963,9 @@ function myPayInfo(t){
   r.MU = unitId(t, meM);
   var Ms = settleModel(t); r.M = Ms;
   if(!S.netOff){
-    (Ms.finalCalc.transfers || []).forEach(function(f){ if(f.from !== r.MU) return; r.all++; if(!t.tfDone[netKey(t, f.from, f.to)]) r.unpaid += f.amt; });
+    (Ms.finalCalc.transfers || []).forEach(function(f){ if(f.from !== r.MU) return; r.all++; if(!tfOn(t, netKey(t, f.from, f.to))) r.unpaid += tfRem(t, netKey(t, f.from, f.to), f.amt); });
   } else {
-    Ms.days.forEach(function(dy){ dy.calc.transfers.forEach(function(f, i){ if(f.from !== r.MU) return; r.all++; if(!t.tfDone[dy.keys[i]]) r.unpaid += f.amt; }); });
+    Ms.days.forEach(function(dy){ dy.calc.transfers.forEach(function(f, i){ if(f.from !== r.MU) return; r.all++; if(!tfOn(t, dy.keys[i])) r.unpaid += tfRem(t, dy.keys[i], f.amt); }); });
   }
   r.toMe = netItems(t, Ms).filter(function(it){ return it.to === r.MU && tfState(t, it.key) === 1; }).length;
   /* 4-2／4-3：已轉待確認、要收的金額（只供顯示） */
@@ -5913,7 +5973,7 @@ function myPayInfo(t){
   netItems(t, Ms).forEach(function(it){
     var st = tfState(t, it.key);
     if(it.from === r.MU && st === 1) r.wait += it.amt;
-    if(it.to === r.MU && st !== 2) r.inc += it.amt;
+    if(it.to === r.MU && st !== 2) r.inc += st === 0 ? tfRem(t, it.key, it.amt) : it.amt;
   });
   return r;
 }
@@ -6165,8 +6225,12 @@ var _itDay = null, _itEdit = null, _SF = null, _SF0 = null, _itFlash = null, _it
 function itIco(k, sz, col){ return '<svg viewBox="0 0 24 24" width="' + (sz || 20) + '" height="' + (sz || 20) + '" fill="none" stroke="' + (col || 'currentColor') + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto">' + (IT_SVG[k] || '') + '</svg>'; }
 function itBox(type, px){ var y = IT_TYPES[type] || IT_TYPES.other; px = px || 46;
   return '<span class="itbx" style="width:' + px + 'px;height:' + px + 'px;border-radius:' + Math.round(px * .3) + 'px;background:' + y[3] + ';background:color-mix(in srgb,' + y[2] + ' 15%,var(--card));color:' + y[2] + '">' + itIco(type, Math.round(px * .52), y[2]) + '</span>'; }
-function itList(t){ return ((t && t.itin) || []).filter(function(x){ return !x._del; }); }
-function itById(t, id){ var a = (t && t.itin) || []; for(var i = 0; i < a.length; i++){ if(a[i].id === id && !a[i]._del) return a[i]; } return null; }
+/* T1211-06 逐欄合併：記下每站被讀到時的樣子（不存檔、不上雲），itTouch 時比對出改了哪些欄位，記在 _fm */
+var IT_NOFM = { _mt:1, _fm:1 };
+function itSnapStr(x){ var o = {}; Object.keys(x).forEach(function(k){ if(!IT_NOFM[k]) o[k] = JSON.stringify(x[k]); }); return o; }
+function itSnap(x){ if(x && !x.__s){ try{ Object.defineProperty(x, '__s', { value: itSnapStr(x), writable: true, configurable: true, enumerable: false }); }catch(e){} } return x; }
+function itList(t){ return ((t && t.itin) || []).filter(function(x){ itSnap(x); return !x._del; }); }
+function itById(t, id){ var a = (t && t.itin) || []; for(var i = 0; i < a.length; i++){ if(a[i].id === id && !a[i]._del) return itSnap(a[i]); } return null; }
 function itDayList(t, date){ return itList(t).filter(function(x){ return x.date === date; }).sort(function(a, b){ return (a.ord || 0) - (b.ord || 0) || (a.at || 0) - (b.at || 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }); }
 function hm2m(s){ var m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
 function m2hm(n){ n = ((n % 1440) + 1440) % 1440; return _p2(Math.floor(n / 60)) + ':' + _p2(n % 60); }
@@ -6211,7 +6275,37 @@ function itSpent(t, sid){
   return { n: es.length, cur: same ? cur : t.home, sum: sum };
 }
 function itImgTotal(t, skipId){ var s = 0; itList(t).forEach(function(x){ if(x.id !== skipId && x.rsv && x.rsv.img) s += x.rsv.img.length; }); return s; }
-function itTouch(x){ x._mt = Date.now(); }
+function itTouch(x){
+  var now = Date.now(); if(now <= (x._mt || 0)) now = (x._mt || 0) + 1;
+  x._mt = now;
+  if(x.__s){ var s = x.__s, cur = itSnapStr(x), ch = [];
+    Object.keys(cur).forEach(function(k){ if(cur[k] !== s[k]) ch.push(k); });
+    Object.keys(s).forEach(function(k){ if(!(k in cur)) ch.push(k); });
+    if(ch.length){ x._fm = x._fm || {}; ch.forEach(function(k){ x._fm[k] = now; }); }
+    x.__s = cur; }
+}
+/* 排序後的 JSON，用來判斷兩份是不是一樣 */
+function canonJ(v){ if(v && typeof v === 'object'){ if(Array.isArray(v)) return '[' + v.map(canonJ).join(',') + ']'; return '{' + Object.keys(v).filter(function(k){ return v[k] !== undefined; }).sort().map(function(k){ return JSON.stringify(k) + ':' + canonJ(v[k]); }).join(',') + '}'; } return JSON.stringify(v); }
+/* 同一筆兩邊都改過：時間新的贏；一樣新就比內容，確保每台手機合出來都一樣 */
+function newerOf(l, r){ var a = l._mt || 0, b = r._mt || 0; if(a !== b) return a > b ? l : r; return canonJ(l) >= canonJ(r) ? l : r; }
+/* 一站逐欄合併：有 _fm 的欄位各自比時間；都沒記錄的欄位跟著整站較新的那份 */
+function itMerge(l, r){
+  if(!l) return r; if(!r) return l;
+  var lf = l._fm || {}, rf = r._fm || {};
+  var base = newerOf(l, r);
+  if(!Object.keys(lf).length && !Object.keys(rf).length) return base;
+  var out = JSON.parse(JSON.stringify(base)), ks = {};
+  Object.keys(l).concat(Object.keys(r)).forEach(function(k){ if(!IT_NOFM[k]) ks[k] = 1; });
+  Object.keys(ks).forEach(function(k){
+    var lt = lf[k] || 0, rt = rf[k] || 0; if(lt === rt) return;
+    var src = lt > rt ? l : r;
+    if(k in src) out[k] = JSON.parse(JSON.stringify(src[k])); else delete out[k];
+  });
+  var fm = {}; Object.keys(lf).concat(Object.keys(rf)).forEach(function(k){ fm[k] = Math.max(lf[k] || 0, rf[k] || 0); });
+  out._fm = fm; out._mt = Math.max(l._mt || 0, r._mt || 0);
+  var co = canonJ(out); if(co !== canonJ(Object.assign({}, l, { _fm: fm, _mt: out._mt })) && co !== canonJ(Object.assign({}, r, { _fm: fm, _mt: out._mt }))) out._mt += 1;  /* 兩邊合出新內容：時間 +1，舊版 App 也會收 */
+  return out;
+}
 /* 數字欄：全形轉半形；空白回 ''；不是 0～max 的整數回 null */
 function itNum(v, max){ v = String(v == null ? '' : v).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/\s|分鐘|分|位|人/g, ''); if(v === '') return ''; if(!/^\d+$/.test(v)) return null; var n = Number(v); if(max ? n > max : (n < 1 || n > 99)) return null; return n; }
 var IT_IMG_N = 8;
@@ -6325,7 +6419,7 @@ function renderItin(){
   dl.forEach(function(x, i){
     if(i > 0){
       var ef = itEff(dl, i);
-      var mv = x.mode ? '<span class="itmvc">' + itIco(x.mode, 16) + IT_MODES[x.mode][1] + (ef.m !== '' ? ' ' + ef.m + ' 分' : '') + (ef.auto ? '<em class="auto">' + (ef.est ? '估算' : '自動') + '</em>' : ef.none ? '<em class="mvfar">Google 算不出</em>' : ef.need && gOk() ? '<em class="auto">計算中</em>' : '') + (itFar(dl, i) ? '<em class="mvfar">有點遠</em>' : '') + '</span>' : '<span class="itmvc off">怎麼過去？點這裡填 ›</span>';
+      var mv = x.mode || ef.m !== '' ? '<span class="itmvc">' + (x.mode ? itIco(x.mode, 16) + IT_MODES[x.mode][1] : '交通') + (ef.m !== '' ? ' ' + ef.m + ' 分' : '') + (ef.auto ? '<em class="auto">' + (ef.est ? '估算' : '自動') + '</em>' : ef.none ? '<em class="mvfar">Google 算不出</em>' : ef.need && gOk() && !(_gFail[gCKey(dl[i-1].g, x.g, x.mode, day)] && Date.now() - _gFail[gCKey(dl[i-1].g, x.g, x.mode, day)] < 600000) ? '<em class="auto">計算中</em>' : '') + (ef.chg ? '<em class="mvfar">上一站換了・要確認</em>' : '') + (itFar(dl, i) ? '<em class="mvfar">有點遠</em>' : '') + '</span>' : '<span class="itmvc off">怎麼過去？點這裡填 ›</span>';
       h += '<div class="itmv" data-itmv="' + x.id + '">' + mv + '</div>';
     }
     var _bkr = x.bkr === 'in' ? '<em class="itbkr">入住</em>' : x.bkr === 'out' ? '<em class="itbkr">退房</em>' : '';
@@ -6361,7 +6455,7 @@ function renderItin(){
   on('data-ita', function(x){ goAddFromStop(x.id); });
   on('data-itm', itMenu); on('data-itr', itRsvView); on('data-itmvd', itMoveOpenDay);
   var _rs = document.getElementById('rtSee'); if(_rs) _rs.onclick = function(){ itRouteView(t, day); };
-  var _rn = document.getElementById('rtNo'); if(_rn) _rn.onclick = function(){ S.dismiss = S.dismiss || {}; S.dismiss[_rn.dataset.rk] = true; saveLocal(); renderItin(); };
+  var _rn = document.getElementById('rtNo'); if(_rn) _rn.onclick = function(){ var t2 = trip(); t2.rtDis = t2.rtDis || {}; t2.rtDis[_rn.dataset.rk] = Date.now(); var ks = Object.keys(t2.rtDis); if(ks.length > 60) ks.sort(function(a, b){ return t2.rtDis[a] - t2.rtDis[b]; }).slice(0, ks.length - 60).forEach(function(k){ delete t2.rtDis[k]; }); bumpMeta('info'); save(); renderItin(); };
   setTimeout(function(){ itAutoLegs(trip(), day); }, 300);
   on('data-itsp', function(x){ _ledJump = null; _ledIt = x.id; go('ledger'); });
   var dd = document.getElementById('itDays'), on1 = dd && dd.querySelector('.on');
@@ -6411,7 +6505,9 @@ function itPlace(t, y){
   y.ord = a == null ? (b == null ? 0 : b - 1) : (b == null ? a + 1 : (a + b) / 2);
 }
 /* 當天第一站不需要交通，移成第一站時清掉 */
-function itFixFirst(t, date){ var f = itDayList(t, date)[0]; if(f && (f.mode || f.mins || f.ma)){ f.mode = ''; f.mins = ''; delete f.ma; itTouch(f); } }
+function itFixFirst(t, date){ var f = itDayList(t, date)[0]; if(f && (f.mode || f.mins || f.ma || f.mf)){ f.mode = ''; f.mins = ''; delete f.ma; delete f.mf; itTouch(f); } }
+/* 手填分鐘的來源：上一站 id＋它連的 Google 店家（店家換了也算換站） */
+function itMfOf(p){ return p ? p.id + (p.g && p.g.id ? '@' + p.g.id : '') : ''; }
 function itNextOrd(t, date){ var m = -1; itDayList(t, date).forEach(function(y){ if((y.ord || 0) > m) m = y.ord || 0; }); return m + 1; }
 function itRsvView(x){
   var md = document.getElementById('moreModal'), b = document.getElementById('moreBody'), r = x.rsv || {};
@@ -6448,7 +6544,7 @@ function renderStop(){
   var days = itDays(t); if(days.indexOf(_SF.date) < 0){ days = days.concat([_SF.date]).sort(); }
   var dl = itDayList(t, _SF.date).filter(function(y){ return y.id !== _itEdit; });
   var cur = _itEdit ? itById(t, _itEdit) : null;
-  var isFirst = cur && cur.date === _SF.date ? itDayList(t, _SF.date).indexOf(cur) === 0 : dl.length === 0;
+  var isFirst = !itPrevForForm(t);
   var seg = function(key, map, val, ico){ return '<div class="itseg">' + Object.keys(map).map(function(k){ return '<button data-' + key + '="' + k + '" class="' + (val === k ? 'on' : '') + '">' + itIco(ico ? k : k, 24) + '<span>' + map[k][0] + '</span></button>'; }).join('') + '</div>'; };
   var r = _SF.rsv;
   var h = '<div class="addhd"><button class="ax" id="stX" aria-label="返回"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="at">' + (_itEdit ? '修改這站' : '加一站') + '</span><span style="width:46px"></span></div><div id="sfOff">' + offBarHtml(t) + '</div>' +
@@ -6466,11 +6562,12 @@ function renderStop(){
     (isFirst ? '' : '<div class="card itfc"><div class="lbl">從上一站怎麼過來</div>' + seg('sfm', IT_MODES, _SF.mode) +
       '<div class="lbl" style="margin-top:12px">大約幾分鐘' + (_SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) ? '<em class="auto">' + (_SF.ma.est ? '估算' : '自動') + '</em>' : '') + '</div>' + (function(){
         var p = itPrevForForm(t), can = !!(p && p.g && _SF.g && G_MODE[_SF.mode]);
+        var chgH = cur && cur.mf && p && cur.mf !== itMfOf(p) && _SF.mins !== '' && _SF.mins != null && !(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m)) ? '<div class="itx wn" style="margin-top:8px">' + itIco('warn', 18) + '<span>上一站換成「' + esc(p.name) + '」了，這 ' + esc(_SF.mins) + ' 分鐘是之前填的，要不要改？存檔就當作確認</span></div>' : '';
         var cc = can && (_SF.mins === '' || _SF.mins == null) ? gCache(p.g, _SF.g, _SF.mode, _SF.date) : null;
         return '<div class="minrow"><input id="sfMins" type="text" inputmode="numeric" class="itin2" placeholder="' + (cc && cc.m > 0 ? '自動約 ' + cc.m + ' 分，可不填' : '例：20') + '" value="' + esc(_SF.mins) + '">' + (can ? '<button class="gcalc" id="sfCalc">' + (_SF.ma && Number(_SF.mins) === Number(_SF.ma.m) ? '重新計算' : '自動算') + '</button>' : '') + '</div>' +
-          (can && _SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) ? (_SF.ma.est ? '<div class="hint" style="margin-top:6px">Google 在這個地區沒有大眾運輸資料，用開車時間推估約 ' + _SF.ma.m + ' 分（含走路、等車），建議自己確認。你手動改過就以你填的為準。</div>' : '<div class="hint" style="margin-top:6px">Google 算的：' + esc(p.name) + ' → ' + esc(_SF.name || '這站') + '，' + IT_MODES[_SF.mode][1] + '約 ' + _SF.ma.m + ' 分。你手動改過就以你填的為準。</div>')
+          (can && _SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) && _SF.ma.f === p.g.id && _SF.ma.t === _SF.g.id ? (_SF.ma.est ? '<div class="hint" style="margin-top:6px">Google 在這個地區沒有大眾運輸資料，用開車時間推估約 ' + _SF.ma.m + ' 分（含走路、等車），建議自己確認。你手動改過就以你填的為準。</div>' : '<div class="hint" style="margin-top:6px">Google 算的：' + esc(p.name) + ' → ' + esc(_SF.name || '這站') + '，' + IT_MODES[_SF.mode][1] + '約 ' + _SF.ma.m + ' 分。你手動改過就以你填的為準。</div>')
           : can ? '<div class="hint" style="margin-top:6px">按「自動算」用 Google 算這段' + IT_MODES[_SF.mode][1] + '要多久</div>'
-          : (p && _SF.mode ? '<div class="hint" style="margin-top:6px">' + (!p.g || !_SF.g ? '這站和上一站都從店名建議選，就能自動算分鐘' : '') + '</div>' : ''));
+          : (p && _SF.mode ? '<div class="hint" style="margin-top:6px">' + (!p.g || !_SF.g ? '這站和上一站都從店名建議選，就能自動算分鐘' : '') + '</div>' : '')) + chgH;
       })() + '</div>') +
     '<div class="card itfc"><label class="itsw"><b>已訂位</b><input type="checkbox" id="sfRsv"' + (r.on ? ' checked' : '') + '><span class="swk"></span></label>' +
     (r.on ? '<div class="itrow2" style="margin-top:10px"><div><div class="lbl">訂位時間</div><input id="sfRT" type="time" class="itin2" value="' + esc(r.time) + '"></div><div><div class="lbl">人數</div><input id="sfRP" type="text" inputmode="numeric" class="itin2" placeholder="例：6" value="' + esc(r.ppl) + '"></div></div>' +
@@ -6487,6 +6584,7 @@ function renderStop(){
     '<button class="b3d" id="sfSave"' + (_itBusy ? ' disabled style="opacity:.55"' : '') + '>' + (_itBusy ? '截圖處理中…' : (_itEdit ? '更新這站' : '存這一站')) + '</button>' +
     (_itEdit ? '<button class="rmdel" id="sfDel" style="margin-top:8px">刪除這站</button>' : '') + '<div style="height:30px"></div>';
   box.innerHTML = h;
+  var _sfPrevId = (function(){ var p = itPrevForForm(t); return p ? p.id : ''; })();
   var g = function(id){ return document.getElementById(id); };
   var keep = function(){
     _SF.name = g('sfName').value; _SF.date = g('sfDate').value; _SF.time = g('sfTime').value; _SF.stay = String(g('sfStay').value).trim();
@@ -6501,12 +6599,12 @@ function renderStop(){
   var _gc = g('sfCalc'); if(_gc) _gc.onclick = function(){ keep(); itFormLeg(false, true); };
   var _ghR = function(){ keep(); var gh = g('sfGh'); if(gh) gh.innerHTML = itGHrsHtml(trip()); };
   var _mi = g('sfMins'); if(_mi) _mi.addEventListener('input', function(){ _SF._mman = 1; });
-  g('sfTime').addEventListener('change', _ghR); g('sfStay').addEventListener('change', _ghR);
+  g('sfTime').addEventListener('change', function(){ keep(); var p0 = itPrevForForm(trip()); if((p0 ? p0.id : '') !== _sfPrevId){ renderStop(); itFormLeg(true); } else _ghR(); }); g('sfStay').addEventListener('change', _ghR);
   g('stX').onclick = function(){ keep(); var dirty = _SF0 ? JSON.stringify(_SF) !== JSON.stringify(_SF0) : !!(String(_SF.name || '').trim() || _SF.note || r.code || r.img); if(dirty && !confirm('還沒存，確定離開？')) return; _SF = null; go('itin'); };
   g('sfMap').onclick = function(){ if(itOff()){ toast('現在沒有網路，地圖要連上網才能開'); return; } var n = g('sfName').value.trim(); if(!n){ toast('先打地點名稱'); g('sfName').focus(); return; } itOpen(itMapUrl(n)); };
   box.querySelectorAll('[data-sft]').forEach(function(el){ el.onclick = function(){ keep(); _SF.type = el.dataset.sft; _SF._tman = 1; renderStop(); }; });
   box.querySelectorAll('[data-sfm]').forEach(function(el){ el.onclick = function(){ keep(); _SF.mode = _SF.mode === el.dataset.sfm ? '' : el.dataset.sfm; if(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m) && _SF.ma.mode !== _SF.mode){ if(gOk()) _SF.mins = ''; else toast('沒網路，分鐘先保留；連上後可按「自動算」'); } renderStop(); itFormLeg(true); }; });
-  g('sfDate').onchange = function(){ keep(); if(!_SF.date) _SF.date = todayISO(); renderStop(); };
+  g('sfDate').onchange = function(){ keep(); if(!_SF.date) _SF.date = todayISO(); var p0 = itPrevForForm(trip()); renderStop(); if((p0 ? p0.id : '') !== _sfPrevId) itFormLeg(true); };
   g('sfMeet').onchange = function(){ keep(); var mt = _SF.meet; mt.on = this.checked; if(mt.on && !mt.time) mt.time = itFormEnd(trip()); renderStop(); };
   var _cal = g('sfCal'); if(_cal) _cal.onclick = function(){ keep(); var nmx = String(_SF.name || '').trim(); itCal(trip(), { id: _itEdit || _SF._nid, date: _SF.date, name: nmx || '行程', loc: _SF.loc, addr: _SF.addr, meet: { on: true, time: _SF.meet.time, pre: _SF.meet.pre, place: String(_SF.meet.place || '').trim() } }); };
   var _sbk = g('sfBk'); if(_sbk) _sbk.onclick = function(){ keep(); var nm0 = String(_SF.name || '').trim(); if((nm0 || _SF.note) && !confirm('改用確認信匯入，這頁剛填的內容不會保留，確定？')) return; openBk(); };
@@ -6585,7 +6683,9 @@ function renderStop(){
     if(!o || x.date !== oldDate || x.time !== oldTime) itPlace(tt, x);
     itFixFirst(tt, x.date); if(oldDate && oldDate !== x.date) itFixFirst(tt, oldDate);
     if(o){ x.eby = me() || ''; x.eat = now; }
-    x._mt = now;
+    (function(){ var Lp = itDayList(tt, x.date), ip = Lp.indexOf(x), pid = ip > 0 ? Lp[ip-1].id : '';  /* 手填分鐘記下是從哪一站過來，之後上一站換了會提醒 */
+      if(ip > 0 && x.mins !== '' && x.mins != null && !(x.ma && Number(x.mins) === Number(x.ma.m))){ var mf = itMfOf(Lp[ip-1]); if(x.mf !== mf) x.mf = mf; } else if(x.mf) delete x.mf; })();
+    itTouch(x);
     _itDay = x.date; _itFlash = x.id; _SF = null; _SF0 = null; _itEdit = null;
     save(); go('itin'); toast(o ? '已更新' : '已加入行程');
   };
@@ -6630,6 +6730,7 @@ function gDetails(pid){
     var out = { id: j.id || pid, name: (j.displayName && j.displayName.text) || '', addr: j.formattedAddress || '', lat: j.location.latitude, lng: j.location.longitude,
       tel: j.nationalPhoneNumber || j.internationalPhoneNumber || '', types: j.types || [], cc: cc, closed: j.businessStatus === 'CLOSED_PERMANENTLY',
       hrs: gPack(j.regularOpeningHours) };
+    _gHrsC[out.id] = { h: out.hrs, c: !!out.closed }; if(pid !== out.id) _gHrsC[pid] = _gHrsC[out.id];
     var lg = G_LANG[cc];
     if(!lg || cc === 'TW'){ out.loc = cc === 'TW' ? '' : ''; out.laddr = cc === 'TW' ? out.addr : ''; return out; }
     return gFetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(pid) + '?languageCode=' + lg, { headers: gHdr('displayName,formattedAddress') }).then(function(r2){
@@ -6749,7 +6850,7 @@ function itEff(L, i){
   var ok = !!(p && p.g && x.g && G_MODE[x.mode]);
   var aut = has && x.ma && x.ma.m > 0 && Number(v) === Number(x.ma.m);
   var stale = aut && (!ok || x.ma.f !== p.g.id || x.ma.t !== x.g.id || x.ma.mode !== x.mode);
-  if(has && !stale) return { m: Number(v), auto: aut ? 1 : 0, est: aut && x.ma.est ? 1 : 0 };
+  if(has && !stale) return { m: Number(v), auto: aut ? 1 : 0, est: aut && x.ma.est ? 1 : 0, chg: !aut && x.mf && p && x.mf !== itMfOf(p) && x.mf !== p.id + (p.g ? '' : '') ? 1 : 0 };
   if(!ok) return { m:'' };
   var c = gCache(p.g, x.g, x.mode, x.date); if(!c) return { m:'', need: 1 };
   if(c.m < 0) return { m:'', none: 1 };
@@ -6800,12 +6901,23 @@ function itRouteSug(t, day){
   return { cur: L, best: best, save: sv, curMin: Math.round(cur * spd), bestMin: Math.round(bestKm * spd), est: !(km > 0.5 && mn > 0) };
 }
 function itRouteSig(L){ return L.map(function(x){ return x.id + ':' + (x.g ? x.g.id : ''); }).join(','); }
+function itHash(s){ var h = 0; s = String(s); for(var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+/* 「不用／知道了」記在旅程 t.rtDis（info 群組同步），同行夥伴也不會再看到；舊版的本機記錄照樣有效 */
+function itRtDis(L, key, oldKey){ var t = trip(); return !!((S.dismiss && oldKey && S.dismiss[oldKey]) || (t && t.rtDis && t.rtDis[key])); }
 function itRouteCard(t, day){
   if(t._ro) return '';
-  var sg = itRouteSug(t, day); if(!sg) return '';
+  var sg = itRouteSug(t, day);
+  if(!sg){  /* 有站沒連 Google：說明為什麼不會出順路建議 */
+    var L1 = itDayList(t, day), miss = L1.filter(function(x){ return !x.g || x.g.lat == null; });
+    if(t._demo || L1.length < 3 || !miss.length || L1.length - miss.length < 2) return '';
+    var nmv = L1.filter(function(x, i){ return !gFixed(x, i); }).length; if(nmv < 2) return '';
+    var nk = 'n' + itHash(L1.map(function(x){ return x.id + (x.g ? '@' : ''); }).join(','));
+    if(itRtDis(L1, nk)) return '';
+    return '<div class="rte"><div class="t">' + itIco('nav', 19) + '這天沒辦法判斷順不順路</div><div class="s">有 ' + miss.length + ' 站不是從店名建議選的（' + miss.slice(0, 3).map(function(x){ return esc(x.name); }).join('、') + (miss.length > 3 ? '…' : '') + '），沒有位置。修改那站、重新從建議選店名，就能幫你看順路</div><div class="bb"><button class="b3d w sm n" id="rtNo" data-rk="' + nk + '">知道了</button></div></div>';
+  }
   if(gOk()){ var L0 = itDayList(t, day); if(L0.some(function(x, i){ return i > 0 && itEff(L0, i).need; })) return ''; }  /* 自動分鐘還在算，等算完再提示 */
-  var key = 'rt_' + t.code + '_' + day + '_' + itRouteSig(sg.cur);
-  if(S.dismiss && S.dismiss[key]) return '';
+  var oldKey = 'rt_' + t.code + '_' + day + '_' + itRouteSig(sg.cur), key = 'r' + itHash(itRouteSig(sg.cur));
+  if(itRtDis(sg.cur, key, oldKey)) return '';
   return '<div class="rte"><div class="t">' + itIco('nav', 19) + '這天的順序有點繞路</div><div class="s">換個順序，交通約可少 ' + sg.save + ' 分鐘' + (sg.est ? '（用直線距離估算）' : '') + '</div><div class="bb"><button class="b3d sm" id="rtSee">看建議順序</button><button class="b3d w sm n" id="rtNo" data-rk="' + esc(key) + '">不用</button></div></div>';
 }
 function itRouteView(t, day){
@@ -6843,14 +6955,14 @@ function itFar(L, i){
 }
 /* ---------- 加一站：打字跳店名 ---------- */
 function itPrevForForm(t){
-  if(_itEdit){ var cur = itById(t, _itEdit); if(cur && cur.date === _SF.date){ var A = itDayList(t, _SF.date), i = A.indexOf(cur); return i > 0 ? A[i-1] : null; } }
+  if(_itEdit){ var cur = itById(t, _itEdit); if(cur && cur.date === _SF.date && String(_SF.time || '') === String(cur.time || '')){ var A = itDayList(t, _SF.date), i = A.indexOf(cur); return i > 0 ? A[i-1] : null; } }  /* 改了時間：存檔會依新時間換位置，預覽也照新位置算 */
   var L = itDayList(t, _SF.date).filter(function(y){ return y.id !== _itEdit; }), ym = hm2m(_SF.time);
   if(ym == null) return L.length ? L[L.length - 1] : null;
   var j = L.length; for(var k = 0; k < L.length; k++){ var zm = hm2m(L[k].time); if(zm != null && zm > ym){ j = k; break; } }
   return j > 0 ? L[j-1] : null;
 }
 function itFormStartM(t){
-  var p = itPrevForForm(t), pm = null, L = itDayList(t, _SF.date), tm = itTimes(L);
+  var p = itPrevForForm(t), pm = null, L = itDayList(t, _SF.date).filter(function(y){ return y.id !== _itEdit; }), tm = itTimes(L);  /* 先排除正在改的這站，跟存檔後的順序一致 */
   if(p){ var i = L.indexOf(p); if(i >= 0) pm = tm[i].m; }
   var st = hm2m(_SF.time);
   if(st != null){ if(pm != null && (pm >= 1440 ? st < 720 : pm >= 1080 && st < 360)) st += 1440; return { m: st, est: false }; }
@@ -6861,8 +6973,8 @@ function itGHrsHtml(t){
   var g = _SF.g; if(!g) return '';
   var h = '';
   if(g.hrs){
-    var dow = dowOf(_SF.date);
-    h += '<div class="ghrs"><div class="gt">營業時間（Google）</div>' + [-1, 0, 1].map(function(k){ var d = (dow + k + 7) % 7; return '<div class="r' + (k === 0 ? ' on' : '') + '"><span>' + WD_NM[d] + (k === 0 ? '（這天）' : '') + '</span><span>' + gDayHrs(g.hrs, d).split('、').map(function(z){ return '<i>' + z + '</i>'; }).join('') + '</span></div>'; }).join('') + '</div>';
+    var fs0 = itFormStartM(t), off0 = fs0 && fs0.m >= 1440 ? Math.floor(fs0.m / 1440) : 0, dow = (dowOf(_SF.date) + off0) % 7;  /* 過午夜才到：以實際到達那天為中心 */
+    h += '<div class="ghrs"><div class="gt">營業時間（Google）</div>' + [-1, 0, 1].map(function(k){ var d = (dow + k + 7) % 7; return '<div class="r' + (k === 0 ? ' on' : '') + '"><span>' + WD_NM[d] + (k === 0 ? (off0 ? '（隔天到）' : '（這天）') : '') + '</span><span>' + gDayHrs(g.hrs, d).split('、').map(function(z){ return '<i>' + z + '</i>'; }).join('') + '</span></div>'; }).join('') + '</div>';
     var fs = itFormStartM(t), s = gStatus(g, _SF.date, fs ? fs.m : null, _SF.stay, fs && fs.est);
     if(s) h += '<div class="itx ' + (s.k === 'off' ? 'bad' : s.k) + '">' + itIco(s.k === 'ok' ? 'chk' : 'warn', 18) + '<span>' + esc(s.t) + '</span></div>';
   } else h += '<div class="hint" style="margin-top:8px">Google 沒有這家的營業時間</div>';
@@ -6878,9 +6990,14 @@ var _gAcLast = null, _gComp = false;
 function itAcShow(a){
   var wrap = document.getElementById('sfAc'); if(!wrap) return;
   if(!a || !a.length){ wrap.innerHTML = ''; return; }
-  wrap.innerHTML = '<div class="acl">' + a.map(function(s, i){ return '<button class="ai" data-aci="' + i + '"><b>' + esc(s.main) + '</b><small>' + esc(s.sub) + '</small></button>'; }).join('') + '<div class="gl">Google 地點</div></div>';
+  var kn = gKnownHrs(), dw = _SF && _SF.date ? dowOf(_SF.date) : null;
+  wrap.innerHTML = '<div class="acl">' + a.map(function(s, i){ var k = kn[s.id], tg = k && dw != null ? (k.c ? '<em class="acoff">已歇業</em>' : !k.h ? '' : gDayOpen(k.h, dw) ? '<em class="acok">這天有開</em>' : '<em class="acoff">這天公休</em>') : '';
+    return '<button class="ai" data-aci="' + i + '"><b>' + esc(s.main) + '</b><small>' + tg + esc(s.sub) + '</small></button>'; }).join('') + '<div class="gl">選了之後會顯示營業時間・Google 地點</div></div>';
   wrap.querySelectorAll('[data-aci]').forEach(function(el){ el.onmousedown = function(e){ e.preventDefault(); }; el.onclick = function(){ itAcPick(a[Number(el.dataset.aci)]); }; });
 }
+/* 已知營業時間（行程裡的站＋這次開 App 查過的店），候選清單直接標，不另外花查詢次數 */
+var _gHrsC = {};
+function gKnownHrs(){ var o = {}, t = trip(); for(var k in _gHrsC) o[k] = _gHrsC[k]; if(t) itList(t).forEach(function(x){ if(x.g && x.g.id && (x.g.hrs !== undefined || x.g.closed)) o[x.g.id] = { h: x.g.hrs || null, c: !!x.g.closed }; }); return o; }
 function itAcBind(box){
   var inp = document.getElementById('sfName'), wrap = document.getElementById('sfAc'); if(!inp || !wrap) return;
   var note = function(){ var n = document.getElementById('sfAcN'); if(n) n.textContent = itAcNote(); };
@@ -6891,6 +7008,7 @@ function itAcBind(box){
     if(!gOk()){ itAcShow(null); note(); return; }
     if(_gAcLast && _gAcLast.q === q){ itAcShow(_gAcLast.a); return; }
     _gAcT = setTimeout(function(){
+      if(!_SF) return;
       var t = trip(), p = t ? itPrevForForm(t) : null;
       gAutocomplete(q, p && p.g ? p.g : (_SF.g || null)).then(function(a){
         note();
@@ -6940,13 +7058,14 @@ function itFormLeg(quiet, force){
   if(!force && !auto) return;
   if(!force && _SF.ma && _SF.ma.f === p.g.id && _SF.ma.t === _SF.g.id && _SF.ma.mode === mode && _SF.mins !== '') return;
   if(!gOk()){ if(!quiet) toast(itOff() ? '現在沒有網路，連上後再按「自動算」' : (trip() && trip()._demo) ? '範例旅程不會查 Google' : 'Google 查詢暫時不能用'); return; }
-  var mySF = _SF, L = itDayList(t, _SF.date), tm = itTimes(L), i = L.indexOf(p);
+  var mySF = _SF, L = itDayList(t, _SF.date).filter(function(y){ return y.id !== _itEdit; }), tm = itTimes(L), i = L.indexOf(p);
   var dep = i >= 0 && tm[i].m != null ? gDepAt(_SF.date, tm[i].m + (Number(p.stay) || 0)) : 0;
   var b = document.getElementById('sfCalc'); if(b){ b.disabled = true; b.textContent = '計算中…'; }
   if(force){ S.rtc = S.rtc || {}; delete S.rtc[gCKey(p.g, _SF.g, mode, _SF.date)]; delete _gNo[gCKey(p.g, _SF.g, mode, _SF.date)]; }
   gRoute(p.g, _SF.g, mode, dep, _SF.date).then(function(m){
     if(_SF !== mySF) return;
     var vs = document.getElementById('v-stop'); if(vs && vs.classList.contains('act') && window._itKeep) window._itKeep();
+    if(m && m.m > 1440){ toast('Google 算出要 ' + m.m + ' 分鐘（超過一天），請確認兩站地點，或自己填分鐘'); renderStop(); return; }
     if(m == null || m.m === -1){ if(!quiet || m) toast(m ? 'Google 算不出這段' + IT_MODES[mode][1] + '路線，請自己填分鐘' : '算不出來，請自己填分鐘'); renderStop(); return; }
     _SF.mins = String(m.m); _SF.ma = { m: m.m, f: p.g.id, t: _SF.g.id, mode: mode }; if(m.est) _SF.ma.est = 1; delete _SF._mman;
     renderStop();
@@ -7326,11 +7445,12 @@ function renderBk(){
   };
 }
 /* 有訂房代號時站 id 固定，兩支手機各自匯入同一封信會合併成同一組 */
-function bkIdBase(code){ var c = String(code || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 24); return c.length >= 4 ? 'bk' + c : ''; }
+function bkIdBase(code, name, din){ var c = String(code || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 24); if(c.length >= 4) return 'bk' + c;
+  var n = String(name || '').replace(/\s+/g, '').toLowerCase(); return n && din ? 'bkh' + itHash(n + '|' + din) : '';  /* 沒代號：用飯店名＋入住日，兩支手機匯入同一封也會合併 */ }
 function bkSave(B){
   var t = trip(), now = Date.now(); if(!t.itin) t.itin = [];
-  var base = bkIdBase(B.code);
-  var hit = itList(t).filter(function(x){ return x.bk && ((B.code && x.rsv && x.rsv.code === B.code) || (!B.code && x.name === B.name && x.bkr === 'in' && x.date === B.din)); })[0];
+  var base = bkIdBase(B.code, B.name, B.din);
+  var hit = itList(t).filter(function(x){ return x.bk && ((base && (x.id === base + '_in' || x.id === base + '_out'))) || x.bk && ((B.code && x.rsv && x.rsv.code === B.code) || (!B.code && x.name === B.name && x.bkr === 'in' && x.date === B.din)); })[0];
   var old = hit ? itList(t).filter(function(x){ return x.bk === hit.bk; }) : [];
   if(old.length && !confirm('這筆訂房已經匯入過，要用確認信的日期、時間、地址、電話更新嗎？（站名不會改）')) return false;
   if(old.length && !B.img){ var oi = old.filter(function(x){ return x.bkr === 'in' && x.rsv && x.rsv.img; })[0]; if(oi) B.img = oi.rsv.img; }
@@ -7346,7 +7466,7 @@ function bkSave(B){
     else { x.eby = me() || ''; x.eat = now; }
     if(!keepName){ x.name = B.name.slice(0, 40); x.loc = B.name.slice(0, 60); }
     x.type = 'stay'; x.date = date; x.time = time || ''; x.addr = B.addr.slice(0, 120); x.tel = B.tel.slice(0, 30);
-    x.bk = gid; x.bkr = role; x.rsv = rsv; x._mt = now;
+    x.bk = gid; x.bkr = role; x.rsv = rsv; itTouch(x);
     if(x.date !== od || x.time !== ot) itPlace(t, x);
     itFixFirst(t, x.date); if(od && od !== x.date) itFixFirst(t, od);
     return x;
@@ -7714,4 +7834,4 @@ try{
 </body>
 </html>
 
-<!-- T1211-05 deploy -->
+<!-- T1211-06 deploy -->
