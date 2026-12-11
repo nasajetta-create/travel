@@ -1118,6 +1118,33 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
 .dndot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
 .tinfo .tib,.tcard .tib{flex:0 0 auto}.tinfo .tn{overflow-wrap:anywhere}
 [data-kb]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* T1211-11 好朋友 */
+.frbox{max-width:380px;width:92%;background:var(--bg);padding:16px}
+.frhd{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.frt{font-size:22px;font-weight:800;color:var(--tx)}
+.frs{font-size:13.5px;color:var(--tx2);margin-top:2px}
+.frbk{width:38px;height:38px;border-radius:12px;border:none;background:var(--card);box-shadow:var(--shadowS);font-size:24px;line-height:1;color:var(--tx);cursor:pointer;flex:none}
+.frc{background:var(--card);border-radius:18px;padding:14px;margin-top:12px;box-shadow:var(--shadowS)}
+.frct{font-size:15.5px;font-weight:700;margin-bottom:10px;color:var(--tx)}
+.frc .btn{width:100%}
+.frcode{font-size:30px;font-weight:800;letter-spacing:3px;text-align:center;margin:2px 0 10px;color:var(--tx)}
+.frqr{display:block;width:180px;height:180px;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.frrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.frrow:last-child{border-bottom:none}
+.frrow input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.frrow.dup{opacity:.7}
+.frn{flex:1;min-width:0;display:flex;flex-direction:column}
+.frn b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.frn small{font-size:12px;color:var(--tx2)}
+.frin{font-size:11.5px;background:var(--accBg);color:var(--accTx);border-radius:8px;padding:2px 8px;white-space:nowrap;flex:none}
+.frrow .fx{flex:none;width:32px;height:32px;border:none;border-radius:10px;background:transparent;color:var(--tx3);font-size:15px;cursor:pointer}
+.frrow .fx:hover{background:var(--ro)}
+.bdg.b28{width:30px;height:30px;font-size:13px;flex:none}
+.frsync{cursor:pointer}
+.frsr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14.5px;color:var(--tx2)}
+.frsr b{color:var(--tx);font-size:16px;letter-spacing:1px}
+.frstop{background:none;border:none;color:var(--danger);font-size:15px;font-weight:700;padding:4px 0;cursor:pointer;width:100%;text-align:left}
 </style>
 </head>
 <body>
@@ -1305,12 +1332,7 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
   <label style="display:flex;align-items:center;gap:7px;font-size:14px;margin-top:8px"><input type="checkbox" id="rlClose" style="width:18px;height:18px">本季鎖帳（這一季日期的帳不能再改）</label>
   <div class="row" style="margin-top:12px"><button class="btn sub mini" id="rlCancel" style="flex:1">取消</button><button class="btn mini" id="rlGo" style="flex:1">確定</button></div>
 </div></div>
-<div class="modal" id="friModal"><div class="mbox">
-  <div style="font-size:16px;font-weight:600;margin-bottom:4px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M12 4l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2L4.5 9.5l5.2-.8z"/></svg>好朋友帶入</div>
-  <div class="hint" style="margin-bottom:8px">好朋友清單存在這支手機，換手機不會跟著走。</div>
-  <div id="friList" style="max-height:300px;overflow-y:auto"></div>
-  <div class="row" style="margin-top:12px"><button class="btn mini" id="friGo" style="flex:1">帶入勾選的好朋友</button><button class="btn sub mini" id="friClose" style="flex:1">取消</button></div>
-</div></div>
+<div class="modal" id="friModal"><div class="mbox frbox" id="friBox"></div></div>
 <div id="cdSplash" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:24px">
   <div style="background:linear-gradient(135deg,#EC7448,#C84E24);border-radius:20px;padding:30px 26px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)">
     <div id="cdSplashTop" style="font-size:14px;color:#FFE3D6"></div>
@@ -1396,8 +1418,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 86;
-var VER = 'T1211-10';
+var CODE_VERSION = 87;
+var VER = 'T1211-11';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1498,7 +1520,7 @@ var editId = null;
 var _ct = null;
 var _convCur = null;
 
-function loadS(){ var s = null; try{ s = JSON.parse(localStorage.getItem(LSKEY)); }catch(e){} if(!s || !s.trips){ s = { ver:1, cur:null, trips:{}, rateCache:{}, theme:'light', skin:'' }; } if(!s.me) s.me = {}; if(!s.privExp) s.privExp = {}; if(!s.lock) s.lock = {}; if(!s.theme) s.theme = ''; if(!s.chartView) s.chartView = 'donut'; if(!s.cv2){ s.cv2 = 1; s.chartView = 'donut'; } if(!s.pvView) s.pvView = 'date'; if(!s.pvScope) s.pvScope = 'me'; if(!s.skin) s.skin = ''; if(!s.tblView) s.tblView = 'detail'; if(!s.dismiss) s.dismiss = {}; if(!s.setFmt) s.setFmt = 'text'; if(!s.friends) s.friends = []; s.netOff = false; s.tblView = 'detail'; s.ovFam = false; return s; }
+function loadS(){ var s = null; try{ s = JSON.parse(localStorage.getItem(LSKEY)); }catch(e){} if(!s || !s.trips){ s = { ver:1, cur:null, trips:{}, rateCache:{}, theme:'light', skin:'' }; } if(!s.me) s.me = {}; if(!s.privExp) s.privExp = {}; if(!s.lock) s.lock = {}; if(!s.theme) s.theme = ''; if(!s.chartView) s.chartView = 'donut'; if(!s.cv2){ s.cv2 = 1; s.chartView = 'donut'; } if(!s.pvView) s.pvView = 'date'; if(!s.pvScope) s.pvScope = 'me'; if(!s.skin) s.skin = ''; if(!s.tblView) s.tblView = 'detail'; if(!s.dismiss) s.dismiss = {}; if(!s.setFmt) s.setFmt = 'text'; if(!s.friends) s.friends = []; if(!s.friTomb) s.friTomb = {}; if(!s.friCode) s.friCode = ''; s.netOff = false; s.tblView = 'detail'; s.ovFam = false; Object.keys(s.trips).forEach(function(c){ var x = s.trips[c]; if(!x || !Array.isArray(x.members)) delete s.trips[c]; }); if(s.cur && !s.trips[s.cur]) s.cur = Object.keys(s.trips)[0] || null; return s; }
 function safeName(s){ return String(s || '').replace(/[\\/:*?"<>|]/g, '_'); }
 function money(home, v){ return '<span class="cur">' + home + ' </span>' + fmt(v); }
 function applyTheme(){
@@ -3523,14 +3545,27 @@ function shareCurHtml(t, share, shareCur){
   }
   return h || '<div class="hint" style="padding:6px 0">還沒有分攤資料</div>';
 }
+/* T1211-11：各戶餘額先用最大餘數取成整數（加總為 0），轉帳一律整數 */
+function intRound(ub){
+  var ks = Object.keys(ub).sort(), r = {}, v = {}, sum = 0;
+  ks.forEach(function(k){ v[k] = Math.round((Number(ub[k]) || 0) * 1e6) / 1e6; r[k] = Math.round(v[k]); sum += r[k]; });
+  var res = -sum;
+  if(res && ks.length){
+    var sg = res > 0 ? 1 : -1, ar = ks.map(function(k){ return { k: k, fr: sg > 0 ? v[k] - r[k] : r[k] - v[k] }; });
+    ar.sort(function(a, b){ return (b.fr - a.fr) || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0); });
+    for(var q = 0; q < Math.abs(res); q++) r[ar[q % ar.length].k] += sg;
+  }
+  return r;
+}
 function greedyTf(ub){
+  var ri = intRound(ub);
   var cred = [], debt = [];
-  Object.keys(ub).forEach(function(k){
-    if(ub[k] > 0.5) cred.push({ id: k, b: ub[k] });
-    else if(ub[k] < -0.5) debt.push({ id: k, b: -ub[k] });
+  Object.keys(ub).forEach(function(k){  /* 配對順序照原本（未取整）的餘額排，金額用整數 */
+    if(ri[k] > 0.5) cred.push({ id: k, b: ri[k], o: ub[k] });
+    else if(ri[k] < -0.5) debt.push({ id: k, b: -ri[k], o: -ub[k] });
   });
-  cred.sort(function(a,b){ return b.b - a.b; });
-  debt.sort(function(a,b){ return b.b - a.b; });
+  cred.sort(function(a,b){ return b.o - a.o; });
+  debt.sort(function(a,b){ return b.o - a.o; });
   var tf = [], i = 0, j = 0;
   while(i < cred.length && j < debt.length){
     var x = Math.min(cred[i].b, debt[j].b);
@@ -3615,7 +3650,7 @@ function settleModel(t){
       _ft.push(r);
     });
   }
-  _ft = _ft.map(function(f){ return { from: f.from, to: f.to, amt: f.amt }; });
+  _ft = _ft.map(function(f){ return { from: f.from, to: f.to, amt: Math.round(f.amt) }; }).filter(function(f){ return f.amt > 0; });  /* T1211-11：舊版小數已轉併進來也取整數 */
   finalCalc.transfers = _ft; finalCalc.orph = _orph;
   finalCalc.transfers.forEach(function(f){ tfReg(t, 'NET|' + (_sp ? _sp.id + '|' : '') + f.from + '>' + f.to, f.amt); });
   var ft = fundTotals(t, _sp);
@@ -3658,7 +3693,7 @@ function myUnit(t){
 var _tfAmt = {};
 function tfReg(t, key, amt){ if(!t) return; (_tfAmt[t.code] = _tfAmt[t.code] || {})[key] = amt; }
 function tfAmtNow(t, key){ var m = t && _tfAmt[t.code]; return m && m[key] != null ? m[key] : null; }
-function tfChg(t, key){ var e = t.tfDone[key]; if(!e || e.a == null) return false; var r = tfAmtNow(t, key); return r != null && Math.abs(r - e.a) >= 0.5; }  /* T1211-10：差不到 0.5 算同一筆（避免 .495～.5 永遠勾不掉） */
+function tfChg(t, key){ var e = t.tfDone[key]; if(!e || e.a == null) return false; var r = tfAmtNow(t, key); return r != null && Math.abs(r - e.a) >= (e.a % 1 ? 2 : 1); }  /* T1211-11：轉帳已是整數，差不到 1 算同一筆；舊版記的小數金額（改整數前勾的）容許差到 2 */
 /* 金額變了：之前已轉的 a 是真的錢，只要補差額（或對方要退） */
 function tfRem(t, key, amt){ return tfChg(t, key) ? Math.max(0, amt - t.tfDone[key].a) : amt; }
 /* T1211-08：多轉了（金額變小）＝等對方退回的金額 */
@@ -3877,20 +3912,23 @@ function tbvSeg(){
   return '<span class="cseg"><span data-tbv="detail"' + (S.tblView !== 'clean' ? ' class="on"' : '') + '>詳細</span><span data-tbv="clean"' + (S.tblView === 'clean' ? ' class="on"' : '') + '>清爽</span></span>';
 }
 function balMap(t, paid, share, opts){
-  var bals = {}, arr = [];
+  var bals = {}, um = {}, uv = {};
   t.members.forEach(function(m){
-    var p = paid[m.id] || 0, s = share[m.id] || 0;
+    var p = paid[m.id] || 0, s = share[m.id] || 0, u = unitId(t, m);
+    uv[u] = (uv[u] || 0) + p - s;
     if(opts.skipZero && p < 0.5 && s < 0.5) return;
-    var raw = p - s; bals[m.id] = Math.round(p) - Math.round(s); arr.push({ id: m.id, raw: raw });  /* T1211-10：已付−應付（各自四捨五入）＝差額，不差 1 */
+    bals[m.id] = Math.round(p) - Math.round(s); (um[u] = um[u] || []).push(m.id);  /* 已付−應付（各自四捨五入） */
   });
   var sa = {}; Object.defineProperty(bals, '_sa', { value: sa, enumerable: false });
-  var resid = -arr.reduce(function(sum, x){ return sum + bals[x.id]; }, 0);
-  if(resid !== 0 && arr.length){  /* 尾差：用最大餘數分給多人（每人最多 1），差額與應付一起調，整列仍對得起來 */
+  var ui = intRound(uv);  /* T1211-11：各戶差額＝轉帳用的整數餘額（同一個最大餘數），戶內尾差分給多人（每人最多 1），應付一起調 */
+  Object.keys(um).forEach(function(u){
+    var ids = um[u], resid = ui[u] - ids.reduce(function(sum, id){ return sum + bals[id]; }, 0);
+    if(!resid) return;
     var sg = resid > 0 ? 1 : -1, nn = Math.abs(resid);
-    arr.forEach(function(x){ var s0 = share[x.id] || 0; x.fr = sg > 0 ? Math.round(s0) - s0 : s0 - Math.round(s0); });
-    arr.sort(function(a, b){ return b.fr - a.fr; });
+    var arr = ids.map(function(id){ var s0 = share[id] || 0; return { id: id, fr: sg > 0 ? Math.round(s0) - s0 : s0 - Math.round(s0) }; });
+    arr.sort(function(a, b){ return (b.fr - a.fr) || (a.id < b.id ? -1 : 1); });
     for(var q = 0; q < nn; q++){ var x = arr[q % arr.length]; bals[x.id] += sg; sa[x.id] = (sa[x.id] || 0) - sg; }
-  }
+  });
   return bals;
 }
 function famOrder(t){
@@ -4531,6 +4569,7 @@ function settleText(t, M){
       L.push('　' + M.finalCalc.units[f.from].name + ' → ' + toU.name + ' ' + fmt(f.amt) + (toU.bank ? '（' + toU.bank + '）' : ''));
     });
   }
+  var _ol = orphTxt(t, M, 'full'); if(_ol.length){ L.push('────────'); _ol.forEach(function(x){ L.push(x); }); }
   if(M.ft.fin > 0){
     L.push('🏦基金：入 ' + fmt(M.ft.fin) + '｜支 ' + fmt(M.ft.fout) + '｜餘 ' + fmt(M.ft.bal));
     M.refunds.forEach(function(f){ L.push('　退 ' + mname(f.mid) + ' ' + fmt(f.amt) + (tfOn(t, fKey(t, f.mid)) ? ' ✅' : '')); });
@@ -4704,8 +4743,18 @@ function settleTextTable(t, M){
       if(nf || nt) L.push('　' + (nf || f.from.name) + ' → ' + (nt || f.to.name));
     });
   } else { L.push('全部已結清 ✅'); }
+  orphTxt(t, M, 'tbl').forEach(function(x){ L.push(x); });
   if(M.ft.fin > 0) L.push('🏦基金餘額 ' + fmt(M.ft.bal));
   return L.join('\n');
+}
+/* T1211-11：分享文字加「之前已轉（照算）」 */
+function orphTxt(t, M, head){
+  var O = M.finalCalc.orph || [], u = M.finalCalc.units || {}, L = [];
+  O.forEach(function(o){ var f = u[o.from], to = u[o.to]; if(!f || !to) return;
+    L.push((head === 'brief' ? f.name + '→' + to.name : '　' + f.name + ' → ' + to.name) + ' ' + fmt(o.a) + '（' + (o.date ? mdShort(o.date) + ' 按日' : '總結算') + '）' + (o.ok ? ' 已收' : ' 待' + to.name + '確認')); });
+  if(!L.length) return L;
+  L.unshift(head === 'brief' ? '— 之前已轉（照算）' : head === 'tbl' ? '── 之前已轉（照算）──' : '之前已轉（照算，帳或分戶改過，錢已轉照樣算）：');
+  return L;
 }
 function settleTextBrief(t, M){
   var L = ['【' + t.name + '】結算'];
@@ -4723,6 +4772,7 @@ function settleTextBrief(t, M){
     L.push('—');
     tf.forEach(function(f){ L.push(f.from.name + '→' + f.to.name + ' ' + fmt(f.amt) + (f.to.bank ? '（' + f.to.bank + '）' : '')); });
   } else { L.push('全部已結清 ✅'); }
+  orphTxt(t, M, 'brief').forEach(function(x){ L.push(x); });
   return L.join('\n');
 }
 function skinAcc(){
@@ -4791,7 +4841,8 @@ function settleImage(t, M){
   var trH = 52;
   if(tf.length){ trH = 46; TG.forEach(function(gp){ trH += grpH(gp) + 12; }); trH += remH + (remH ? 24 : 8); }
   var footH = 44, qrB = t._demo ? 0 : QR_H;
-  var H = headH + tblHead + tblH + 20 + trH + qrB + footH;
+  var OR = (M.finalCalc.orph || []).filter(function(o){ return M.finalCalc.units[o.from] && M.finalCalc.units[o.to]; }), orH = OR.length ? 58 + OR.length * 40 + 26 : 0;
+  var H = headH + tblHead + tblH + 20 + trH + orH + qrB + footH;
   var cv = document.createElement('canvas');
   cv.width = W * sc; cv.height = H * sc;
   var g = cv.getContext('2d'); g.scale(sc, sc);
@@ -4899,6 +4950,20 @@ function settleImage(t, M){
   } else {
     g.fillStyle = acc; g.font = '600 24px sans-serif'; g.textAlign = 'center';
     g.fillText('全部已結清 ✅', W / 2, y + 34);
+  }
+  if(orH){  /* T1211-11：之前已轉（照算） */
+    var oy = y + trH, ob = W - PAD * 2;
+    g.fillStyle = '#fbf8f3'; roundRect(g, PAD, oy, ob, orH - 24, 12); g.fill();
+    g.strokeStyle = '#e5ddd2'; g.lineWidth = 1; roundRect(g, PAD, oy, ob, orH - 24, 12); g.stroke();
+    g.textAlign = 'left'; g.fillStyle = acc; g.font = '600 19px sans-serif'; g.fillText('之前已轉（照算）', PAD + 16, oy + 32);
+    g.fillStyle = '#888888'; g.font = '14px sans-serif'; g.fillText('帳或分戶改過，錢已轉照樣算', PAD + 178, oy + 32);
+    OR.forEach(function(o, i){
+      var cy = oy + 70 + i * 40, fu = M.finalCalc.units[o.from], tu = M.finalCalc.units[o.to];
+      g.textAlign = 'left'; g.fillStyle = '#222222'; g.font = '19px sans-serif'; var lt = fu.name + ' → ' + tu.name, mw = ob - 220; while(lt.length > 4 && g.measureText(lt).width > mw) lt = lt.slice(0, -2) + '…'; g.fillText(lt, PAD + 16, cy);
+      var st = o.ok ? '已收' : '待確認';
+      g.textAlign = 'right'; g.font = '14px sans-serif'; g.fillStyle = o.ok ? '#059669' : '#b45309'; g.fillText(st, W - PAD - 16, cy);
+      g.fillStyle = '#222222'; g.font = '500 20px sans-serif'; g.fillText(fmt(o.a), W - PAD - 70, cy);
+    });
   }
   if(qrB) drawJoinBlock(g, t, W, PAD, H - footH - qrB + 8, acc);
   g.fillStyle = '#aaaaaa'; g.font = '15px sans-serif'; g.textAlign = 'center';
@@ -5347,7 +5412,7 @@ function renderTrip(){
       }
     });
     html += '</div><div class="sbtns" style="margin-left:16px"><button id="btnAddM">' + btnIco(IC.uplus) + '新增成員</button><button id="btnFriM">' + btnIco(IC.star) + '好朋友</button><button id="btnImpM">' + btnIco(IC.dl) + '舊旅程</button></div>' +
-      '<div class="hint" style="margin-top:6px">帳戶給結算轉帳用、旅伴看得到；同一戶結算時合併轉帳。好朋友清單存這支手機。</div>' +
+      '<div class="hint" style="margin-top:6px">帳戶給結算轉帳用、旅伴看得到；同一戶結算時合併轉帳。</div><div class="hint" id="friHint" style="margin-top:2px">' + esc(friStatLine()) + '</div>' +
       '<div class="lbl" style="margin-top:12px;font-weight:600;color:var(--tx)">我是誰（這支手機的使用者）</div>' +
       ((me() && !_meChange)
         ? '<div class="mcard2" style="cursor:default;margin-top:6px">' + softBdg(me(), 42) + '<div style="flex:1;min-width:0"><div class="mn1b">' + esc(mname(me())) + ' <span style="color:var(--tx3);display:inline-flex;vertical-align:-2px">' + svgi(IC.lock, 16) + '</span></div><div class="mn2b">這支手機的使用者</div></div><button class="btn sub mini" id="btnMeChg" style="width:auto;flex:0 0 auto;padding:8px 15px">變更</button></div>' +
@@ -5856,35 +5921,237 @@ function hhResetTf(t, units){
   if(n || _ch) bumpMeta('tfDone');
   return n;
 }
+/* T1211-11：好朋友一鍵存＋好朋友代碼雲端同步（Firestore trips/FR-xxxxx，{fr,tomb}；每筆 _mt＋刪除墓碑，兩邊合併不蓋掉） */
+var _friView = 'main', _friPushT = null, _friPend = false, _pendingFr = '';
+var FR_ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+function friNorm(c){ c = String(c || ''); if(c.normalize) c = c.normalize('NFKC'); c = c.toUpperCase().replace(/[^0-9A-Z]/g, ''); if(/^FR/.test(c) && c.length - 2 >= 4) c = c.slice(2); return c ? 'FR-' + c : ''; }
+function friPendingRun2(){ if(window._cloud && window._cloud.ready) friPendingRun(); else toast('連上網路後會問你要不要合併好朋友清單'); }
+function friCodeOk(c){ return /^FR-[0-9A-Z]{4,8}$/.test(c); }
+function friNow(){ return Date.now(); }
+function friFromMember(t, m){
+  var i = t.members.indexOf(m), bm = {}; try{ bm = bcharMap(t) || {}; }catch(x){}
+  var nm = String(m.name || '').trim();
+  return { name: nm, bank: m.bank || '', acct: m.acct || '', badge: m.badge || '', color: m.color || '', _bd: bm[m.id] || nm.charAt(0), _cl: PALETTE[(i < 0 ? 0 : i) % PALETTE.length], weight: weightOf(t, m.id), _mt: friNow() };
+}
+/* 存一位：同名只更新帳號（有填才更新）與徽章顏色，不重複；回傳 'new'／'upd'／'' */
+function friPut(f){
+  if(!f || !f.name) return '';
+  f.name = String(f.name).trim(); if(!f.name) return '';
+  var bd = f._bd, cl = f._cl; delete f._bd; delete f._cl;
+  var L = S.friends, x = null;
+  for(var i = 0; i < L.length; i++){ if(String(L[i].name).trim() === f.name){ x = L[i]; break; } }
+  if(!x){ if(!f.badge) f.badge = bd || f.name.charAt(0); if(!f.color) f.color = cl || PALETTE[0]; L.push(f); if(S.friTomb) delete S.friTomb[f.name]; return 'new'; }
+  var ch = false;
+  /* 銀行＋帳號成組更新：有帳號的那組才算數；只有銀行時只在清單沒帳號才換 */
+  if(f.acct){ if(f.acct !== x.acct || (f.bank || '') !== (x.bank || '')){ x.acct = f.acct; x.bank = f.bank || ''; ch = true; } }
+  else if(f.bank && !x.acct && f.bank !== x.bank){ x.bank = f.bank; ch = true; }
+  if(f.badge && f.badge !== x.badge){ x.badge = f.badge; ch = true; }
+  if(f.color && f.color !== x.color){ x.color = f.color; ch = true; }
+  if(x.weight == null && f.weight != null){ x.weight = f.weight; ch = true; }
+  if(ch) x._mt = friNow();
+  return ch ? 'upd' : '';
+}
+function friSaved(){ saveLocal(); friPush(); }
 function saveFriend(mid){
   var m = member(mid); if(!m || !m.name){ toast('請先填名字再存為好朋友'); return; }
-  var t = trip();
-  var list = S.friends.filter(function(f){ return f.name !== m.name; });
-  list.push({ name: m.name, bank: m.bank || '', acct: m.acct || '', badge: (m.badge || bchar(mid)), color: (m.color || bcolor(mid)), weight: weightOf(t, mid) });
-  S.friends = list; saveLocal(); toast('已存為好朋友 ⭐（' + m.name + '）');
+  var r = friPut(friFromMember(trip(), m)); friSaved();
+  toast(r === 'new' ? '已存為好朋友（' + m.name + '）' : r === 'upd' ? '已更新好朋友（' + m.name + '）' : m.name + ' 已在好朋友清單');
 }
-function renderFriList(){
-  var t = trip(); if(!t) return;
-  var have = {}; t.members.forEach(function(m){ if(m.name) have[m.name] = true; });
-  var box = document.getElementById('friList');
-  if(!S.friends.length){ box.innerHTML = '<div class="hint" style="margin:0">清單是空的。到成員編輯裡按「⭐ 存為好朋友」把常一起旅遊的人存起來。</div>'; return; }
-  box.innerHTML = S.friends.map(function(m, i){
-    var dup = have[m.name];
-    return '<label style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px' + (dup ? ';opacity:.5' : '') + '">' +
-      '<input type="checkbox" data-fri="' + i + '"' + (dup ? ' disabled' : ' checked') + ' style="width:18px;height:18px">' +
-      '<span class="bdg b18" style="background:' + (m.color || PALETTE[i % PALETTE.length]) + ';color:#fff">' + esc(m.badge || m.name.charAt(0)) + '</span>' +
-      '<span style="flex:1">' + esc(m.name) + (dup ? ' <span style="font-size:11px;color:var(--tx3)">已在名單</span>' : '') + '</span>' +
-      ((m.bank || m.acct) ? '<span style="font-size:12px;color:#059669">帳戶✓</span>' : '') +
-      '<button class="fx" data-fridel="' + i + '">✕</button></label>';
-  }).join('');
-  box.querySelectorAll('[data-fridel]').forEach(function(btn){
-    btn.onclick = function(ev){
-      ev.preventDefault();
-      var i = Number(btn.dataset.fridel);
-      if(!confirm('從好朋友清單刪除 ' + (S.friends[i] ? S.friends[i].name : '') + '？')) return;
-      S.friends.splice(i, 1); saveLocal(); renderFriList();
-    };
+function friTripMems(t){ var seen = {}; return t && !t._demo ? t.members.filter(function(m){ var n = String(m.name || '').trim(); if(!n || seen[n]) return false; seen[n] = 1; return true; }) : []; }
+/* 所有旅程（不含範例）：同名取日期最近那趟的資料，帳號沒填就往舊的找 */
+function friAllPeople(){
+  var codes = Object.keys(S.trips).filter(function(c){ var x = S.trips[c]; return x && !x._demo && c !== DEMO_CODE; });
+  codes.sort(function(a, b){ var A = S.trips[a], B = S.trips[b], ka = A.startDate || '', kb = B.startDate || ''; if(ka !== kb) return ka < kb ? 1 : -1; return (B.createdAt || 0) - (A.createdAt || 0); });
+  var by = {}, out = [];
+  codes.forEach(function(c){ var t = S.trips[c];
+    friTripMems(t).forEach(function(m){ var f = friFromMember(t, m), x = by[f.name];
+      if(!x){ by[f.name] = f; out.push(f); return; }
+      if(!x.acct && f.acct){ x.acct = f.acct; x.bank = f.bank || ''; } else if(!x.acct && !x.bank && f.bank) x.bank = f.bank;
+      if(!x.badge && f.badge) x.badge = f.badge; if(!x.color && f.color) x.color = f.color; }); });
+  return out;
+}
+function friSaveMany(list, what){
+  var nN = 0, nU = 0;
+  list.forEach(function(f){ var r = friPut(f); if(r === 'new') nN++; else if(r === 'upd') nU++; });
+  friSaved(); renderFriModal();
+  toast(what + '：新增 ' + nN + ' 人' + (nU ? '、更新 ' + nU + ' 人' : '') + (!nN && !nU ? '（都已在清單）' : ''));
+}
+function friDel(i){
+  var f = S.friends[i]; if(!f) return;
+  if(!confirm('從好朋友清單刪除 ' + f.name + '？' + (S.friCode ? '\n（同步的其他手機也會刪掉）' : ''))) return;
+  S.friTomb = S.friTomb || {}; S.friTomb[f.name] = friNow();
+  S.friends.splice(i, 1); friSaved(); renderFriModal();
+}
+function friAcctTxt(f){
+  if(!f.bank && !f.acct) return '尚未登記帳戶';
+  return ((f.bank || '') + (f.acct ? ' ••••' + String(f.acct).replace(/\s/g, '').slice(-4) : '')).trim();
+}
+/* ── 雲端同步 ── */
+function friCanon(fr, tomb){
+  var a = (fr || []).map(function(f){ return [f.name, f.bank || '', f.acct || '', f.badge || '', f.color || '', f.weight == null ? 1 : f.weight, f._mt || 0]; }).sort(function(x, y){ return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; });
+  var tb = Object.keys(tomb || {}).sort().map(function(k){ return [k, tomb[k]]; });
+  return JSON.stringify([a, tb]);
+}
+function friMerge(A, tA, B, tB){
+  var tomb = {}, cut = friNow() - 400 * 86400000;
+  [tA || {}, tB || {}].forEach(function(t){ Object.keys(t).forEach(function(k){ var v = Number(t[k]) || 0; if(v > cut && v > (tomb[k] || 0)) tomb[k] = v; }); });
+  var by = {}, order = [];
+  (A || []).concat(B || []).forEach(function(f){ if(!f || !f.name) return; var x = by[f.name];
+    if(!x){ by[f.name] = f; order.push(f.name); } else if((f._mt || 0) > (x._mt || 0)) by[f.name] = f; });
+  var fr = order.filter(function(k){ return !(tomb[k] && tomb[k] >= (by[k]._mt || 0)); }).map(function(k){ var f = by[k], o = {}; Object.keys(f).forEach(function(q){ o[q] = f[q]; }); return o; });
+  return { fr: fr, tomb: tomb };
+}
+function friPush(now){
+  if(!S.friCode) return;
+  _friPend = true; clearTimeout(_friPushT);
+  var go = function(){
+    var C = window._cloud; if(!S.friCode || !C || !C.ready){ return; }
+    var p = C.save(S.friCode, { fr: S.friends, tomb: S.friTomb || {}, v: 1 });
+    if(p && p.then) p.then(function(ok){ if(ok !== false){ _friPend = false; S.friSync = friNow(); saveLocal(); friStatUpd(); } });
+  };
+  if(now) go(); else _friPushT = setTimeout(go, 700);
+}
+function friApply(code, d){
+  if(!d || d.__del || code !== S.friCode) return;
+  var R = { fr: d.fr || [], tomb: d.tomb || {} };
+  var M2 = friMerge(S.friends, S.friTomb, R.fr, R.tomb);
+  var chg = friCanon(M2.fr, M2.tomb) !== friCanon(S.friends, S.friTomb || {});
+  S.friends = M2.fr; S.friTomb = M2.tomb; S.friSync = friNow(); _friPend = false; saveLocal();
+  if(friCanon(M2.fr, M2.tomb) !== friCanon(R.fr, R.tomb)) friPush(true);  /* 本機有雲端沒有的 → 補推 */
+  if(chg && document.getElementById('friModal').classList.contains('on') && _friView === 'main') renderFriModal(); else friStatUpd();
+}
+function friListen(){
+  var C = window._cloud; if(!S.friCode || !C || !C.ready) return;
+  C.listen(S.friCode, friApply);
+}
+function friStat(){
+  if(!S.friCode) return '只存在這支手機';
+  if(!(window._cloud && window._cloud.ready)) return '雲端同步（離線，連上後更新）';
+  return _friPend ? '同步中…' : '雲端已同步';
+}
+function friStatLine(){ return S.friCode ? '好朋友代碼 ' + S.friCode + '・' + friStat() : '好朋友清單只存在這支手機，可在「好朋友」開雲端同步'; }
+function friStatUpd(){
+  var e = document.getElementById('friStat'); if(e) e.textContent = S.friends.length + ' 人・' + friStat();
+  var h = document.getElementById('friHint'); if(h) h.textContent = friStatLine();
+}
+function friGenCode(){ var s = ''; for(var i = 0; i < 5; i++) s += FR_ABC.charAt(Math.floor(Math.random() * FR_ABC.length)); return 'FR-' + s; }
+function friEnable(){
+  var C = window._cloud; if(!C || !C.ready){ toast('目前離線，連上網路後再開同步'); return; }
+  var tries = 0;
+  (function nx(){
+    var c = friGenCode();
+    C.load(c).then(function(d){
+      if(d){ if(tries++ < 5) return nx(); toast('產生代碼失敗，請再試一次'); return; }
+      S.friCode = c; S.friTomb = S.friTomb || {}; S.friends.forEach(function(f){ if(!f._mt) f._mt = 1; });
+      saveLocal(); friPush(true); friListen(); _friView = 'sync'; renderFriModal(); friStatUpd(); toast('已開雲端同步，代碼 ' + c);
+    }, function(){ toast('連不上雲端，請稍後再試'); });
+  })();
+}
+function friJoin(raw){
+  var c = friNorm(raw);
+  if(!friCodeOk(c)){ toast('代碼格式不對（像 FR-7K2Q9）'); return; }
+  var C = window._cloud; if(!C || !C.ready){ toast('目前離線，連上網路後再輸入'); return; }
+  if(c === S.friCode){ toast('這支手機已經在用這個代碼'); return; }
+  if(S.friCode && !confirm('改用代碼 ' + c + '？\n目前的 ' + S.friCode + ' 會停止同步，清單會合併，不會刪掉。')) return;
+  C.load(c).then(function(d){
+    if(!d || !d.fr){ toast('找不到這個好朋友代碼'); return; }
+    if(S.friCode && C.stop) C.stop(S.friCode);
+    var n0 = S.friends.length, M2 = friMerge(S.friends, S.friTomb, d.fr, d.tomb);
+    S.friends = M2.fr; S.friTomb = M2.tomb; S.friCode = c; saveLocal();
+    friPush(true); friListen(); _friView = 'main'; renderFriModal(); friStatUpd();
+    toast('已合併 ' + S.friends.length + ' 人' + (S.friends.length > n0 ? '（多了 ' + (S.friends.length - n0) + ' 人）' : '') + '・雲端已同步');
+  }, function(){ toast('連不上雲端，請稍後再試'); });
+}
+function friStop(){
+  if(!S.friCode) return;
+  if(!confirm('停止這支手機的同步？\n清單會留在這支手機，只是不再跟雲端連動。')) return;
+  var C = window._cloud; if(C && C.stop) C.stop(S.friCode);
+  S.friCode = ''; _friPend = false; saveLocal(); _friView = 'main'; renderFriModal(); friStatUpd(); toast('已停止同步，清單留在這支手機');
+}
+function friUrl(c){ var b = /^https?:/.test(location.href) ? location.href.split('#')[0].split('?')[0] : 'https://nasajetta-create.github.io/travel/'; return b + '?fr=' + c; }
+function friPendingRun(){
+  var c = friNorm(_pendingFr); if(!c) return;
+  if(!(window._cloud && window._cloud.ready)) return;
+  _pendingFr = '';
+  if(c === S.friCode){ toast('好朋友清單已在同步（' + c + '）'); return; }
+  if(confirm('用好朋友代碼 ' + c + ' 拿回好朋友清單？\n兩邊清單會合併，不會蓋掉。')) friJoin(c);
+}
+/* ── 視窗 ── */
+function openFriends(){ _friView = 'main'; renderFriModal(); document.getElementById('friModal').classList.add('on'); }
+function friClose(){ document.getElementById('friModal').classList.remove('on'); }
+function renderFriModal(){
+  var box = document.getElementById('friBox'); if(!box) return;
+  var t = trip(), h = '';
+  if(_friView === 'sync'){
+    h += '<div class="frhd"><button class="frbk" data-frv="main" aria-label="返回">‹</button><div><div class="frt">雲端同步</div><div class="frs">這支手機' + (S.friCode ? '（已開啟）' : '（未開啟）') + '</div></div></div>';
+    if(S.friCode){
+      h += '<div class="frc"><div class="frct">你的好朋友代碼</div><div class="frcode">' + S.friCode + '</div><canvas id="friQR" width="360" height="360" class="frqr"></canvas>' +
+        '<button class="btn sub" id="friCopy" style="margin-top:10px">複製代碼</button><div class="hint" style="margin-top:6px">代碼像鑰匙，只給自己或家人。新手機用相機掃 QR，或在「好朋友」輸入代碼。</div></div>';
+    } else {
+      h += '<div class="frc"><div class="frct">開啟雲端同步</div><div class="hint" style="margin:0 0 10px">第一次開才產生代碼；換手機或太太的手機輸入同一個代碼，就共用同一份清單。</div><button class="btn" id="friOn">開啟同步，產生代碼</button></div>';
+    }
+    h += '<div class="frc"><div class="frct">' + (S.friCode ? '在新手機拿回清單' : '我有好朋友代碼') + '</div><input type="text" id="friIn" placeholder="輸入好朋友代碼" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase">' +
+      '<button class="btn" id="friJoinB" style="margin-top:8px">拿回好朋友清單</button><div class="hint" style="margin-top:6px">兩邊清單會合併，不會蓋掉。</div></div>';
+    if(S.friCode) h += '<div class="frc"><button class="frstop" id="friStopB">停止這支手機的同步</button></div>';
+    h += '<button class="btn sub mini" data-frx="1" style="width:100%;margin-top:12px">關閉</button>';
+    box.innerHTML = h;
+    if(S.friCode){ var cv = document.getElementById('friQR'); try{ var g = cv.getContext('2d'); if(!drawQR(g, friUrl(S.friCode), 0, 0, 360)) cv.style.display = 'none'; }catch(x){ cv.style.display = 'none'; }
+      document.getElementById('friCopy').onclick = function(){ copyText(S.friCode, '已複製代碼 ' + S.friCode); }; }
+    var on = document.getElementById('friOn'); if(on) on.onclick = friEnable;
+    var st = document.getElementById('friStopB'); if(st) st.onclick = friStop;
+    var fi = document.getElementById('friIn');
+    document.getElementById('friJoinB').onclick = function(){ friJoin(fi.value); };
+    fi.onkeydown = function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); friJoin(fi.value); } };
+  } else {
+    var have = {}; (t ? t.members : []).forEach(function(m){ if(m.name) have[String(m.name).trim()] = 1; });
+    var canB = !!(t && !t._demo);
+    var tm = friTripMems(t), all = friAllPeople();
+    h += '<div class="frhd"><div><div class="frt">好朋友</div><div class="frs" id="friStat">' + S.friends.length + ' 人・' + friStat() + '</div></div></div>';
+    if(!S.friends.length && !S.friCode){
+      h += '<div class="frc"><div class="frct">好朋友清單是空的</div><button class="btn sub" data-frv="sync">我有好朋友代碼</button><div class="hint" style="margin-top:6px">掃 QR 或輸入代碼，舊手機的清單馬上回來。</div></div>';
+    }
+    if(tm.length || all.length){
+      h += '<div class="frc"><div class="frct">一鍵存進來</div>' +
+        (tm.length ? '<button class="btn" id="friAllT">把這趟 ' + tm.length + ' 人全部存進來</button>' : '') +
+        (all.length ? '<button class="btn sub" id="friAllA" style="margin-top:8px">從所有旅程一次存（' + all.length + ' 人）</button>' : '') +
+        '<div class="hint" style="margin-top:6px">名字一樣的會更新帳號，不會重複</div></div>';
+    }
+    if(S.friends.length){
+      h += '<div class="frc"><div class="frct">' + (canB ? '勾選帶入這趟' : '好朋友清單') + '</div>' + (canB ? '' : '<div class="hint" style="margin:-4px 0 6px">' + (t ? '範例旅程不能帶入，開自己的旅程再帶入' : '建立旅程後就能勾選帶入') + '</div>') + '<div id="friList">' + S.friends.map(function(f, i){
+        var dup = !!have[String(f.name).trim()] || !canB;
+        return '<label class="frrow' + (dup ? ' dup' : '') + '"><input type="checkbox" data-fri="' + i + '"' + (dup ? ' disabled' : '') + '>' +
+          '<span class="bdg b28" style="background:' + (f.color || PALETTE[i % PALETTE.length]) + ';color:#fff">' + esc(f.badge || f.name.charAt(0)) + '</span>' +
+          '<span class="frn"><b>' + esc(f.name) + '</b><small>' + esc(friAcctTxt(f)) + '</small></span>' +
+          (dup && canB ? '<span class="frin">已在這趟</span>' : '') + '<button class="fx" data-fridel="' + i + '" aria-label="從好朋友刪除">✕</button></label>';
+      }).join('') + '</div>' + (canB ? '<button class="btn" id="friGo" style="margin-top:10px" disabled>帶入勾選的 0 位</button>' : '') + '</div>';
+    }
+    h += '<div class="frc frsync" data-frv="sync" role="button" tabindex="0"><div class="frct" style="margin:0">雲端同步</div><div class="frsr"><span>' + (S.friCode ? '好朋友代碼' : '換手機、家人共用') + '</span><b>' + (S.friCode ? S.friCode : '開啟') + ' ›</b></div></div>';
+    h += '<button class="btn sub mini" data-frx="1" style="width:100%;margin-top:12px">關閉</button>';
+    box.innerHTML = h;
+    var bT = document.getElementById('friAllT'); if(bT) bT.onclick = function(){ friSaveMany(friTripMems(trip()).map(function(m){ return friFromMember(trip(), m); }), '這趟存進好朋友'); };
+    var bA = document.getElementById('friAllA'); if(bA) bA.onclick = function(){ friSaveMany(friAllPeople(), '所有旅程存進好朋友'); };
+    var gb = document.getElementById('friGo');
+    var cnt = function(){ if(!gb) return; var n = box.querySelectorAll('input[data-fri]:checked').length; gb.disabled = !n; gb.textContent = '帶入勾選的 ' + n + ' 位'; };
+    box.querySelectorAll('input[data-fri]').forEach(function(cb){ cb.onchange = cnt; });
+    if(gb) gb.onclick = friendsGo;
+    box.querySelectorAll('[data-fridel]').forEach(function(b){ b.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); friDel(Number(b.dataset.fridel)); }; });
+  }
+  box.querySelectorAll('[data-frv]').forEach(function(el){ var f = function(){ _friView = el.dataset.frv; renderFriModal(); box.scrollTop = 0; }; el.onclick = f; el.onkeydown = function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); f(); } }; });
+  box.querySelectorAll('[data-frx]').forEach(function(el){ el.onclick = friClose; });
+}
+function friendsGo(){
+  var t = trip(); if(!t || t._demo) return; var n = 0, have = {}, ubd = {}, ucl = {}, bm = {};
+  try{ bm = bcharMap(t) || {}; }catch(x){}
+  t.members.forEach(function(m, i){ if(m.name) have[String(m.name).trim()] = 1; ubd[m.badge || bm[m.id] || ''] = 1; ucl[m.color || PALETTE[i % PALETTE.length]] = 1; });
+  document.getElementById('friBox').querySelectorAll('input[data-fri]:checked').forEach(function(cb){
+    var m = S.friends[Number(cb.dataset.fri)]; if(!m || have[String(m.name).trim()]) return; have[String(m.name).trim()] = 1;
+    var bd = m.badge && !ubd[m.badge] ? m.badge : '', cl = m.color && !ucl[m.color] ? m.color : '';  /* 徽章／顏色和這趟重複就讓系統重算 */
+    if(bd) ubd[bd] = 1; if(cl) ucl[cl] = 1;
+    t.members.push({ id: uid(), name: String(m.name).trim(), bank: m.bank || '', acct: m.acct || '', badge: bd, color: cl, weight: (m.weight == null ? 1 : m.weight), casual: false, famId: null });
+    n++;
   });
+  friClose();
+  if(n){ bumpMeta('members'); save(); toast('已帶入 ' + n + ' 位好朋友'); }
 }
 function openTripSwitch(){
   var codes = Object.keys(S.trips);
@@ -5913,21 +6180,6 @@ function openTripSwitch(){
     };
   });
   document.getElementById('tripModal').classList.add('on');
-}
-function openFriends(){
-  var t = trip(); if(!t) return;
-  renderFriList();
-  document.getElementById('friModal').classList.add('on');
-}
-function friendsGo(){
-  var t = trip(); if(!t) return; var n = 0;
-  document.getElementById('friList').querySelectorAll('input[data-fri]:checked').forEach(function(cb){
-    var m = S.friends[Number(cb.dataset.fri)]; if(!m) return;
-    t.members.push({ id: uid(), name: m.name, bank: m.bank || '', acct: m.acct || '', badge: m.badge || '', color: m.color || '', weight: (m.weight == null ? 1 : m.weight), casual: false, famId: null });
-    n++;
-  });
-  document.getElementById('friModal').classList.remove('on');
-  if(n){ bumpMeta('members'); save(); toast('已帶入 ' + n + ' 位好朋友'); }
 }
 function openImpMembers(){
   var t = trip(); if(!t) return;
@@ -6073,6 +6325,10 @@ var _a2hsGone = false;
 function joinByCode(code){
   code = (code || '').trim().toUpperCase();
   if(!code){ toast('請輸入代碼'); return; }
+  if(/^FR[-_ ]\s*[0-9A-Z]{4,8}$/.test(code.normalize ? code.normalize('NFKC') : code)){  /* T1211-11：好朋友代碼不是旅程代碼 */
+    _pendingJoin = '';
+    if(confirm('這是好朋友代碼，不是旅程代碼。\n要用它拿回好朋友清單嗎？')){ _pendingFr = code; friPendingRun2(); }
+    return; }
   if(S.nuked && S.nuked[code]){ toast('這個旅程已被整團刪除'); return; }
   if(S.trips[code]){ _pendingJoin = ''; S.cur = code; startListen(); saveLocal(); go('home'); toast('已切換到 ' + S.trips[code].name); return; }
   clearTimeout(_joinT);
@@ -6089,7 +6345,7 @@ function joinByCode(code){
   _pendingJoin = '';
   toast('查詢中…');
   window._cloud.load(code).then(function(d){
-    if(!d){ toast('找不到這個代碼'); joinFillBack(code); return; }
+    if(!d || !Array.isArray(d.members)){ toast('找不到這個代碼'); joinFillBack(code); return; }
     S.trips[code] = d; S.cur = code; F = null; editId = null; _convCur = null;
     startListen(); saveLocal(); go('home');
     toast('已加入「' + d.name + '」');
@@ -6192,11 +6448,13 @@ function startListen(){
   /* T1211-02：停掉已封存、已結束或已刪除旅程的舊監聽；目前旅程與進行中旅程照舊 */
   if(C.codes){ var td = todayISO(); C.codes().forEach(function(c){ var x = S.trips[c];
     if(t && c === t.code) return;
+    if(/^FR-/.test(c)) return;  /* T1211-11：好朋友同步不停 */
     if(!x || x._demo || x.archived || (x.endDate && x.endDate < td) || (S.nuked && S.nuked[c])) C.stop(c); }); }
   if(t && !t._demo) C.listen(t.code, applyRemote);
 }
 function applyRemote(code, remote, fromCache){
   if(!remote) return;
+  if(!remote.__del && !Array.isArray(remote.members)) return;  /* T1211-11：不是旅程資料（例如好朋友清單）不收 */
   if(remote.__del){
     if(S.trips[code]) nukeTrip(code, false, true);
     else { S.nuked = S.nuked || {}; S.nuked[code] = 1; saveLocal(); }
@@ -6262,6 +6520,7 @@ window.addEventListener('cloud-ready', function(){
   var vt = document.getElementById('v-trip');
   if(vt && vt.classList.contains('act')) renderTrip();
   if(_pendingJoin) joinByCode(_pendingJoin);
+  friListen(); friPush(); if(_pendingFr) friPendingRun(); friStatUpd();
 });
 
 /* ───── T1211-01 新版面：共用 ───── */
@@ -7749,21 +8008,33 @@ function bkFind(txt, re, stopRe, yH, last){
 function bkLine(txt, re){ var m = re.exec(txt); if(!m) return ''; return String(m[m.length - 1] || '').replace(/^[\s:：\-]+/, '').replace(/\s{3,}.*$/, '').trim(); }
 function bkAddY(d, n){ return d ? (Number(d.slice(0, 4)) + n) + d.slice(4) : d; }
 /* T1211-10：入住、退房左右並排（標籤同一行，下一行兩個日期／時間），依欄位順序對應 */
+/* T1211-11：同一組日期有一個明顯是 日/月/年（第一個數字 >12），兩可的也照 日/月 讀 */
+function bkDmy(arr){
+  var dm = arr.some(function(x){ var m = /(?:^|[^\d])(\d{1,2})[\/\-.](\d{1,2})[\/\-.]\d{2,4}/.exec(x.c || ''); return m && +m[1] > 12 && +m[2] <= 12; });
+  if(dm) arr.forEach(function(x){ if(x.d.amb){ x.d.d = x.d.amb; x.d.amb = ''; } });
+}
 function bkSide(txt, yH){
   var L = txt.split('\n'), rI = new RegExp(BK_IN.source, 'i'), rO = new RegExp(BK_OUT.source, 'i');
   for(var i = 0; i < L.length; i++){
     var l = L[i], mi = rI.exec(l), mo = rO.exec(l); if(!mi || !mo) continue;
-    var rest = l.replace(new RegExp(BK_IN.source, 'ig'), '').replace(new RegExp(BK_OUT.source, 'ig'), '').replace(/(日期|時間|日時|date|time|[\s:：|｜\/\-()（）])/gi, '');
+    var inF1 = mi.index < mo.index, rem = l.slice(Math.max(mi.index + mi[0].length, mo.index + mo[0].length));
+    /* T1211-11：「入住/退房：A - B」一行兩個日期 */
+    var pcs = rem.replace(/^[\s:：\/|｜()（）日期時間]+/, '').split(/\s+(?:-|to)\s+|\s*[~～–—至到]\s*|(?<=[)）])\s*-\s*|(?<=\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}(?:\s*\d{1,2}:\d{2})?)\s*-\s*(?=\d)/i), d2 = [];
+    pcs.forEach(function(c){ var d = bkDate2(c, yH); if(d.d && d2.length < 2) d2.push({ d: d, t: bkTime(c, false), c: c }); });
+    if(d2.length === 2){ bkDmy(d2); var p0 = inF1 ? d2[0] : d2[1], p1 = inF1 ? d2[1] : d2[0];
+      return { ci: { d: p0.d.d, t: p0.t, ny: p0.d.ny || 0, amb: p0.d.amb || '' }, co: { d: p1.d.d, t: p1.t, ny: p1.d.ny || 0, amb: p1.d.amb || '' } }; }
+    var rest = l.replace(new RegExp(BK_IN.source, 'ig'), '').replace(new RegExp(BK_OUT.source, 'ig'), '').replace(/(guests?|adults?|children|kids|rooms?|nights?|persons?|people|pax|人數|人数|房數|房间|房間|間數|晚數|泊數|大人|小孩|兒童|旅客|住客|宿泊者|ゲスト|人員|인원|日期|時間|日時|date|time|[\s:：|｜\/\-()（）])/gi, '');  /* T1211-11：三欄並排（Arrival Departure Guests） */
     if(rest.length > 4) continue;
     var ds = [], tin = '', tout = '', inF0 = mi.index < mo.index;
     for(var j = i + 1; j < L.length && j <= i + 5 && (ds.length < 2 || !tin); j++){
-      var cs = L[j].replace(/(日|[)）]|\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2})[ ]+/g, '$1\t').split(/\t|\s{2,}|\s*[|｜]\s*/).filter(function(c){ return c.trim(); });
-      cs.forEach(function(c){ var d = bkDate2(c, yH); if(d.d && ds.length < 2) ds.push(d); });
+      var cs = L[j].replace(/(日|[)）]|\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})[ ]+/g, '$1\t').split(/\t|\s{2,}|\s*[|｜]\s*/).filter(function(c){ return c.trim(); });
+      cs.forEach(function(c){ var d = bkDate2(c, yH); if(d.d && ds.length < 2){ d.c = c; ds.push(d); } });
       var tc = L[j].replace(/(\d{1,2}[:：]\d{2}(?:\s*[ap]\.?\s?m\.?)?(?:まで|から|以降|以後|起|前)?)[ ]+(?=\S)/gi, '$1\t').split(/\t|\s{2,}|\s*[|｜]\s*/).filter(function(c){ return c.trim() && bkTime(c, false); });  /* 時間只隔一個空白也切得開 */
       if(!tin && tc.length >= 2){ tin = bkTime(tc[0], !inF0); tout = bkTime(tc[1], inF0); }
       if(ds.length && rI.test(L[j]) && rO.test(L[j])) break;
     }
     if(ds.length < 2) continue;
+    bkDmy(ds.map(function(d){ return { d: d, c: d.c }; }));
     var inF = mi.index < mo.index, a = inF ? ds[0] : ds[1], b = inF ? ds[1] : ds[0];
     return { ci: { d: a.d, t: inF ? tin : tout, ny: a.ny || 0, amb: a.amb || '' }, co: { d: b.d, t: inF ? tout : tin, ny: b.ny || 0, amb: b.amb || '' } };
   }
@@ -7775,6 +8046,10 @@ function bkParse(raw, yH, tripStart){
   var _sd = bkSide(txt, yH); if(_sd){ if(!_sd.ci.t) _sd.ci.t = ci.t; if(!_sd.co.t) _sd.co.t = co.t; ci = _sd.ci; co = _sd.co; }
   r.din = ci.d; r.tin = ci.t; r.dout = co.d; r.tout = co.t;
   if(ci.amb && tripStart && ci.amb.slice(0, 7) === tripStart.slice(0, 7) && ci.d.slice(0, 7) !== tripStart.slice(0, 7)){ r.din = ci.amb; if(co.amb) r.dout = co.amb; }
+  if(r.din && r.dout && (ci.amb || co.amb)){  /* T1211-11：日/月兩可時入住退房成對判斷，住超過 60 晚或退房不晚於入住就換另一種讀法 */
+    var _nd = function(a, b){ return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }, _ok = function(a, b){ var n = _nd(a, b); return n > 0 && n <= 60; };
+    if(!_ok(r.din, r.dout)){ var a2 = ci.amb || r.din, b2 = co.amb || r.dout; if(_ok(a2, b2)){ r.din = a2; r.dout = b2; } }
+  }
   if(!r.din || !r.dout){
     var all = [], re = /(\d{4}\s*[\/\-.年년]\s*\d{1,2}\s*[\/\-.月월]\s*\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})/ig, m;
     while((m = re.exec(txt))){ var d = bkDate(m[0], yH); if(d && all.indexOf(d) < 0) all.push(d); }
@@ -8090,6 +8365,7 @@ function closestActiveTripCode(){
 }
 (function init(){
   applyTheme();
+  try{ var _fm0 = new URLSearchParams(location.search).get('fr'); if(_fm0){ _pendingFr = _fm0; history.replaceState(null, '', location.pathname); } }catch(e){}
   try{ var _jm = new URLSearchParams(location.search).get('join'); if(_jm){ _pendingJoin = _jm.trim().toUpperCase(); history.replaceState(null, '', location.pathname); } }catch(e){}
   document.getElementById('demoExit').onclick = clearDemo;
   document.getElementById('eCur').innerHTML = CURS.map(function(c){ return '<option>' + c + '</option>'; }).join('');
@@ -8225,8 +8501,7 @@ function closestActiveTripCode(){
   document.getElementById('impClose').onclick = function(){ document.getElementById('impModal').classList.remove('on'); };
   document.getElementById('impGo').onclick = impMembersGo;
   document.getElementById('impModal').onclick = function(ev){ if(ev.target === this) this.classList.remove('on'); };
-  document.getElementById('friClose').onclick = function(){ document.getElementById('friModal').classList.remove('on'); };
-  document.getElementById('friGo').onclick = friendsGo;
+  document.getElementById('friModal').addEventListener('click', function(ev){ if(ev.target.id === 'friModal') friClose(); });
   document.getElementById('friModal').onclick = function(ev){ if(ev.target === this) this.classList.remove('on'); };
   document.getElementById('tswClose').onclick = function(){ document.getElementById('tripModal').classList.remove('on'); };
   document.getElementById('tripModal').onclick = function(ev){ if(ev.target === this) this.classList.remove('on'); };
@@ -8317,4 +8592,4 @@ try{
 </body>
 </html>
 
-<!-- T1211-10 deploy -->
+<!-- T1211-11 deploy -->
