@@ -1145,6 +1145,200 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
 .frsr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14.5px;color:var(--tx2)}
 .frsr b{color:var(--tx);font-size:16px;letter-spacing:1px}
 .frstop{background:none;border:none;color:var(--danger);font-size:15px;font-weight:700;padding:4px 0;cursor:pointer;width:100%;text-align:left}
+/*T1214CSS*/
+/* ===== T1214-01 版面整理（照定案示意圖 1 到 11） ===== */
+section{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+#v-pick{padding-bottom:60px}
+#fabAdd,.itfab{display:none!important}
+#updBar{bottom:calc(124px + env(safe-area-inset-bottom))!important}
+nav{align-items:flex-end}
+nav button{min-width:0}
+nav .nadd{color:var(--accTx);font-weight:800;padding-top:0}
+nav .nadd .naddc{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;margin:-28px auto 3px;color:#fff;font-size:36px;font-weight:400;line-height:1;background:linear-gradient(180deg,#EC7448,#D85A30 60%,#CE5129);box-shadow:0 4px 0 var(--accDk),0 8px 18px rgba(216,90,48,.32),0 0 0 5px var(--bg)}
+nav .nadd:active .naddc{transform:translateY(3px);box-shadow:0 1px 0 var(--accDk),0 4px 10px rgba(216,90,48,.3),0 0 0 5px var(--bg)}
+body.tend nav .nadd{opacity:.45}
+header{align-items:center}
+header .hname{font-size:22px}
+header #hBack,header #hGear{flex:0 0 auto}
+header .hsync{width:30px!important;height:30px!important;background:transparent!important;box-shadow:none!important;margin-left:0!important}
+#hStat{display:none;border:1.5px solid var(--inBd);background:var(--card);color:var(--tx);font-size:16px;font-weight:700;border-radius:14px;padding:0 14px;height:44px;white-space:nowrap;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 var(--b3w)}
+#hStat:active{transform:translateY(2px);box-shadow:0 1px 0 var(--b3w)}
+body[data-v="ledger"] #hStat{display:inline-flex;align-items:center}
+body[data-v="help"] #hGear,body[data-v="help"] .hsync{display:none!important}
+@media (max-width:360px){#hStat{padding:0 10px;height:40px;font-size:15px}header .hname{font-size:19px}}
+@media (max-height:500px) and (orientation:landscape){nav .nadd .naddc{width:44px;height:44px;font-size:28px;margin-top:-18px}}
+/* 行程（圖 6） */
+.itacts.a3{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.itacts.a3 button{flex-direction:row;gap:6px;min-height:48px;font-size:15.5px;padding:10px 4px}
+.itacts.a3 button.p{background:var(--acc);color:#fff;box-shadow:0 3px 0 var(--accDk)}
+.itacts.a3 button.p.dim{opacity:.62;filter:grayscale(.6)}
+.itaddrow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:16px;border:2px dashed color-mix(in srgb,var(--acc) 55%,transparent);background:var(--card);color:var(--accTx);border-radius:18px;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit}
+.itaddrow:active{transform:translateY(2px)}
+.itmvrow .b3d{display:flex;align-items:center;justify-content:center;gap:6px}
+/* 帳本（圖 4）：一張儀表卡 */
+.ldash{padding:18px 20px;margin-bottom:12px}
+.ldash[role="button"]{cursor:pointer}
+.ldash .ldl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--tx2)}
+.ldash .ldgo{font-size:15px;color:var(--accTx);font-weight:700;white-space:nowrap}
+.ldash .ldv{font-size:clamp(28px,9.6vw,38px);font-weight:800;line-height:1.2;margin-top:4px;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ldash .ldv .cs{font-size:.82em;font-weight:800}
+.ldash .ldv .ldsm{font-size:22px;color:var(--accTx)}
+.ldash .ldn{font-size:15px;color:var(--tx2);margin-top:2px}
+.ldash .ldt{font-size:16.5px;color:var(--tx2);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ldash .ldt .cs{font-size:1em;font-weight:400}
+/* 結算（圖 5） */
+.st3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 14px}
+.st3 .b3d{margin:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:12px 4px;font-size:15.5px;min-height:50px;white-space:nowrap}
+@media (max-width:360px){.st3 .b3d{font-size:14px;gap:3px}.st3 .b3d svg{display:none}}
+.shtl.big{font-size:20px;font-weight:800;text-align:center;margin-bottom:8px}
+/* 視窗一律從下面滑上來 */
+.modal{align-items:flex-end;padding-bottom:var(--kb,0px)}
+.modal .mbox{width:100%;max-width:560px!important;border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:calc(88vh - var(--kb,0px));overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:shUp .2s ease-out}
+.modal .mbox::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--inBd);margin:0 auto 12px}
+@keyframes shUp{from{transform:translateY(36px);opacity:.5}to{transform:none;opacity:1}}
+@media (min-width:700px){.modal{align-items:center}.modal .mbox{border-radius:22px;max-width:440px!important}.modal .mbox::before{display:none}}
+/* 記一筆（圖 1） */
+#v-add{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.descrow{display:flex;align-items:flex-end;gap:10px}
+.datebtn{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 14px;border-radius:14px;background:var(--acc);color:#fff;font-size:17.5px;font-weight:800;box-shadow:0 3px 0 var(--accDk);overflow:hidden;cursor:pointer;white-space:nowrap}
+.datebtn input[type=date]{height:100%!important;min-height:0!important;margin:0!important}
+.lblb .lblL{display:inline-flex;align-items:center;gap:12px;min-width:0}
+.seg3{display:inline-flex;flex:0 0 auto;border:1.5px solid var(--inBd);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg3 b{font-weight:700;font-size:15.5px;color:var(--tx2);padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;border-left:1.5px solid var(--inBd);white-space:nowrap}
+.seg3 b:first-child{border-left:none}
+.seg3 b.on{background:var(--acc);color:#fff}
+#splitFam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#splitFam .sfrow.pill{border:1.5px solid var(--inBd);border-radius:14px;padding:10px 8px;min-height:48px;justify-content:center;text-align:center;background:var(--card);gap:4px}
+#splitFam .sfrow.pill .sn{flex:0 1 auto;font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
+#splitFam .sfrow.pill .sn small{font-weight:400;white-space:normal}
+#splitFam .sfrow.pill .ckc{display:none}
+#splitFam .sfrow.pill.on{background:var(--acc);border-color:var(--acc);box-shadow:0 3px 0 var(--accDk)}
+#splitFam .sfrow.pill.on .sn,#splitFam .sfrow.pill.on .sn small,#splitFam .sfrow.pill.on .fexp{color:#fff}
+#splitFam .sfrow.pill.half{border-color:var(--acc);background:var(--accBg)}
+#splitFam .sfrow.pill.half .sn{color:var(--accTx)}
+#splitFam .sfrow.pill.fam,#splitFam .sfrow.pill.sub{grid-column:1/-1;justify-content:flex-start;text-align:left;padding:10px 12px}
+#splitFam .sfrow.pill.fam .sn{white-space:normal}
+#splitFam .sfrow.pill.sub{margin-left:26px;min-height:44px}
+#splitFam .sfrow.pill .fexp{margin:-6px 0 -6px -4px}
+#splitWrap .splitper{margin-top:10px}
+.splitx{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#modeRow,#addNote{display:none!important}
+#moreOpt{margin:2px 0 12px}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--inBd);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.savebar .b3d{margin:0 auto;width:100%;max-width:560px;display:block;min-height:58px;font-size:21px}
+html{scroll-padding-bottom:140px}
+@media (max-width:360px){.seg3 b{padding:8px 9px;font-size:14.5px}.lblb .lblL{gap:8px}.datebtn{padding:0 11px;font-size:16.5px}}
+@media (max-height:500px) and (orientation:landscape){.savebar{padding:6px 14px}.savebar .b3d{min-height:46px;font-size:18px}#v-add{padding-bottom:90px}}
+/* 加一站（圖 3） */
+#v-stop{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.sfmore{margin:0 0 12px}
+.sfmore>summary{list-style:none;cursor:pointer;background:var(--card);border:1.5px solid var(--inBd);border-radius:18px;padding:16px;font-size:16.5px;font-weight:700;color:var(--tx2);display:flex;align-items:center;gap:8px}
+.sfmore>summary::-webkit-details-marker{display:none}
+.sfmore>summary:before{content:'▸';font-size:20px;line-height:1}
+.sfmore[open]>summary:before{content:'▾'}
+.sfmore[open]>summary{margin-bottom:12px}
+#v-stop .itrow2 .itsel,#v-stop .itrow2 .itin2{width:100%;min-width:0;box-sizing:border-box}
+/* 圖7 設定清單 */
+.subhd.c .st{text-align:center}
+.subhd .sqsp{width:46px;flex:0 0 auto}
+.setlist{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.setrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--cardBd);border-radius:18px;padding:17px 14px 17px 18px;box-shadow:var(--shadow);cursor:pointer;min-height:62px}
+.setrow:active{transform:translateY(1px)}
+.setrow .sr1{font-size:18.5px;font-weight:700;color:var(--tx);flex:0 0 auto}
+.setrow .sr2{flex:1;min-width:0;text-align:right;font-size:15.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setrow svg{flex:0 0 auto;color:var(--tx3)}
+/* 內頁：不要外框，內容自己成卡片 */
+.setsecs[data-tile="set"] details.tsec,.setsecs[data-tile="mem"] details.tsec,.setsecs[data-tile="fund"] details.tsec,.setsecs[data-tile="bak"] details.tsec{background:none;border:none;box-shadow:none;padding:0}
+.setsecs:not([data-tile=""]) details.tsec>summary:has(.tsx:empty){display:none}
+.setsecs:not([data-tile=""]) details.tsec>summary .tsx{max-width:100%}
+/* 圖8 旅程資料 */
+.codecard{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accBg);border:1.5px dashed var(--acc)}
+.codecard .cc1{flex:1 1 auto;min-width:0}
+.codecard .ccl{display:block;font-size:14.5px;color:var(--accTx)}
+.codecard b{font-size:27px;letter-spacing:3px;color:var(--accTx);font-family:ui-monospace,monospace;line-height:1.25;word-break:break-all}
+.codecard .cc2{display:flex;gap:8px;flex:0 0 auto}
+.ccb{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--inBd);background:var(--card);color:var(--tx);font-size:16px;font-weight:700;border-radius:14px;padding:0 14px;height:46px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 var(--b3w);white-space:nowrap}
+.ccb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--b3w)}
+.ccb.p{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 3px 0 var(--accDk)}
+.ccb.p:active{box-shadow:0 1px 0 var(--accDk)}
+.setform .lbl{font-size:15.5px;font-weight:700;color:var(--tx);margin:0 0 5px}
+.setform input[type=text],.setform input[type=number],.setform select{font-size:17px}
+.setform .fld3>input{font-size:16px;min-width:0;padding-left:6px;padding-right:6px}
+.zsec{font-size:15.5px;font-weight:700;color:var(--tx2);margin:20px 4px 8px;padding-top:16px;border-top:1px solid var(--line)}
+.zcard{padding:2px 14px}
+.zrow{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;text-align:left;font-family:inherit;font-size:17.5px;font-weight:700;color:var(--tx);padding:15px 2px;cursor:pointer;border-bottom:1px solid var(--line)}
+.zrow:last-child{border-bottom:none}
+.zrow span{flex:1;min-width:0}
+.zrow small{display:block;font-size:14px;font-weight:400;color:var(--tx2);margin-top:2px}
+.zrow svg{flex:0 0 auto;color:var(--tx3)}
+.zdel{display:block;width:100%;border:2px solid var(--danger);background:var(--card);color:var(--danger);font-size:17.5px;font-weight:800;border-radius:16px;padding:14px;cursor:pointer;font-family:inherit;margin-top:4px}
+.zdel:active{background:rgba(192,57,43,.08)}
+.zwarn{font-size:14.5px;color:var(--danger);margin:8px 4px 0;line-height:1.5}
+/* 圖9 成員 */
+#memberBox.nofam .mgut{width:0}
+.mcard2{border-radius:18px;padding:13px 14px;min-height:66px;box-shadow:var(--shadow);border-color:var(--cardBd)}
+.mcard2 .mn1b{font-size:18px;font-weight:700}
+.mcard2 .mn2b{font-size:14.5px}
+.mcard2 .medt{flex:0 0 auto;font-size:16px;font-weight:700;color:var(--accTx);padding:6px 2px 6px 8px}
+.mrw{margin-bottom:10px}
+.merow{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px}
+.mel{flex:1;min-width:0;font-size:17.5px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mel b{color:var(--tx);font-weight:800}
+.mepk .mel{margin-bottom:8px}
+.mepk .hint{margin-top:6px}
+.b3d.addm{margin-top:6px}
+.row2b{display:flex;gap:10px;margin-top:14px}
+.row2b>button{flex:1;min-width:0;white-space:nowrap}
+.mnote{margin:14px 4px 0;text-align:center}
+.msortbar{margin-left:0}
+/* 從下方滑出的編輯面板（成員、入金共用） */
+.mrw.msheet{position:fixed;inset:0;z-index:70;margin:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;background:rgba(30,20,12,.5);padding-bottom:var(--kb,0px)}
+.msheet .mgut{flex:1 1 auto;width:auto!important;min-height:48px}
+.msheet .medit2{flex:0 1 auto;width:100%;max-width:560px;margin:0 auto;border:none;border-radius:24px 24px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));max-height:calc(88vh - var(--kb,0px));overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:shUp .2s ease-out}
+.mshd{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.mshd span{flex:1;min-width:0;font-size:21px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mshx{flex:0 0 auto;width:44px;height:44px;border:none;border-radius:14px;background:var(--ro);color:var(--tx2);font-size:19px;cursor:pointer}
+.msheet .lbl{font-size:15.5px;font-weight:700;color:var(--tx);margin:0 0 6px}
+.msheet .e1{border-radius:14px}
+.msheet .e1 .en{font-size:19px;padding:13px 12px}
+.msheet .e1 .ebg{width:54px;font-size:19px}
+.e2.w{margin-top:0}
+.e2.w .cntseg{display:flex;width:100%;border-radius:14px}
+.e2.w .cntseg span{flex:1;text-align:center;font-size:17px;padding:13px 4px}
+.msbtm{display:flex;align-items:stretch;gap:12px;margin-top:18px}
+.msbtm .b3d{flex:1;min-width:0}
+.mdelb{flex:0 0 auto;border:2px solid var(--danger);background:var(--card);color:var(--danger);font-size:17px;font-weight:800;border-radius:15px;padding:0 20px;cursor:pointer;font-family:inherit;margin-bottom:4px}
+.mdelb[data-used]{opacity:.5}
+.msheet select,.msheet input[type=date],.msheet input[type=number]{font-size:19px;padding:12px}
+/* 圖10 基金 */
+.fbal{padding:18px}
+.fbl{font-size:16px;color:var(--tx2)}
+.fbv{font-size:38px;font-weight:800;line-height:1.2;margin:2px 0 10px;word-break:break-all}
+.fbk{display:flex;align-items:center;gap:10px;font-size:16.5px;color:var(--tx2)}
+.fbk span{flex:0 0 auto}
+.fkeep{flex:0 1 auto;width:auto!important;min-width:110px;max-width:100%;font-size:17px!important;font-weight:700;padding:8px 10px!important}
+.fbs{font-size:14.5px;color:var(--tx2);margin-top:10px}
+.fsec{font-size:15.5px;font-weight:700;color:var(--tx2);margin:16px 4px 8px}
+.flist{padding:4px 14px}
+.frow2{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.frow2:last-child{border-bottom:none}
+.frow2 .fw{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
+.frow2 .fn{min-width:0;font-size:17.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow2 .fn small{display:block;font-size:14px;font-weight:400;color:var(--tx2)}
+.frow2 .fa{flex:0 0 auto;font-size:17.5px;white-space:nowrap}
+.fdelb{flex:0 0 auto;border:1.5px solid var(--inBd);background:var(--card);color:var(--danger);font-size:15.5px;font-weight:700;border-radius:12px;padding:0 13px;height:44px;cursor:pointer;font-family:inherit}
+/* 圖11 備份匯出 */
+.bkc{padding:18px}
+.bkt{font-size:19px;font-weight:800;margin-bottom:12px}
+.setform .fld3>input[type=date]{flex:1 1 0;width:0;min-width:0;font-size:15px;padding:11px 2px 11px 8px}
+.setform .fld3>.fld3-arrow,.setform .fld3>span{flex:0 0 auto}
+.msheet .medit2{padding-bottom:0}
+.msheet .msbtm{position:sticky;bottom:0;z-index:2;background:var(--card);margin-top:10px;padding:10px 0 calc(16px + env(safe-area-inset-bottom))}
+.sfmore>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:370px){.sfmore>summary{font-size:15.5px;padding:15px 12px}}
+.setform .fld3>input[type=date]{position:relative;padding-right:8px}
+.setform .fld3>input[type=date]::-webkit-calendar-picker-indicator{position:absolute;left:0;top:0;right:0;bottom:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.msheet .msbtm{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1153,15 +1347,18 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
 <div id="demoBar" style="display:none;background:#f0b429;color:#663c06;align-items:center;justify-content:space-between;padding:6px 14px;font-size:13px;font-weight:600"><span>範例旅程・可隨便試，結束就還原</span><button id="demoExit" style="white-space:nowrap;flex:0 0 auto;border:none;background:rgba(255,255,255,.55);color:#663c06;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;cursor:pointer">結束範例</button></div>
 <header id="appHdr" style="position:static">
   <div id="hBoard" style="display:none"><div id="hBoardNum"></div><div id="hBoardCap"></div></div>
-  <div class="hico" id="hIco"></div>
+  <button class="sqbtn" id="hBack" aria-label="返回"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="hico" id="hIco" style="display:none"></div>
   <div style="min-width:0;flex:1">
     <div id="hBoardTag" style="display:none"></div>
     <div class="hname" id="hName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">旅遊分帳</div>
     <div id="hDates" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
   </div>
-  <div style="display:flex;align-items:center;flex:0 0 auto">
+  <div style="display:flex;align-items:center;flex:0 0 auto;gap:8px">
+    <button id="hStat" class="hstat" onclick="go('stats')">統計</button>
     <div class="hsync" id="hSync" role="button" tabindex="0" data-kb="1" aria-label="同步狀態">本機</div>
-    <div class="hq" id="hHelp" title="使用說明" role="button" tabindex="0" data-kb="1" aria-label="使用說明"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 8.6a3.8 3.8 0 0 1 7.4 1.2c0 2.6-3.7 2.9-3.7 5.6"/><path d="M12 19.6h.01"/></svg></div>
+    <button class="sqbtn" id="hGear" aria-label="設定" onclick="goSet(null)"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <div class="hq" id="hHelp" style="display:none" title="使用說明" role="button" tabindex="0" data-kb="1" aria-label="使用說明"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 8.6a3.8 3.8 0 0 1 7.4 1.2c0 2.6-3.7 2.9-3.7 5.6"/><path d="M12 19.6h.01"/></svg></div>
   </div>
 </header>
 </div>
@@ -1212,29 +1409,26 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
   </div>
   <div class="card">
     <div class="lblb"><span id="lblWhat">買了什麼</span></div>
-    <div style="position:relative"><input type="text" id="eDesc" class="desc2" placeholder="項目名稱，或點選常用" autocomplete="off"><div id="tplDrop" class="tpldrop" style="display:none"></div></div>
-    <div id="catBlock"><div class="catgrid"><div id="catChips" style="display:contents"></div><div class="catitem datecell" id="eDateCell"><span class="catcirc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><input type="date" id="eDate" style="position:absolute;inset:0;opacity:0;border:none;width:100%;height:100%;padding:0;cursor:pointer"></span><span class="catlab" id="eDateDisp"></span></div></div></div>
+    <div class="descrow"><div style="position:relative;flex:1;min-width:0"><input type="text" id="eDesc" class="desc2" placeholder="項目名稱，或點選常用" autocomplete="off"><div id="tplDrop" class="tpldrop" style="display:none"></div></div><label class="datebtn" id="eDateCell" aria-label="日期"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="eDateDisp"></span><input type="date" id="eDate" style="position:absolute;inset:0;opacity:0;border:none;width:100%;height:100%;padding:0;cursor:pointer"></label></div>
+    <div id="catBlock"><div class="catgrid"><div id="catChips" style="display:contents"></div></div></div>
   </div>
   <div class="card">
     <div class="lblb"><span id="lblPayer">誰付的</span></div>
     <div class="pbigs" id="payerChips"></div>
   </div>
   <div class="card" id="splitWrap">
-    <div class="lblb"><span id="lblSplitMain">誰要分</span><span class="sall" id="splitAll">全選</span></div>
+    <div class="lblb"><span class="lblL"><span id="lblSplitMain">誰要分</span><span class="sall" id="splitAll">全選</span></span><span class="seg3" id="splitSeg" role="group" aria-label="分法"><b data-sm="avg" role="button" tabindex="0">平均</b><b data-sm="treat" role="button" tabindex="0">請客</b><b data-sm="custom" role="button" tabindex="0">自訂</b></span></div>
     <div id="splitFam"></div>
     <div class="splitper" id="splitPer"></div>
-  </div>
-  <button class="b3d" id="btnSave">存起來</button>
-  <div class="addnote" id="addNote" data-h1="add">請客、借款、自訂比例收在「更多選項」</div>
-  <details id="moreOpt"><summary>更多選項</summary><div class="mo">
-    <div class="card"><div id="kindSeg" style="display:flex;align-items:center;gap:8px"></div></div>
-    <div class="card" id="splitMore">
+    <div id="splitMore" class="splitx">
       <div class="splitsum" id="splitSummary" style="display:none"><span id="splitSumTxt"></span><span class="adj">調整</span></div>
       <div id="splitDetail">
+      <div id="treatGrp">
       <div class="lbl" id="lblSplit">分攤 <span id="splitHelpQ" style="display:inline-flex;width:15px;height:15px;border-radius:50%;border:1px solid var(--inBd);align-items:center;justify-content:center;font-size:9px;color:var(--tx3);cursor:pointer;vertical-align:1px">?</span></div>
       <div class="chips" id="splitChips"></div>
       <div id="treatByBox"></div>
       <div class="hint" style="margin-top:6px" id="splitHint">點一下＝分攤 → 再點＝被請客（份給請客人吸收，可改請客人）→ 再點＝不參與 · 分攤按人頭數</div>
+      </div>
       <div class="row" style="margin-top:10px" id="modeRow">
         <div><div class="lbl">分法</div><select id="eMode"><option value="avg">均分（按人頭數）</option><option value="custom">自訂各人金額（消費幣別）</option></select></div>
       </div>
@@ -1242,6 +1436,10 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
       <div id="splitCollapse" style="display:none"></div>
       </div>
     </div>
+  </div>
+  <div class="addnote" id="addNote" data-h1="add"></div>
+  <details id="moreOpt"><summary>更多選項：借款、匯率、私人帳</summary><div class="mo">
+    <div class="card"><div id="kindSeg" style="display:flex;align-items:center;gap:8px"></div></div>
     <div class="card" id="sharePrevCard"><div id="sharePrev" style="display:none"></div></div>
     <div class="card" id="rateAdvCard">
     <details class="advsec" id="rateAdv"><summary>進階：匯率來源／鎖定／換算參考</summary>
@@ -1265,6 +1463,7 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
     </div>
     <button class="btn sub" id="btnRcpLib2" style="margin-bottom:10px">從相簿選收據圖片</button>
   </div></details>
+  <div class="savebar"><button class="b3d" id="btnSave">存起來</button></div>
   <button class="btn sub" id="btnCancelAdd" style="display:none">取消</button>
   <div id="eMeta"></div>
   <button class="btn sub" id="btnAdj" style="display:none;margin-top:10px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>帳單補正（輸入帳單實際金額）</button>
@@ -1296,10 +1495,11 @@ header .hsync svg{width:22px;height:22px}header .hq svg{width:22px;height:22px}
 </section>
 
 <nav>
+  <button id="nb-home" onclick="go('home')"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5l8-7 8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5.5h4v5.5"/></svg></span>首頁</button>
+  <button id="nb-itin" onclick="goItin()"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.200 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg></span>行程</button>
+  <button id="nb-add" class="nadd" onclick="goAdd()" aria-label="記一筆"><span class="naddc">＋</span>記一筆</button>
   <button id="nb-ledger" class="on" onclick="go('ledger')"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18"/><path d="M12 8h4"/><path d="M12 12h4"/></svg></span>帳本</button>
   <button id="nb-settle" onclick="go('settle')"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M8 19h8"/><path d="M5 8l7-2 7 2"/><path d="M3 13a2 2 0 0 0 4 0l-2-5z"/><path d="M17 13a2 2 0 0 0 4 0l-2-5z"/></svg></span>結算</button>
-  <button id="nb-stats" onclick="go('stats')"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>統計</button>
-  <button id="nb-home" onclick="go('home')"><span class="nico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c.7 0 1.1 1.2 1.1 2.8v3l7.4 4.3v1.7l-7.4-2.1v3.2l1.9 1.4v1.3l-3-.9-3 .9v-1.3l1.9-1.4v-3.2L3.5 15.8v-1.7l7.4-4.3v-3C10.9 5.2 11.3 4 12 4z"/></svg></span>旅程</button>
 </nav>
 <button id="fabAdd" onclick="goAdd()">＋ 記一筆</button>
 <button id="fabBack" style="display:none;position:fixed;top:76px;right:12px;z-index:30;border:none;border-radius:20px;padding:9px 16px;font-size:14px;font-weight:600;background:var(--tx);color:var(--card);box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer">✕ 返回不儲存</button>
@@ -1418,8 +1618,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 87;
-var VER = 'T1211-11';
+var CODE_VERSION = 88;
+var VER = 'T1214-01';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1516,6 +1716,7 @@ var HELPQA = [
 var S = loadS();
 var F = null;
 var _splitOpen = false;
+var _segTreat = false;
 var editId = null;
 var _ct = null;
 var _convCur = null;
@@ -2136,6 +2337,8 @@ function applyChrome(v){
   b.classList.toggle('nonav', !hasT || v === 'pick' || v === 'add' || v === 'help' || v === 'stop');
   b.classList.toggle('nohdr', !hasT || ['ledger','settle','stats','help'].indexOf(v) < 0 || (v === 'help' && _helpFrom === 'pick'));
   b.classList.toggle('fab', hasT && !isEnded(trip()) && ['ledger','settle','stats'].indexOf(v) >= 0);
+  b.classList.toggle('tend', hasT && isEnded(trip()));  /* T1214-01 */
+  b.setAttribute('data-v', v);
 }
 function go(v){
   if(v !== 'trip' && v !== 'add') _memRetStop = null;
@@ -2154,7 +2357,7 @@ function go(v){
   ['pick','home','itin','stop','ledger','add','settle','stats','trip','help'].forEach(function(k){
     document.getElementById('v-'+k).classList.toggle('act', k===v);
     var nb = document.getElementById('nb-'+k);
-    if(nb) nb.classList.toggle('on', k===v || (k === 'home' && (v === 'trip' || v === 'itin' || v === 'stop')));
+    if(nb) nb.classList.toggle('on', k===v || (k === 'home' && v === 'trip') || (k === 'itin' && v === 'stop') || (k === 'ledger' && v === 'stats'));  /* T1214-01 */
   });
   applyChrome(v); renderHdr();
   if(v !== 'add') document.getElementById('fabBack').style.display = 'none';
@@ -2177,7 +2380,7 @@ function goAdd(){
   if(isEnded(t)){ lockedMsg(); return; }
   /* 3-1：新增入口一律全新表單（清掉殘留的編輯狀態） */
   editId = null; F = blankF(); _copySrc = null;
-  _splitOpen = false;
+  _splitOpen = false; _segTreat = false;
   _receiptBusy = false; _payerOpen = false;
   var _mo = document.getElementById('moreOpt'); if(_mo) _mo.open = false;
   var _rs = document.getElementById('receiptStatus'); if(_rs){ _rs.style.display = 'none'; _rs.innerHTML = ''; }
@@ -2602,7 +2805,7 @@ function renderAdd(){
   document.getElementById('privAdv').style.display = loan ? 'none' : '';
   document.getElementById('lblPayer').textContent = loan ? '誰借出（出錢的人）' : '誰先付';
   if(loan) document.getElementById('lblSplit').textContent = '借給誰（點一人）';
-  else document.getElementById('lblSplit').innerHTML = '分攤 <span id="splitHelpQ" style="display:inline-flex;width:15px;height:15px;border-radius:50%;border:1px solid var(--inBd);align-items:center;justify-content:center;font-size:9px;color:var(--tx3);cursor:pointer;vertical-align:1px">?</span>';
+  else document.getElementById('lblSplit').innerHTML = '誰被請客 <span id="splitHelpQ" style="display:inline-flex;width:15px;height:15px;border-radius:50%;border:1px solid var(--inBd);align-items:center;justify-content:center;font-size:9px;color:var(--tx3);cursor:pointer;vertical-align:1px">?</span>';
   document.getElementById('splitHint').style.display = loan ? 'none' : '';
   document.getElementById('modeRow').style.display = loan ? 'none' : '';
   document.getElementById('splitWrap').style.display = F.priv ? 'none' : '';
@@ -3294,23 +3497,27 @@ function renderLedger(){
   ges.forEach(function(e){ if(e.kind === 'loan') return; var h = homeAmt(e); total += h; if(e.date === tday) today += h; });
   pes.forEach(function(e){ ptotal += homeAmt(e); });
   var pi = myPayInfo(t), MU = pi.MU, myUnpaid = pi.unpaid, myAll = pi.all, Ms = pi.M;
-  var tiles = '<div class="tile tb"><div class="tl">大家共花</div><div class="tv" style="font-size:' + fsFit(fmt(total), 29, 7) + 'px">' + fmt(total) + '</div><div class="ts2">' + t.home + '</div></div>';
+  var _wh = (MU && member(me()) && unitId(t, member(me())).charAt(0) === 'f') ? '我家' : '我';
+  var _dash = function(lab, val, col, sub, id){ return '<div class="card ldash"' + (id ? ' id="' + id + '" role="button" tabindex="0"' : '') + '><div class="ldl"><span>' + lab + '</span>' + (id === 'dashUnpaid' ? '<span class="ldgo">去結算 ›</span>' : '') + '</div><div class="ldv"' + (col ? ' style="color:' + col + '"' : '') + '>' + val + '</div>' + (sub ? '<div class="ldn">' + sub + '</div>' : '') + '<div class="ldt">團體總支出 ' + bigMoney(t.home, total) + '</div></div>'; };
+  var tiles;
   if(MU && myAll && myUnpaid > 0.5){
-    tiles += '<div class="tile tr" id="dashUnpaid"><div class="tl">我要付</div><div class="tv" style="font-size:' + fsFit(fmt(myUnpaid), 29, 7) + 'px">' + fmt(myUnpaid) + '</div><div class="ts2">' + t.home + '・去結算 ›</div></div>';
+    tiles = _dash(_wh + '還要付', bigMoney(t.home, myUnpaid), '', '', 'dashUnpaid');
   } else if(MU && pi.back > 0.5 && !(pi.inc > 0.5)){
-    tiles += '<div class="tile tn" id="dashUnpaid"><div class="tl">要退回</div><div class="tv" style="color:var(--warnTx);font-size:' + fsFit(fmt(pi.back), 29, 7) + 'px">' + fmt(pi.back) + '</div><div class="ts2">對方多轉了・去結算 ›</div></div>';
+    tiles = _dash(_wh + '要退回', bigMoney(t.home, pi.back), 'var(--warnTx)', '對方多轉了', 'dashUnpaid');
   } else if(MU && pi.over > 0.5){
-    tiles += '<div class="tile tn" id="dashUnpaid"><div class="tl">多轉了</div><div class="tv" style="color:var(--warnTx);font-size:' + fsFit(fmt(pi.over), 29, 7) + 'px">' + fmt(pi.over) + '</div><div class="ts2">等對方退回・去結算 ›</div></div>';
+    tiles = _dash(_wh + '多轉了', bigMoney(t.home, pi.over), 'var(--warnTx)', '等對方退回', 'dashUnpaid');
   } else if(MU && pi.wait > 0.5){
-    tiles += '<div class="tile tn" id="dashUnpaid"><div class="tl">已轉待確認</div><div class="tv" style="color:var(--warnTx);font-size:' + fsFit(fmt(pi.wait), 29, 7) + 'px">' + fmt(pi.wait) + '</div><div class="ts2">等對方確認・去結算 ›</div></div>';
+    tiles = _dash(_wh + '已轉，待確認', bigMoney(t.home, pi.wait), 'var(--warnTx)', '等對方確認', 'dashUnpaid');
   } else if(MU && pi.inc > 0.5){
-    tiles += '<div class="tile tg" id="dashUnpaid"><div class="tl">我要收</div><div class="tv" style="color:var(--ok);font-size:' + fsFit(fmt(pi.inc), 29, 7) + 'px">' + fmt(pi.inc) + '</div><div class="ts2">' + t.home + '・去結算 ›</div></div>';
+    tiles = _dash(_wh + '要收', bigMoney(t.home, pi.inc), 'var(--ok)', '', 'dashUnpaid');
   } else if(MU){
-    tiles += '<div class="tile tg"><div class="tl">我要付</div><div class="tv" style="display:flex;align-items:center;gap:6px">' + svgi('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/>', 30) + '結清</div><div class="ts2">不用再轉</div></div>';
+    tiles = _dash(_wh + '還要付', '<span style="display:inline-flex;align-items:center;gap:8px;color:var(--ok)">' + svgi('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/>', 32) + '已結清</span>', '', '不用再轉', '');
   } else if(t.members.length){
-    tiles += '<div class="tile tn" id="dashSetMe"><div class="tl">我要付</div><div class="tv sm">先設定我是誰 ›</div></div>';
+    tiles = _dash('我還要付', '<span class="ldsm">先設定我是誰 ›</span>', '', '', 'dashSetMe');
+  } else {
+    tiles = '<div class="card ldash"><div class="ldl"><span>團體總支出</span></div><div class="ldv">' + bigMoney(t.home, total) + '</div></div>';
   }
-  var h1 = '<div class="tiles2">' + tiles + '</div>';
+  var h1 = tiles;
   if(pes.length) h1 += '<div class="privline">' + btnIco(IC.lock) + '我的私人 ' + money(t.home, ptotal) + '</div>';
   var bud = t.budget || {}, bh = '';
   if(Number(bud.total) > 0){
@@ -3342,7 +3549,7 @@ function renderLedger(){
   }
   var es = ges.concat(pes);
   var _top = perSegHtml(t, false) + lockBarHtml(t) + perLockBarHtml(t, _lp) + actCardHtml(t), _bot = delCardHtml(t);
-  if(!es.length){ list.innerHTML = banner + _top + myCard + '<div class="empty" style="padding:26px 14px"><svg viewBox="0 0 64 64" width="68" height="68" fill="none" stroke="var(--tx3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px;display:block"><path d="M16 8h24l8 8v40H16z"/><path d="M40 8v8h8"/><path d="M23 30h18M23 38h18M23 46h10"/></svg><div style="font-size:17px;font-weight:700;color:var(--tx);margin-bottom:3px">還沒有記帳</div><div style="font-size:15px;color:var(--tx2)">按下面「＋ 記一筆」開始，回國自動算好誰轉誰</div></div>' + _bot; bindGuard(list); bindPerSeg(list, renderLedger); return; }
+  if(!es.length){ list.innerHTML = banner + _top + myCard + '<div class="empty" style="padding:26px 14px"><svg viewBox="0 0 64 64" width="68" height="68" fill="none" stroke="var(--tx3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px;display:block"><path d="M16 8h24l8 8v40H16z"/><path d="M40 8v8h8"/><path d="M23 30h18M23 38h18M23 46h10"/></svg><div style="font-size:17px;font-weight:700;color:var(--tx);margin-bottom:3px">還沒有記帳</div><div style="font-size:15px;color:var(--tx2)">按下面正中間的「＋」開始，回國自動算好誰轉誰</div></div>' + _bot; bindGuard(list); bindPerSeg(list, renderLedger); return; }
   var _ctyBar = '';
   if(_ledIt){
     var _lix = itById(t, _ledIt);
@@ -4163,7 +4370,7 @@ function renderSettle(){
   var M = settleModel(t);
   var mu = myUnit(t);
   if(!_stTab) _stTab = mu ? 'me' : 'all';
-  var html = '<div class="pghd"><span class="pt">結算</span><button class="pm" id="stMore">' + svgi('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>', 20) + '更多</button></div>' +
+  var html = '' +
     perSegHtml(t, true) + lockBarHtml(t, false) + perLockBarHtml(t, M.per) +
     '<div class="tabs"><span data-sttab="me"' + (_stTab === 'me' ? ' class="on"' : '') + '>我的</span><span data-sttab="all"' + (_stTab === 'all' ? ' class="on"' : '') + '>全團怎麼轉</span></div>';
   var _allOk = allSettled(t, M);
@@ -4268,7 +4475,6 @@ function renderSettle(){
         (_bck >= 0.5 ? '<div class="cr"><span>對方多轉了，要退回</span><b style="color:var(--warnTx)">' + fmt(_bck) + '</b></div>' : '') +
         '<div class="hint" style="margin-top:6px">含借款；基金另外按入金比例退還。' + (Math.abs(_orP) >= 0.5 ? '帳或分戶改過，轉帳對象換了，之前已轉的錢照樣算數。' : '') + '</div></div>';
     }
-    html += '<div class="rowlink" id="btnShare">' + svgi('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>', 24) + '<span class="rl2">分享結算圖給大家</span>' + CHEV + '</div>';
   } else {
     var nPend = items.filter(function(it){ return tfState(t, it.key) === 0; }).length;
     var nWait = items.filter(function(it){ return tfState(t, it.key) === 1; }).length;
@@ -4316,9 +4522,8 @@ function renderSettle(){
       html += '<div class="hint" style="margin:-4px 6px 12px">轉完打勾，收款人確認後核銷。點收款戶名看完整帳號。</div>';
     }
     html += orphCard(t, M, null);
-    html += '<div class="rowlink" id="stDetail">' + svgi('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', 24) + '<span class="rl2">按日明細、成員總覽</span>' + CHEV + '</div>' +
-      '<div class="hint" style="text-align:center">基金、季別、鎖帳收在右上「更多」</div>';
   }
+  html += '<div class="st3"><button class="b3d w sm" id="btnShare">' + svgi('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>', 18) + '分享結算</button><button class="b3d w sm" id="stDetail">' + svgi('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', 18) + '按日明細</button><button class="b3d w sm" id="stMore">' + svgi('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>', 18) + '更多</button></div>';
   box.innerHTML = html;
   bindGuard(box); bindPerSeg(box, renderSettle);
   box.querySelectorAll('[data-sttab]').forEach(function(el){ el.onclick = function(){ _stTab = el.dataset.sttab; renderSettle(); }; });
@@ -4375,16 +4580,14 @@ function openSettleMore(t, M){
   M = settleModel(t);  /* 6-10：按下時才重算 */
   var md = document.getElementById('moreModal'), b = document.getElementById('moreBody');
   var hasPer = perList(t).length > 0, nSet = Object.keys(t.settled || {}).filter(function(id){ return member(id); }).length;
-  var h = '<div class="shtl">更多</div><div class="mlist">' +
-    '<button data-mo="share">' + svgi(IC.copy, 20) + '分享結算（文字／圖片）</button>' +
-    '<button data-mo="detail">' + svgi('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16"/>', 20) + '按日明細、成員總覽</button>' +
+  var h = '<div class="shtl big">更多</div><div class="mlist">' +
     '<button data-mo="fund">' + svgi(IC_BANK, 20) + '基金結算與退還</button>' +
     '<button data-mo="setl">' + svgi(IC.logout, 20) + '提前結清成員' + (nSet ? '（已先結 ' + nSet + '）' : '') + '</button>' +
     (hasPer ? ((M.per && !M.per.closed && !isEnded(t)) ? '<button data-mo="roll">' + svgi(IC.swap, 20) + '結算並滾存到下一季</button>' : '')
             : (isEnded(t) ? '' : '<button data-mo="lock">' + svgi(IC.lock, 20) + (isLocked(t) ? '解鎖' : '鎖帳') + '</button>')) +
     (t._demo ? '' : isEnded(t) ? '<button data-mo="reopen">' + svgi(IC.restore, 20) + '重新打開這趟旅程</button>'
       : '<button data-mo="end" class="moend">' + svgi('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/>', 20) + '<span>結束旅程<small>帳都算清了，關閉這趟旅程</small></span></button>') +
-    '</div><button class="btn sub mini" data-mo="x" style="width:100%;margin-top:14px">關閉</button>';
+    '</div><button class="rmx" data-mo="x" style="margin-top:14px">關閉</button>';
   b.innerHTML = h;
   var close = function(){ md.classList.remove('on'); };
   md.onclick = function(ev){ if(ev.target === md) close(); };
@@ -5269,34 +5472,33 @@ function renderTrip(){
     var ft = fundTotals(t, selPer(t, true));
     cap();
     var isEmptyTrip = !t.expenses.some(function(e){ return !e._del; }) && !(t.fund || []).some(function(c){ return !c._del; });
-    html += '<div class="codebox" style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;color:var(--accTx)">旅程代碼</span><b>' + t.code + '</b>' +
-      '<button class="btn sub mini" id="btnCpCode" style="margin-left:auto">複製</button></div>' +
-      '<div style="display:flex;margin-top:8px;border:0.5px solid var(--inBd);border-radius:12px;overflow:hidden"><button class="btn sub mini" id="btnArc" style="flex:1;border:none;border-radius:0">' + (t.archived ? btnIco(IC.restore) + '還原' : btnIco(IC.arch) + '封存') + '</button>' +
-      (isEmptyTrip
-        ? '<button class="btn sub mini" id="btnDelTrip" style="flex:1;border:none;border-radius:0;border-left:0.5px solid var(--inBd);color:var(--danger)">' + btnIco(IC.trash) + '刪除旅程</button>'
-        : '<button class="btn sub mini" id="btnRmLocal" style="flex:1;border:none;border-radius:0;border-left:0.5px solid var(--inBd)">' + btnIco(IC.logout) + '移除</button><button class="btn sub mini" id="btnDelTrip" style="flex:1;border:none;border-radius:0;border-left:0.5px solid var(--inBd);color:var(--danger)">' + btnIco(IC.trash) + '整團刪除</button>') +
-      '</div>' +
-      '<div class="hint" style="margin-top:5px">代碼給旅伴（第一層→用代碼加入）。' + (isEmptyTrip ? '刪除＝誤建可直接刪。' : '移除＝只清這支手機、可再加入；整團刪除＝連雲端刪、無法復原。') + '</div>' +
-      '<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"></div>' +
-      '<div class="lbl">旅程名稱</div><input type="text" id="tName" value="' + esc(t.name) + '">' +
-      '<div style="margin-top:8px"><div class="lbl">日期（起 → 訖）</div><div class="fld3"><input type="date" id="tSd" value="' + esc(t.startDate) + '" class="fld3-amt"><span style="display:flex;align-items:center;padding:0 8px;color:var(--tx3);border-left:1px solid var(--inBd);border-right:1px solid var(--inBd)">→</span><input type="date" id="tEd" value="' + esc(t.endDate) + '"' + (t.startDate ? ' min="' + esc(t.startDate) + '"' : '') + ' class="fld3-amt"></div></div>' +
-      '<div style="margin-top:8px"><div class="lbl">主幣別（結算用）</div><select id="tHome">' +
+    html += '<div class="card codecard"><div class="cc1"><span class="ccl">旅程代碼</span><b>' + t.code + '</b></div>' +
+      '<div class="cc2"><button class="ccb" id="btnCpCode">' + btnIco(IC.copy) + '複製</button>' + (t._demo ? '' : '<button class="ccb p" data-inv="1">' + btnIco(IC.uplus) + '邀請</button>') + '</div></div>' +
+      '<div class="card setform">' +
+      '<div class="lbl">名稱</div><input type="text" id="tName" value="' + esc(t.name) + '">' +
+      '<div style="margin-top:8px"><div class="lbl">日期</div><div class="fld3"><input type="date" id="tSd" value="' + esc(t.startDate) + '" class="fld3-amt"><span style="display:flex;align-items:center;padding:0 8px;color:var(--tx3);border-left:1px solid var(--inBd);border-right:1px solid var(--inBd)">→</span><input type="date" id="tEd" value="' + esc(t.endDate) + '"' + (t.startDate ? ' min="' + esc(t.startDate) + '"' : '') + ' class="fld3-amt"></div></div>' +
+      '<div style="margin-top:8px"><div class="lbl">主幣別</div><select id="tHome">' +
       CURS.map(function(c){ return '<option' + (t.home === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') +
       '</select></div>' +
-      '<details class="advsec" id="tAdvSec" style="margin-top:8px"' + (_tAdvOpen ? ' open' : '') + '><summary>本國旅遊／預設手續費</summary>' +
+      '<div style="margin-top:8px"><div class="lbl">預算（選填，' + t.home + '）</div>' +
+      '<div class="row" style="gap:6px"><div class="seg" style="flex:0 0 auto;width:auto"><span data-bud="total"' + (_budMode !== 'daily' ? ' class="on"' : '') + ' style="padding:6px 14px">總額</span><span data-bud="daily"' + (_budMode === 'daily' ? ' class="on"' : '') + ' style="padding:6px 14px">每日</span></div>' +
+      '<input type="number" id="tBud" inputmode="decimal" value="' + ((_budMode === 'daily' ? t.budget.daily : t.budget.total) || 0) + '"></div>' +
+      (( _budMode === 'daily' ? t.budget.total : t.budget.daily) ? '<div class="hint" style="margin-top:3px">' + (_budMode === 'daily' ? '總額' : '每日') + '預算：' + fmt(_budMode === 'daily' ? t.budget.total : t.budget.daily) + '（切換上方可改）</div>' : '') +
+      '</div>' +
+      '<details class="advsec" id="tAdvSec" style="margin-top:8px"' + (_tAdvOpen ? ' open' : '') + '><summary>本國旅遊、刷卡手續費</summary>' +
       '<label style="display:flex;align-items:center;gap:7px;font-size:14px;margin-top:8px"><input type="checkbox" id="tDom"' + (t.domestic ? ' checked' : '') + ' style="width:18px;height:18px">本國旅遊</label>' +
       '<div class="hint" style="margin-top:3px">無外幣：手續費 0、幣別＝主幣別、不抓匯率</div>' +
       '<label style="display:flex;align-items:center;gap:7px;font-size:14px;margin-top:10px"><input type="checkbox" id="tGeo"' + (S.geoOff ? '' : ' checked') + ' style="width:18px;height:18px">到當地自動建議幣別</label>' +
       '<div class="hint" style="margin-top:3px">進記帳頁時用定位判斷所在國家，詢問是否切換記帳幣別（每次開 App 最多問一次）。</div>' +
       '<div style="margin-top:8px"><div class="lbl">預設手續費 %</div><input type="number" id="tFee" inputmode="decimal" step="any" value="' + t.feePct + '"></div>' +
       '<div class="hint" style="margin-top:4px">手續費＝國際組織 1%＋發卡行 0.5%（各卡不同，可改；每筆記帳也能單獨調）</div>' +
-      '</details>' +
-      '<div style="margin-top:8px"><div class="lbl">預算（' + t.home + '，0=不設）</div>' +
-      '<div class="row" style="gap:6px"><div class="seg" style="flex:0 0 auto;width:auto"><span data-bud="total"' + (_budMode !== 'daily' ? ' class="on"' : '') + ' style="padding:6px 14px">總額</span><span data-bud="daily"' + (_budMode === 'daily' ? ' class="on"' : '') + ' style="padding:6px 14px">每日</span></div>' +
-      '<input type="number" id="tBud" inputmode="decimal" value="' + ((_budMode === 'daily' ? t.budget.daily : t.budget.total) || 0) + '"></div>' +
-      (( _budMode === 'daily' ? t.budget.total : t.budget.daily) ? '<div class="hint" style="margin-top:3px">' + (_budMode === 'daily' ? '總額' : '每日') + '預算：' + fmt(_budMode === 'daily' ? t.budget.total : t.budget.daily) + '（切換上方可改）</div>' : '') +
-      '</div>';
-    pop('set', secIcon('set') + '旅程設定', invBtn(t), !t.startDate);
+      '</details></div>' +
+      '<div class="zsec">封存或刪除</div>' +
+      '<div class="card zcard"><button class="zrow" id="btnArc"><span>' + (t.archived ? '還原這趟' : '封存這趟') + '<small>' + (t.archived ? '搬回進行中的旅程' : '收到「已結束」，資料都留著') + '</small></span>' + CHEV + '</button>' +
+      (isEmptyTrip ? '' : '<button class="zrow" id="btnRmLocal"><span>從我手機移除<small>只清這支手機，之後可用代碼再加入</small></span>' + CHEV + '</button>') + '</div>' +
+      '<button class="zdel" id="btnDelTrip">' + (isEmptyTrip ? '刪除旅程' : '整團刪除') + '</button>' +
+      '<div class="zwarn">' + (isEmptyTrip ? '還沒有帳，建錯了可以直接刪' : '所有人的資料都會刪掉，要再確認一次') + '</div>';
+    pop('set', secIcon('set') + '旅程資料', '', !t.startDate);
     cap();
     html += '<div class="lbl">所在地分段（選填）</div>' +
       '<div class="hint" style="margin:0 0 6px">設城市＋日期後，帳本／結算會多一個「所在地」分隔選項；沒設維持年月分隔。</div>' +
@@ -5324,13 +5526,14 @@ function renderTrip(){
       '<button class="btn sub mini" id="btnAddPer">' + btnIco(IC.plus) + '新增季別</button>';
     pop('leg', secIcon('leg') + '所在地／季別', '', false);
     cap();
-    html += '<div class="hint" style="margin-bottom:6px">名單要含<b>你自己</b>與整團所有人（含小孩）。人頭數：大人 1、小孩 0.5、不分攤 0。</div>';
+    html += '';  /* T1214-01：說明改成最下面一行 */
     if(t.members.length > 1){
       html += _memSort
         ? '<div class="msortbar on"><span>點 ▲▼ 調整順序，同一戶會一起移動</span><button class="btn sub mini" id="btnMSortName">依姓名排</button><button class="btn mini" id="btnMSortDone">完成</button></div>'
         : '<div class="msortbar"><button class="btn sub mini" id="btnMSort">' + svgi('<path d="M8 4v16"/><path d="M4 8l4-4 4 4"/><path d="M16 20V4"/><path d="M12 16l4 4 4-4"/>', 15) + ' 調整順序</button></div>';
     }
-    html += '<div id="memberBox">';
+    var _edH = '';
+    html += '<div id="memberBox"' + (t.members.some(function(x){ return x.famId && famName(t, x.famId); }) ? '' : ' class="nofam"') + '>';
     var _ord = orderedMembers(t);
     var _famList = {};
     _ord.forEach(function(m){ if(m.famId && famName(t, m.famId)){ (_famList[m.famId] = _famList[m.famId] || []).push(m.id); } });
@@ -5351,20 +5554,22 @@ function renderTrip(){
         gLine = '<i style="top:0;' + gbot + ';background:' + gcol + '"></i>';
       }
       if(_memEdit === m.id && !_memSort){
+        var _eS = html.length;
         var famMems = m.famId ? t.members.filter(function(x){ return x.famId === m.famId; }) : [];
         var hhOn = famMems.length > 0 || _hhShow;
         var w2e = weightOf(t, m.id);
-        html += '<div class="mrw"><div class="mgut"></div><div class="medit2">' +
+        html += '<div class="mrw msheet"><div class="mgut" data-mcxl="1"></div><div class="medit2"><div class="mshd"><span>' + (m.name ? '編輯 ' + esc(m.name) : '新增成員') + '</span><button class="mshx" data-mcxl="1" aria-label="關閉">✕</button></div><div class="lbl">名字</div>' +
           '<div class="e1"><label class="ebg" style="background:' + lighten(bcolor(m.id), .72) + ';color:' + darken(bcolor(m.id), .12) + '">' + esc(bchar(m.id)) +
           '<input type="color" data-col="' + m.id + '" value="' + bcolor(m.id) + '" title="徽章顏色"></label>' +
           '<input type="text" class="en" data-f="name" data-m="' + m.id + '" value="' + esc(m.name) + '" placeholder="輸入名字">' +
-          '<button class="mx" data-del="' + m.id + '"' + (used ? ' data-used="1"' : '') + ' aria-label="刪除成員">' + svgi(IC.trash, 20) + '</button></div>' +
-          '<div class="e2"><span>代表字</span><input type="text" maxlength="2" class="erep" data-bg="' + m.id + '" value="' + esc(m.badge || '') + '" placeholder="留空＝名字首字">' +
-          '<span style="margin-left:4px">計數</span><span class="cntseg">' +
-          '<span data-wt="1|' + m.id + '"' + (w2e === 1 ? ' class="on"' : '') + '>大人1</span>' +
-          '<span data-wt="0.5|' + m.id + '"' + (w2e === 0.5 ? ' class="on"' : '') + '>小孩0.5</span>' +
-          '<span data-wt="0|' + m.id + '"' + (w2e === 0 ? ' class="on"' : '') + '>不分攤0</span></span></div>' +
-          '<details class="advsec" id="memAdvSec" style="margin-top:10px"' + (_memAdv ? ' open' : '') + '><summary>收款帳戶／部分參加／結算歸戶</summary>' +
+          '</div>' +
+          '<div class="lbl" style="margin-top:14px">算幾份</div><div class="e2 w">' +
+          '<span class="cntseg">' +
+          '<span data-wt="1|' + m.id + '"' + (w2e === 1 ? ' class="on"' : '') + '>大人</span>' +
+          '<span data-wt="0.5|' + m.id + '"' + (w2e === 0.5 ? ' class="on"' : '') + '>小孩</span>' +
+          '<span data-wt="0|' + m.id + '"' + (w2e === 0 ? ' class="on"' : '') + '>不分攤</span></span></div>' +
+          '<details class="advsec" id="memAdvSec" style="margin-top:10px"' + (_memAdv ? ' open' : '') + '><summary>更多：代表字、收款帳戶、部分參加、同一戶</summary>' +
+          '<div class="e2" style="margin-top:8px"><span>代表字</span><input type="text" maxlength="2" class="erep" data-bg="' + m.id + '" value="' + esc(m.badge || '') + '" placeholder="留空＝名字首字"></div>' +
           '<div class="lbl" style="margin-top:10px">收款帳戶（結算轉帳用）</div>' +
           '<div class="fld3"><input type="text" data-f="bank" data-m="' + m.id + '" value="' + esc(m.bank || '') + '" placeholder="銀行/代碼" class="fld3-cur" style="flex:0 0 36%;width:36%">' +
           '<input type="text" data-f="acct" data-m="' + m.id + '" value="' + esc(m.acct || '') + '" placeholder="帳號" inputmode="numeric" class="fld3-amt"></div>' +
@@ -5393,30 +5598,31 @@ function renderTrip(){
               '</div><div class="hint" style="margin-top:4px">代表人負責收付款，結算轉帳用他的帳號；他沒填帳號時改用同戶其他人的。</div>';
           }
         }
-        html += '</details>' +
-          '<button class="btn sub mini" data-savefri="' + m.id + '" style="width:100%;margin-top:12px">' + btnIco(IC.star) + '存為好朋友</button>' +
-          '<div class="row" style="margin-top:8px"><button class="btn sub mini" data-mcxl="1" style="flex:1">取消</button><button class="btn mini" data-mdone="1" style="flex:1">完成</button></div></div></div>';
-      } else {
+        html += '<button class="btn sub mini" data-savefri="' + m.id + '" style="width:100%;margin-top:12px">' + btnIco(IC.star) + '存為好朋友</button></details>' +
+          '<div class="msbtm"><button class="mdelb" data-del="' + m.id + '"' + (used ? ' data-used="1"' : '') + '>刪除</button><button class="b3d sm" data-mdone="1">存起來</button></div></div></div>';
+        _edH = html.slice(_eS); html = html.slice(0, _eS);
+      }
+      {
         var fn2 = m.famId && famName(t, m.famId);
         var w2b = weightOf(t, m.id);
         var acctTag = (m.bank || m.acct) ? '<span style="font-size:11px;color:#0f9d6e;font-weight:500">✓帳戶</span>' : '<span style="font-size:11px;color:var(--warnTx);font-weight:500">未登記帳戶</span>';
         var m2 = [];
         if(fn2) m2.push(esc(fn2));
         if(m.casual) m2.push('部分參加');
-        if(w2b !== 1) m2.push('計數 ' + w2b);
+        m2.unshift(w2b === 1 ? '大人・計 1' : w2b === 0.5 ? '小孩・計 0.5' : w2b === 0 ? '不分攤・計 0' : '計 ' + w2b);
         if(m.offAt) m2.push('<span style="color:var(--warnTx)">' + (perOf(t, m.offAt) ? esc(perOf(t, m.offAt).name) : m.offAt.replace(/-/g, '/')) + ' 起停用</span>');
         html += '<div class="mrw"><div class="mgut">' + gLine + '</div><div class="mcard2"' + (_memSort ? '' : ' data-medit="' + m.id + '"') + '>' + softBdg(m.id, 42) +
           '<div style="flex:1;min-width:0"><div class="mn1b">' + (m.name ? esc(m.name) + ((fn2 && famRep(t, m.famId) === m.id) ? '<span class="reptag">代表人</span>' : '') + ' ' + acctTag : '<span style="color:var(--tx3)">未命名，點我編輯</span>') + '</div>' +
           (m2.length ? '<div class="mn2b">' + m2.join(' · ') + '</div>' : '') + '</div>' +
-          (_memSort ? '<span class="marr"><button data-mup="' + m.id + '" aria-label="上移">▲</button><button data-mdn="' + m.id + '" aria-label="下移">▼</button></span>' : '<span style="color:var(--tx3);display:inline-flex">' + svgi(IC_PEN, 20) + '</span>') + '</div></div>';
+          (_memSort ? '<span class="marr"><button data-mup="' + m.id + '" aria-label="上移">▲</button><button data-mdn="' + m.id + '" aria-label="下移">▼</button></span>' : '<span class="medt">編輯</span>') + '</div></div>';
       }
     });
-    html += '</div><div class="sbtns" style="margin-left:16px"><button id="btnAddM">' + btnIco(IC.uplus) + '新增成員</button><button id="btnFriM">' + btnIco(IC.star) + '好朋友</button><button id="btnImpM">' + btnIco(IC.dl) + '舊旅程</button></div>' +
-      '<div class="hint" style="margin-top:6px">帳戶給結算轉帳用、旅伴看得到；同一戶結算時合併轉帳。</div><div class="hint" id="friHint" style="margin-top:2px">' + esc(friStatLine()) + '</div>' +
-      '<div class="lbl" style="margin-top:12px;font-weight:600;color:var(--tx)">我是誰（這支手機的使用者）</div>' +
+    html += '</div>' + _edH + '<button class="b3d addm" id="btnAddM">＋ 新增成員</button>' +
+      '<div class="row2b"><button class="b3d w sm" id="btnFriM">好朋友</button><button class="b3d w sm" id="btnImpM">從舊旅程帶入</button></div>' +
+      '<div class="hint mnote">計數：大人 1、小孩 0.5、不分攤 0</div>';
+    var _meH = '' +
       ((me() && !_meChange)
-        ? '<div class="mcard2" style="cursor:default;margin-top:6px">' + softBdg(me(), 42) + '<div style="flex:1;min-width:0"><div class="mn1b">' + esc(mname(me())) + ' <span style="color:var(--tx3);display:inline-flex;vertical-align:-2px">' + svgi(IC.lock, 16) + '</span></div><div class="mn2b">這支手機的使用者</div></div><button class="btn sub mini" id="btnMeChg" style="width:auto;flex:0 0 auto;padding:8px 15px">變更</button></div>' +
-          '<div class="hint" style="margin-top:4px">已鎖定防誤觸。私人帳歸這個人名下，也是預設付款人。</div>'
+        ? '<div class="card merow"><span class="mel">我是：<b>' + esc(mname(me())) + '</b></span><button class="ccb" id="btnMeChg">更換</button></div>'
         : '<div class="chips" id="meChips">' +
           t.members.map(function(m){
             var on = me() === m.id;
@@ -5426,43 +5632,45 @@ function renderTrip(){
           }).join('') +
           (_meChange ? '<span class="chip" id="btnMeCxl">取消</span>' : '') +
           '</div><div class="hint" style="margin-top:6px">點自己的徽章。私人帳會歸在這個人名下，也會當預設付款人。</div>');
-    pop('mem', secIcon('mem') + '成員設定',
-      invBtn(t) + (t.members.length ? (namedCnt(t) + ' 位' + (me() ? '' : '<span style="color:var(--warnTx)">｜先選我是誰</span>')) : '<span style="color:var(--warnTx)">先新增成員</span>'),
-      !t.members.length || !me() || !!_memEdit);
+    if(!(me() && !_meChange)) _meH = '<div class="card mepk"><div class="mel">我是：<b style="color:var(--warnTx)">' + (t.members.length ? '請點自己的名字' : '先新增成員') + '</b></div>' + _meH + '</div>';
+    html = _meH + html;
+    pop('mem', secIcon('mem') + '成員設定', '', !t.members.length || !me() || !!_memEdit);
     cap();
-    var keeperSel = '<select id="fKeep" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()" style="width:auto;font-size:13px;padding:5px 8px;font-weight:400;color:var(--tx);max-width:120px"><option value="">未指定</option>' +
+    var keeperSel = '<select id="fKeep" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()" class="fkeep"><option value="">未指定</option>' +
       t.members.map(function(m){ return '<option value="' + m.id + '"' + (t.fundKeeper === m.id ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('') +
       '</select>';
-    html += '<div class="hint" style="margin-bottom:4px">大家先出一筆公費，記帳時付款人選「🏦基金」就從這裡扣。保管人在上方指定。</div>';
     var _fp = selPer(t, true);
     var contribs = (t.fund || []).filter(function(c){ return !c._del && (_fp ? inPer(_fp, c.date) : !c.carry); });
-    if(_fp) html += '<div class="hint" style="margin-bottom:4px">目前顯示「' + esc(_fp.name) + '」的入金（含上季滾存）。</div>';
+    html += '<div class="card fbal"><div class="fbl">基金餘額' + (_fp ? '（' + esc(_fp.name) + '）' : '') + '</div><div class="fbv"' + (ft.bal < -0.5 ? ' style="color:var(--danger)"' : '') + '>' + bigMoney(t.home, ft.bal) + '</div>' +
+      '<div class="fbk"><span>保管人</span>' + keeperSel + '</div>' +
+      '<div class="fbs">入金 ' + fmt(ft.fin) + '｜基金支出 ' + fmt(ft.fout) + '</div></div>';
+    if(ft.bal < -0.5) html += '<div class="hint" style="color:var(--danger);margin:0 4px 10px">⚠️ 基金透支：超支部分實際由保管人或代墊者吸收，請補入金或調整帳目。</div>';
+    html += '<div class="fsec">入金紀錄' + (_fp ? '（含上季滾存）' : '') + '</div>';
     if(contribs.length){
-      var subBy = {};
-      contribs.forEach(function(c){ subBy[c.mid] = (subBy[c.mid] || 0) + (Number(c.amt) || 0); });
-      html += '<div class="lbl" style="margin-top:8px">各人入金小計</div><div class="chips">' +
-        Object.keys(subBy).map(function(mid){
-          return '<span class="chip" style="cursor:default">' + bdg(mid, 18) + ' ' + esc(mname(mid)) + ' <b>' + fmt(subBy[mid]) + '</b></span>';
-        }).join('') + '</div>';
-      html += '<div class="lbl" style="margin-top:8px">入金明細</div>';
+      html += '<div class="card flist">';
       contribs.forEach(function(c){
-        html += '<div class="frow"><span class="fwho">' + bdg(c.mid, 18) + ' ' + esc(mname(c.mid)) + '<small>' + (c.date || '') + (c.carry ? '　上季滾存' : '') + '</small></span>' +
-          '<span class="famt"><b>' + money(t.home, c.amt) + '</b><button class="fx" data-fdel="' + c.id + '" aria-label="刪除入金">✕</button></span></div>';
+        html += '<div class="frow2"><span class="fw">' + bdg(c.mid, 24) + '<span class="fn">' + esc(mname(c.mid)) + '<small>' + (c.date || '') + (c.carry ? '　上季滾存' : '') + '</small></span></span>' +
+          '<b class="fa">' + bigMoney(t.home, c.amt) + '</b><button class="fdelb" data-fdel="' + c.id + '">刪除</button></div>';
       });
-      html += '<div class="sumrow" style="margin-top:6px;font-size:13px;color:var(--tx2)"><span>入金 ' + fmt(ft.fin) + '｜基金支出 ' + fmt(ft.fout) + '</span><span>餘額 <b style="color:' + (ft.bal < 0 ? 'var(--danger)' : 'var(--acc)') + '">' + fmt(ft.bal) + '</b></span></div>';
-      if(ft.bal < -0.5) html += '<div class="hint" style="color:var(--danger)">⚠️ 基金透支：超支部分實際由保管人或代墊者吸收，請補入金或調整帳目。</div>';
+      html += '</div>';
+    } else {
+      html += '<div class="card flist"><div class="hint" style="text-align:center;padding:8px 0">還沒有入金</div></div>';
     }
-    html += '<div class="lbl" style="margin-top:8px">＋新增入金（這筆錢由誰出資）</div>' +
-      '<div class="fld3"><select id="fcMid" class="fld3-amt">' +
-      t.members.map(function(m){ return '<option value="' + m.id + '">' + esc(m.name || '?') + '</option>'; }).join('') +
-      '</select><input type="date" id="fcDate" value="' + todayISO() + '" class="fld3-amt" style="border-left:1px solid var(--inBd)!important"></div>' +
-      '<div class="fld3" style="margin-top:8px"><input type="number" id="fcAmt" inputmode="decimal" placeholder="金額（' + t.home + '）" class="fld3-amt" style="font-size:18px;font-weight:700">' +
-      '<button class="fld3-icon" id="btnFc" style="width:auto;padding:0 16px;font-size:15px;font-weight:700;color:var(--accTx);white-space:nowrap">＋入金</button></div>' +
-      '<div class="hint" style="margin-top:6px">記帳時付款人選「🏦基金」＝從基金支出；餘額按入金比例退還。</div>';
-    pop('fund', secIcon('fund') + '基金(公費)', '<span class="kplab">保管人</span>' + keeperSel, false);
+    html += '<button class="b3d addm" id="btnFcOpen">＋ 新增入金</button>' +
+      '<div class="hint mnote">基金另外結算，結束時按比例退還</div>' +
+      '<div class="mrw msheet" id="fcSheet" style="display:none"><div class="mgut" id="fcShBg"></div><div class="medit2"><div class="mshd"><span>新增入金</span><button class="mshx" id="fcShX" aria-label="關閉">✕</button></div>' +
+      '<div class="lbl">誰出的</div><select id="fcMid">' +
+      t.members.map(function(m){ return '<option value="' + m.id + '">' + esc(m.name || '?') + '</option>'; }).join('') + '</select>' +
+      '<div class="lbl" style="margin-top:12px">日期</div><input type="date" id="fcDate" value="' + todayISO() + '">' +
+      '<div class="lbl" style="margin-top:12px">金額（' + t.home + '）</div><input type="number" id="fcAmt" inputmode="decimal" placeholder="0">' +
+      '<div class="msbtm"><button class="b3d sm" id="btnFc">存起來</button></div></div></div>';
+    pop('fund', secIcon('fund') + '基金(公費)', '', false);
     cap();
-    html += '<div class="sbtns"><button id="btnBakOut">' + btnIco(IC.dl) + '匯出備份</button><button id="btnBakIn">' + btnIco(IC_UP) + '還原備份</button><button id="btnCsv">' + btnIco(IC_DOC) + '匯出CSV</button></div>' +
-      '<div class="hint" style="margin-top:6px">注意：私人帳只存這支手機，換手機前先匯出備份。CSV 可用 Excel 開。</div>';
+    html += '<div class="card bkc"><div class="bkt">匯出</div><button class="b3d" id="btnBakOut">匯出備份</button>' +
+      '<button class="b3d w" id="btnCsv" style="margin-top:14px">匯出 CSV（給 Excel）</button>' +
+      '<div class="hint" style="margin-top:12px">私人帳只存在這支手機，換手機前先匯出備份。</div></div>' +
+      '<div class="card bkc"><div class="bkt">還原</div><div class="hint" style="margin-bottom:12px">會用備份檔蓋掉手機上的資料</div>' +
+      '<button class="zdel" id="btnBakIn" style="margin-top:0">還原備份</button></div>';
     pop('bak', secIcon('bak') + '備份與匯出', '', false);
   }
   var codes = Object.keys(S.trips).sort(function(a, b){
@@ -5513,24 +5721,23 @@ function renderTrip(){
   var TILE_SVG = SEC_SVG;  /* T1211-02：格子與內頁同一組圖示、同一組顏色 */
   var TILE_COL = {}; Object.keys(SEC_TINT).forEach(function(k){ TILE_COL[k] = SEC_TINT[k][1]; });
   if(t){
-    var _TL = { mem: '成員 ' + namedCnt(t) + ' 位', fund: '基金', set: '旅程設定', leg: '所在地／季別', look: '外觀', bak: '備份匯出' };
+    var _TL = { mem: '成員 ' + namedCnt(t) + ' 位', fund: '基金', set: '旅程資料', leg: '所在地／季別', look: '外觀', bak: '備份匯出' };
     var _top;
     if(_setTile && _TL[_setTile]){
-      _top = '<div class="subhd"><button class="sqbtn" id="tileBack" aria-label="返回">' + BACK + '</button>' + secIcon(_setTile).replace('margin-right:9px', 'margin-right:0;flex:none') + '<span class="st">' + _TL[_setTile] + '<small class="stn">' + esc(t.name) + '</small></span></div>';
+      _top = '<div class="subhd"><button class="sqbtn" id="tileBack" aria-label="返回">' + BACK + '</button><span class="st">' + _TL[_setTile] + '</span></div>';
     } else {
       _setTile = null;
       var _cd = tripCD(t), _ss = [];
       if(t.startDate) _ss.push(dRange(t));
       if(_cd && _cd.total) _ss.push(_cd.total + ' 天');
       _ss.push(t.members.length + ' 人');
-      _top = '<div class="subhd"><button class="sqbtn" id="setBack" aria-label="返回這趟首頁">' + BACK + '</button><span class="st">旅程設定</span></div>' +
-        '<div class="tinfo"><div class="ti1">' + tripIcoBox(t, 'tib') + '<div style="min-width:0"><div class="tn">' + esc(t.name) + '</div><div class="ts">' + _ss.join('・') + '</div></div></div>' +
-        '<div class="pkbtns">' + (t._demo ? '' : '<button class="b3d g sm" data-inv="1">' + svgi(IC.uplus, 20) + '邀請朋友</button>') + '</div><div class="swrow" id="btnSwTrip2" role="button" tabindex="0">' + svgi(IC.swap, 20) + '<span class="swt"><span class="sw1">換旅程・所有旅程</span><span class="sw2">' + act.length + ' 趟進行中' + (arc.length ? '・' + arc.length + ' 趟已結束' : '') + '</span></span>' + CHEV + '</div></div>' +
-        '<div class="ttl2" style="margin-left:4px">點一格進該頁</div><div class="tgrid">' +
-        ['mem', 'fund', 'set', 'leg', 'look', 'bak'].map(function(k){
-          return '<div class="tgi" data-tg="' + k + '"><div class="gi" style="background:' + lighten(TILE_COL[k], 0.86) + ';background:color-mix(in srgb,' + TILE_COL[k] + ' 14%,var(--card))"><svg viewBox="0 0 24 24" fill="none" stroke="' + TILE_COL[k] + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="tgsv">' + TILE_SVG[k] + '</svg></div>' + _TL[k] + '</div>';
-        }).join('') + '</div>' +
-        '<div class="rowlink" id="setHelp">' + svgi('<circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.7 2-2.7 3.7"/><path d="M12 17h.01"/>', 24) + '<span class="rl2">使用說明</span>' + CHEV + '</div>';
+      var _LB = { mem: '成員', fund: '基金', set: '旅程資料', leg: '所在地／季別', look: '外觀', bak: '備份匯出' };
+      var _SUB = { mem: namedCnt(t) + ' 位', fund: '餘額 ' + fmt(ft.bal), set: '名稱、日期、代碼', leg: '', look: (S.theme === 'dark' ? '深色' : S.theme === 'light' ? '淺色' : '跟隨系統'), bak: '' };
+      _top = '<div class="subhd c"><button class="sqbtn" id="setBack" aria-label="返回">' + BACK + '</button><span class="st">設定</span><span class="sqsp"></span></div>' +
+        '<div class="setlist">' + ['mem', 'fund', 'set', 'leg', 'look', 'bak'].map(function(k){
+          return '<div class="setrow" data-tg="' + k + '" role="button" tabindex="0" data-kb="1"><span class="sr1">' + _LB[k] + '</span><span class="sr2">' + _SUB[k] + '</span>' + CHEV + '</div>';
+        }).join('') +
+        '<div class="setrow" id="setHelp" role="button" tabindex="0" data-kb="1"><span class="sr1">使用說明</span><span class="sr2"></span>' + CHEV + '</div></div>';
     }
     html = _top + '<div class="setsecs" data-tile="' + (_setTile || '') + '">' + (SEC.oth||'') + (SEC.set||'') + (SEC.leg||'') + (SEC.mem||'') + (SEC.fund||'') + (SEC.look||'') + (SEC.bak||'') + '</div>';
   } else {
@@ -5546,7 +5753,7 @@ function renderTrip(){
   }
   tb.querySelectorAll('[data-tg]').forEach(function(el){ el.onclick = function(){ _setTile = el.dataset.tg; renderTrip(); window.scrollTo(0, 0); }; });
   var _tbk = document.getElementById('tileBack'); if(_tbk) _tbk.onclick = function(){ if(_tileFromHome){ _tileFromHome = false; go('home'); return; } _setTile = null; renderTrip(); window.scrollTo(0, 0); };
-  var _sbk = document.getElementById('setBack'); if(_sbk) _sbk.onclick = function(){ go('home'); };
+  var _sbk = document.getElementById('setBack'); if(_sbk) _sbk.onclick = function(){ go(_setFrom || 'home'); };
   var _sw2 = document.getElementById('btnSwTrip2'); if(_sw2){ _sw2.onclick = function(){ go('pick'); }; _sw2.onkeydown = function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go('pick'); } }; }
   var _shp = document.getElementById('setHelp'); if(_shp) _shp.onclick = function(){ go('help'); };
   document.getElementById('cloudBox').style.display = _setTile ? 'none' : '';
@@ -5654,6 +5861,11 @@ function renderTrip(){
       setTimeout(function(){ var ni = document.querySelector('input.en[data-m="' + nid + '"]'); if(ni){ try{ ni.scrollIntoView({ block: 'center' }); }catch(x){} ni.focus(); } }, 60);
     };
     document.getElementById('btnImpM').onclick = openImpMembers;
+    var _fco = document.getElementById('btnFcOpen'), _fcs = document.getElementById('fcSheet');  /* T1214-01 */
+    if(_fco && _fcs){
+      _fco.onclick = function(){ if(!t.members.length){ toast('先到「成員」新增成員'); return; } _fcs.style.display = ''; setTimeout(function(){ var a = document.getElementById('fcAmt'); if(a) a.focus(); }, 60); };
+      ['fcShBg', 'fcShX'].forEach(function(k){ var e = document.getElementById(k); if(e) e.onclick = function(){ _fcs.style.display = 'none'; }; });
+    }
     var bFri = document.getElementById('btnFriM');
     if(bFri) bFri.onclick = openFriends;
     var _bMS = document.getElementById('btnMSort');
@@ -6623,7 +6835,8 @@ function uAv(u, px){
 }
 function uName(u){ return esc(u.name || '?') + (u.repName ? '<span style="font-weight:500;color:var(--tx2);font-size:.82em">（' + esc(u.repName) + '）</span>' : ''); }
 var _tileFromHome = false;
-function goSet(tile){ var _c = document.querySelector('section.act'); _tileFromHome = !!tile && !!_c && _c.id === 'v-home'; _setTile = tile || null; go('trip'); }
+var _setFrom = '';  /* T1214-01：從哪一頁進設定，返回就回那一頁 */
+function goSet(tile){ var _c = document.querySelector('section.act'); var _cv0 = _c ? _c.id.slice(2) : ''; if(['home', 'itin', 'ledger', 'settle', 'stats'].indexOf(_cv0) >= 0) _setFrom = _cv0; _tileFromHome = !!tile && !!_c && _c.id === 'v-home'; _setTile = tile || null; go('trip'); }
 function setMeHint(){
   goSet('mem');
   setTimeout(function(){
@@ -6774,12 +6987,11 @@ function renderHome(){
       '<div style="min-width:0;flex:1"><div class="rn">' + esc(last.desc || '（未命名）') + '</div><div class="rs">' + tm + '・' + who + '</div></div>' +
       '<div class="ra">' + bigMoney(t.home, homeAmt(last)) + '</div></div>';
   } else {
-    lastH = '<div class="rs" style="color:var(--tx2);margin-bottom:14px">還沒有記帳，按下面開始記第一筆</div>';
+    lastH = '<div class="rs" style="color:var(--tx2);margin-bottom:4px">還沒有記帳，按下面正中間的「＋」記第一筆</div>';
   }
   h += '<div class="rcpt"><div class="rh">' + catBox('book', 40) + '<span class="rt">記帳</span><span class="rpill" id="hmLedger">帳本 ›</span></div>' +
     '<div class="rsum"><div style="min-width:0">' + oweH + '</div><div class="rr"><div class="rl">團體總支出</div><b>' + bigMoney(t.home, total) + '</b></div></div>' +
-    '<div class="tear"></div>' + lastH +
-    '<button class="b3d" id="hmAdd">＋ 記一筆</button></div>';
+    '<div class="tear"></div>' + lastH + '</div>';
   /* 夥伴＋基金 */
   var ord = orderedMembers(t), shown = ord.slice(0, ord.length > 4 ? 3 : 4);
   var avs = shown.map(function(m){ return avHtml(m.id, 36); }).join('') + (ord.length > 4 ? '<span class="av" style="width:36px;height:36px;font-size:13px;background:var(--ro);color:var(--tx2)">+' + (ord.length - 3) + '</span>' : '');
@@ -6804,7 +7016,7 @@ function renderHome(){
   var _ua = document.getElementById('hmUnarc'); if(_ua) _ua.onclick = function(){ t.archived = false; bumpMeta('info'); save(); toast('已還原到進行中'); };
   document.getElementById('hmGear').onclick = function(){ goSet(null); };
   document.getElementById('hmLedger').onclick = function(){ go('ledger'); };
-  document.getElementById('hmAdd').onclick = goAdd;
+  var _hma = document.getElementById('hmAdd'); if(_hma) _hma.onclick = goAdd;
   var sm = document.getElementById('hmSetMe'); if(sm) sm.onclick = setMeHint;
   itBindHome(box, t);
   var _px = document.getElementById('hmPreX'); if(_px) _px.onclick = function(){ S.dismiss = S.dismiss || {}; S.dismiss['pre_' + t.code] = true; saveLocal(); renderHome(); };
@@ -7023,9 +7235,9 @@ function itPickDay(t){
 function renderItin(){
   var t = trip(), box = document.getElementById('itinBox'); if(!t || !box) return;
   var days = itDays(t), day = itPickDay(t); _itDay = day;
-  var h = '<div class="hmtop"><button class="sqbtn" id="itBack" aria-label="回旅程首頁">' + BACK + '</button>' +
-    '<div style="flex:1;min-width:0"><div class="hn">行程</div><div class="hs">' + esc(t.name) + (t.startDate ? '・' + (tripCD(t).total || 1) + ' 天' : '') + '</div></div>' +
-    (isEnded(t) ? '' : '<button class="bkbtn" id="itBk" aria-label="匯入訂房">' + itIco('stay', 18) + '<span>匯入訂房</span></button>') + '</div>';
+  var h = '<div class="hmtop"><button class="sqbtn" id="itBack" aria-label="回到所有旅程">' + BACK + '</button>' +
+    '<div style="flex:1;min-width:0"><div class="hn">' + esc(t.name) + '</div><div class="hs">行程' + (t.startDate ? '・' + (tripCD(t).total || 1) + ' 天' : '') + '</div></div>' +
+    '<button class="sqbtn" id="itGear" aria-label="設定">' + GEAR + '</button></div>';
   h += offBarHtml(t);
   if(isEnded(t)) h += endBarHtml(t);
   if(!t.startDate) h += '<div class="ithint">還沒設定旅程日期，先用今天排。<b id="itSetDate">去設定日期 ›</b></div>';
@@ -7056,7 +7268,7 @@ function renderItin(){
     h += '<div class="itstop' + (_itFlash === x.id ? ' flash' : '') + '" data-its="' + x.id + '">' +
       '<div class="itsh">' + itBox(x.type) + '<div style="flex:1;min-width:0"><div class="itst">' + tl + '</div><div class="itsn">' + esc(x.name) + '</div></div>' +
       (dl.length > 1 && !isEnded(t) ? '<button class="itdrag" data-itdg="' + x.id + '" aria-label="按住拖曳換順序"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>' : '') +
-      (isEnded(t) ? '' : '<button class="itmore" data-itm="' + x.id + '" aria-label="更多">' + itIco('more', 22) + '</button>') + '</div>' +
+      '</div>' +
       (function(){ var gs = x.g && gNameOk(x) ? gStatus(x.g, day, tm[i].m, x.stay, tm[i].est) : null; if(!gs || gs.k === 'ok') return '';
         var od = gs.k === 'off' ? gOtherDays(t, x) : [];
         return '<div class="itx ' + (gs.k === 'wn' ? 'wn' : 'bad') + '">' + itIco('warn', 18) + '<span>' + esc(gs.t) + '</span></div>' + (gs.k === 'off' ? '<div class="itxh">' + (od.length ? '這趟有營業的日子：' + od.map(function(d){ return mdShort(d) + '（' + wdOf(d) + '）'; }).join('、') + ' <b data-itmvd="' + x.id + '">移過去 ›</b>' : '這趟其他天也都公休') + '</div>' : ''); })() +
@@ -7064,11 +7276,12 @@ function renderItin(){
       (x.rsv && x.rsv.on ? '<div class="itrsv" data-itr="' + x.id + '">' + itIco('chk', 17) + '<span>' + (x.bk ? '已訂房' : '已訂位') + (x.rsv.time && !x.bk ? ' ' + esc(x.rsv.time) : '') + (x.rsv.ppl ? '・' + esc(x.rsv.ppl) + ' 位' : '') + (x.rsv.code ? '・代號 ' + esc(x.rsv.code) : '') + (x.rsv.img ? '・有截圖' : '') + '</span><span style="margin-left:auto">›</span></div>' : '') +
       (itMeetOn(x) ? '<div class="itmeet" data-itmt="' + x.id + '">' + itIco('pin', 17) + '<span>' + esc(itMeetLab(x)) + '</span><span style="margin-left:auto">›</span></div>' : '') +
       (sp ? '<div class="itsp" data-itsp="' + x.id + '"><span>已記 ' + sp.n + ' 筆</span><b>' + bigMoney(sp.cur, sp.sum) + '</b></div>' : '') +
-      '<div class="itacts"><button' + (_off ? ' class="dim"' : '') + ' data-itn="' + x.id + '">' + itIco('nav', 18) + '導航</button><button' + (_off ? ' class="dim"' : '') + ' data-itp="' + x.id + '">' + itIco('park', 18) + '停車場</button><button class="n" data-itdr="' + x.id + '">' + itIco('car', 18) + '給司機看</button><button class="o" data-ita="' + x.id + '">' + itIco('plus', 18) + '記一筆</button></div></div>';
+      '<div class="itacts a3"><button class="p' + (_off ? ' dim' : '') + '" data-itn="' + x.id + '">' + itIco('nav', 18) + '導航</button><button class="o" data-ita="' + x.id + '">' + itIco('plus', 18) + '記一筆</button><button data-itm="' + x.id + '">' + itIco('more', 18) + '更多</button></div></div>';
   });
-  h += '<div style="height:150px"></div>' + (isEnded(t) ? '' : '<button class="b3d itfab" id="itAdd">' + itIco('plus', 22, '#fff') + '加一站</button>');
+  h += (isEnded(t) || !dl.length ? '' : '<button class="itaddrow" id="itAdd">' + itIco('plus', 22) + '加一站</button><button class="bkbtn wide" id="itBk">' + itIco('stay', 18) + '匯入訂房</button>');
   box.innerHTML = h;
-  document.getElementById('itBack').onclick = function(){ go('home'); };
+  document.getElementById('itBack').onclick = function(){ go('pick'); };
+  document.getElementById('itGear').onclick = function(){ goSet(null); };
   var sd = document.getElementById('itSetDate'); if(sd) sd.onclick = function(){ goSet('set'); };
   var _ia = document.getElementById('itAdd'); if(_ia) _ia.onclick = function(){ goStop(null, day); };
   box.querySelectorAll('[data-reopen]').forEach(function(el){ el.onclick = function(){ reopenTrip(); }; });
@@ -7136,23 +7349,28 @@ function itDragBind(box, t){
 function itMenu(x0){
   var t = trip(), md = document.getElementById('moreModal'), b = document.getElementById('moreBody'), sid = x0.id;
   var cur = function(){ return itById(trip(), sid); };
-  var x = cur(); if(!x || itRO(t)) return;
+  var x = cur(); if(!x) return;
+  var _ro = isEnded(t);
   var dl = itDayList(t, x.date), i = dl.indexOf(x), days = itDays(t);
   b.innerHTML = '<div class="rmh">' + itBox(x.type, 48) + '<div class="rm1"><div class="rt">' + esc(x.name) + '</div><div class="rs">' + itDayLab(t, x.date) + '</div></div></div>' +
-    '<button class="b3d w" data-im="edit" style="margin-top:16px">修改這站</button>' +
+    '<div class="itmvrow" style="margin-top:16px"><button class="b3d w sm" data-im="park">' + itIco('park', 18) + '停車場</button><button class="b3d w sm" data-im="drv">' + itIco('car', 18) + '給司機看</button></div>' +
+    (_ro ? '<button class="rmx" data-im="x" style="margin-top:14px">關閉</button>' : 
+    '<button class="b3d w" data-im="edit" style="margin-top:10px">修改這站</button>' +
     '<div class="itmvrow"><button class="b3d w sm" data-im="up"' + (i <= 0 ? ' disabled' : '') + '>往前移</button><button class="b3d w sm" data-im="dn"' + (i >= dl.length - 1 ? ' disabled' : '') + '>往後移</button></div>' +
     (dl.length > 2 ? '<div class="itmvrow"><button class="b3d w sm" data-im="top"' + (i <= 0 ? ' disabled' : '') + '>移到最前</button><button class="b3d w sm" data-im="end"' + (i >= dl.length - 1 ? ' disabled' : '') + '>移到最後</button></div>' : '') +
     '<div class="lbl" style="margin:12px 0 6px">移到別天</div><select id="imDay" class="itsel">' + days.map(function(d){ return '<option value="' + d + '"' + (d === x.date ? ' selected' : '') + '>' + itDayLab(t, d) + '</option>'; }).join('') + '</select>' +
-    '<button class="rmdel" data-im="del" style="margin-top:14px">刪除這站</button><button class="rmx" data-im="x">取消</button>';
+    '<button class="rmdel" data-im="del" style="margin-top:14px">刪除這站</button><button class="rmx" data-im="x">取消</button>');
   var close = function(){ md.classList.remove('on'); };
   var gone = function(){ close(); toast('這站剛被同行夥伴刪除了'); renderItin(); };
   md.onclick = function(ev){ if(ev.target === md) close(); };
   md.classList.add('on');
-  document.getElementById('imDay').onchange = function(){ var y = cur(); if(!y){ gone(); return; } var nd = this.value; if(nd === y.date) return; var od = y.date; y.date = nd; itPlace(trip(), y); itTouch(y); itFixFirst(trip(), od); itFixFirst(trip(), nd); close(); _itDay = nd; _itFlash = y.id; save(); toast('已移到' + itDayLab(trip(), nd)); };
+  var _imd = document.getElementById('imDay'); if(_imd) _imd.onchange = function(){ var y = cur(); if(!y){ gone(); return; } var nd = this.value; if(nd === y.date) return; var od = y.date; y.date = nd; itPlace(trip(), y); itTouch(y); itFixFirst(trip(), od); itFixFirst(trip(), nd); close(); _itDay = nd; _itFlash = y.id; save(); toast('已移到' + itDayLab(trip(), nd)); };
   b.querySelectorAll('[data-im]').forEach(function(el){ el.onclick = function(){
     var k = el.dataset.im; if(el.disabled) return;
     if(k === 'x'){ close(); return; }
     var y = cur(); if(!y){ gone(); return; }
+    if(k === 'park'){ close(); itNeedNet(itPark)(y); return; }
+    if(k === 'drv'){ close(); itDriver(y); return; }
     if(k === 'edit'){ close(); goStop(y.id); return; }
     if(k === 'del'){ close(); itMenuDel(y); return; }
     var L = itDayList(trip(), y.date), n = L.indexOf(y), j = k === 'up' ? n - 1 : k === 'dn' ? n + 1 : k === 'top' ? 0 : L.length - 1;
@@ -7201,8 +7419,10 @@ function itRsvView(x){
 /* 加一站／修改 */
 /* T1211-10：已結束的旅程，行程只能看 */
 function itRO(t){ if(!isEnded(t)) return false; toast('旅程已結束，行程只能看；要改請先重新打開'); return true; }
+var _sfMoreOpen = false;
 function goStop(id, date){
   var t = trip(); if(!t || itRO(t)) return;
+  _sfMoreOpen = false;
   _gTok = ''; _gAcLast = null;
   var x = id ? itById(t, id) : null;
   _itEdit = x ? x.id : null;
@@ -7223,17 +7443,14 @@ function renderStop(){
   var seg = function(key, map, val, ico){ return '<div class="itseg">' + Object.keys(map).map(function(k){ return '<button data-' + key + '="' + k + '" class="' + (val === k ? 'on' : '') + '">' + itIco(ico ? k : k, 24) + '<span>' + map[k][0] + '</span></button>'; }).join('') + '</div>'; };
   var r = _SF.rsv;
   var h = '<div class="addhd"><button class="ax" id="stX" aria-label="返回"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="at">' + (_itEdit ? '修改這站' : '加一站') + '</span><span style="width:46px"></span></div><div id="sfOff">' + offBarHtml(t) + '</div>' +
-    '<div class="card itfc"><div class="lbl">地點名稱</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="打店名，會跳出 Google 建議" autocomplete="off" value="' + esc(_SF.name) + '"><button id="sfMap"' + (itOff() ? ' class="dim"' : '') + '>' + itIco('pin', 16) + '地圖查</button></div><div id="sfAc"></div>' +
+    '<div class="card itfc"><div class="lbl">站名</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="打店名找地點" autocomplete="off" value="' + esc(_SF.name) + '"><button id="sfMap"' + (itOff() ? ' class="dim"' : '') + '>' + itIco('pin', 16) + '地圖查</button></div><div id="sfAc"></div>' +
     (_SF.g ? '<div class="gchip">' + itIco('chk', 17) + '<span>已連到 Google：' + esc(_SF.g.nm || _SF.name) + (_SF.tel ? '<a href="tel:' + esc(String(_SF.tel).replace(/[^\d+]/g, '')) + '" style="display:block;white-space:nowrap;color:inherit;font-weight:600">電話 ' + esc(_SF.tel) + '</a>' : '') + '</span><button id="sfGx">取消連結</button></div>' : '<div class="hint" id="sfAcN" style="margin-top:6px">' + itAcNote() + '</div>') +
+    '<div class="itrow2" style="margin-top:12px"><div><div class="lbl">哪一天</div>' + (t.startDate ? '<select id="sfDate" class="itsel">' + days.map(function(d){ return '<option value="' + d + '"' + (d === _SF.date ? ' selected' : '') + '>' + itDayLab(t, d) + '</option>'; }).join('') + '</select>' : '<input type="date" id="sfDate" class="itin2" value="' + esc(_SF.date) + '">') + '</div>' +
+    '<div><div class="lbl">幾點<span class="lbls">選填</span></div><input id="sfTime" type="time" class="itin2" value="' + esc(_SF.time) + '"></div></div>' +
+    (t.startDate ? '' : '<div class="hint" style="margin-top:6px">還沒設定旅程日期，可以先自己選日期。<b id="sfSetD" style="color:var(--accTx);cursor:pointer">去設定旅程日期 ›</b></div>') +
     '<div class="lbl" style="margin-top:12px">類型</div>' + seg('sft', IT_TYPES, _SF.type, 1) +
     (_SF.type === 'stay' && !_itEdit ? '<button class="bkbtn wide" id="sfBk">' + itIco('stay', 18) + '有訂房確認信？貼上來自動填</button>' : '') +
-    '<div class="lbl" style="margin-top:12px">當地名稱<span class="lbls">選填</span></div><input id="sfLoc" class="itin2" maxlength="60" placeholder="例：東京タワー" value="' + esc(_SF.loc) + '">' +
-    '<div class="lbl" style="margin-top:10px">當地地址<span class="lbls">選填</span></div><input id="sfAddr" class="itin2" maxlength="120" placeholder="可貼上當地文字的地址" value="' + esc(_SF.addr) + '">' +
-    '<div class="hint" style="margin-top:6px">給司機看、計程車、問路用；沒填就顯示地點名稱</div></div>' +
-    '<div class="card itfc"><div class="lbl">哪一天</div>' + (t.startDate ? '<select id="sfDate" class="itsel">' + days.map(function(d){ return '<option value="' + d + '"' + (d === _SF.date ? ' selected' : '') + '>' + itDayLab(t, d) + '</option>'; }).join('') + '</select>' : '<input type="date" id="sfDate" class="itin2" value="' + esc(_SF.date) + '"><div class="hint" style="margin-top:6px">還沒設定旅程日期，可以先自己選日期。<b id="sfSetD" style="color:var(--accTx);cursor:pointer">去設定旅程日期 ›</b></div>') +
-    '<div class="itrow2" style="margin-top:12px"><div><div class="lbl">幾點<span class="lbls">選填</span></div><input id="sfTime" type="time" class="itin2" value="' + esc(_SF.time) + '"></div>' +
-    '<div><div class="lbl">待多久<span class="lbls">分鐘</span></div><input id="sfStay" type="text" inputmode="numeric" class="itin2" placeholder="例：90" value="' + esc(_SF.stay) + '"></div></div>' +
-    '<div class="hint" style="margin-top:6px">幾點沒填，會用上一站時間＋停留＋交通分鐘自動推算（標「預估」）</div><div id="sfGh">' + itGHrsHtml(t) + '</div></div>' +
+    '<div id="sfGh">' + itGHrsHtml(t) + '</div></div>' +
     (isFirst ? '' : '<div class="card itfc"><div class="lbl">從上一站怎麼過來</div>' + seg('sfm', IT_MODES, _SF.mode) +
       '<div class="lbl" style="margin-top:12px">大約幾分鐘' + (_SF.ma && _SF.ma.m > 0 && Number(_SF.mins) === Number(_SF.ma.m) ? '<em class="auto">' + (_SF.ma.est ? '估算' : '自動') + '</em>' : '') + '</div>' + (function(){
         var p = itPrevForForm(t), can = !!(p && p.g && _SF.g && G_MODE[_SF.mode]);
@@ -7244,6 +7461,12 @@ function renderStop(){
           : can ? '<div class="hint" style="margin-top:6px">按「自動算」用 Google 算這段' + IT_MODES[_SF.mode][1] + '要多久</div>'
           : (p && _SF.mode ? '<div class="hint" style="margin-top:6px">' + (!p.g || !_SF.g ? '這站和上一站都從店名建議選，就能自動算分鐘' : '') + '</div>' : '')) + chgH;
       })() + '</div>') +
+    '<details class="sfmore" id="sfMore"' + ((_sfMoreOpen || _SF.loc || _SF.addr || _SF.stay || _SF.note || r.on || _SF.meet.on) ? ' open' : '') + '><summary>更多：訂位、集合、地址、備註</summary>' +
+    '<div class="card itfc"><div class="lbl">待多久<span class="lbls">分鐘</span></div><input id="sfStay" type="text" inputmode="numeric" class="itin2" placeholder="例：90" value="' + esc(_SF.stay) + '">' +
+    '<div class="hint" style="margin-top:6px">幾點沒填，會用上一站時間＋停留＋交通分鐘自動推算（標「預估」）</div>' +
+    '<div class="lbl" style="margin-top:12px">當地名稱<span class="lbls">選填</span></div><input id="sfLoc" class="itin2" maxlength="60" placeholder="例：東京タワー" value="' + esc(_SF.loc) + '">' +
+    '<div class="lbl" style="margin-top:10px">當地地址<span class="lbls">選填</span></div><input id="sfAddr" class="itin2" maxlength="120" placeholder="可貼上當地文字的地址" value="' + esc(_SF.addr) + '">' +
+    '<div class="hint" style="margin-top:6px">給司機看、計程車、問路用；沒填就顯示地點名稱</div></div>' +
     '<div class="card itfc"><label class="itsw"><b>已訂位</b><input type="checkbox" id="sfRsv"' + (r.on ? ' checked' : '') + '><span class="swk"></span></label>' +
     (r.on ? '<div class="itrow2" style="margin-top:10px"><div><div class="lbl">訂位時間</div><input id="sfRT" type="time" class="itin2" value="' + esc(r.time) + '"></div><div><div class="lbl">人數</div><input id="sfRP" type="text" inputmode="numeric" class="itin2" placeholder="例：6" value="' + esc(r.ppl) + '"></div></div>' +
       '<div class="lbl" style="margin-top:10px">訂位代號</div><input id="sfRC" class="itin2" maxlength="30" placeholder="例：K7Q2" value="' + esc(r.code) + '">' +
@@ -7256,8 +7479,9 @@ function renderStop(){
         '<button class="b3d w sm" id="sfCal" style="margin-top:12px">加到手機行事曆</button><div class="hint" style="margin-top:6px">集合時間和地點會同步給大家；行事曆要每個人在自己手機按一次</div>'
         : '<div class="hint" style="margin-top:6px">打開可設集合時間、地點，加到手機行事曆提醒</div>') + '</div>'; })() +
     '<div class="card itfc"><div class="lbl">備註<span class="lbls">選填</span></div><input id="sfNote" class="itin2" maxlength="80" placeholder="例：要先買門票" value="' + esc(_SF.note || '') + '"></div>' +
-    '<button class="b3d" id="sfSave"' + (_itBusy ? ' disabled style="opacity:.55"' : '') + '>' + (_itBusy ? '截圖處理中…' : (_itEdit ? '更新這站' : '存這一站')) + '</button>' +
-    (_itEdit ? '<button class="rmdel" id="sfDel" style="margin-top:8px">刪除這站</button>' : '') + '<div style="height:30px"></div>';
+    '</details>' +
+    '<div class="savebar"><button class="b3d" id="sfSave"' + (_itBusy ? ' disabled style="opacity:.55"' : '') + '>' + (_itBusy ? '截圖處理中…' : (_itEdit ? '更新這站' : '存這一站')) + '</button></div>' +
+    (_itEdit ? '<button class="rmdel" id="sfDel" style="margin-top:8px">刪除這站</button>' : '');
   box.innerHTML = h;
   var _sfPrevId = (function(){ var p = itPrevForForm(t); return p ? p.id : ''; })();
   var g = function(id){ return document.getElementById(id); };
@@ -7269,6 +7493,7 @@ function renderStop(){
     if(g('sfRT')){ r.time = g('sfRT').value; r.ppl = String(g('sfRP').value).trim(); r.code = g('sfRC').value; }
   };
   window._itKeep = keep;
+  var _smo = g('sfMore'); if(_smo) _smo.addEventListener('toggle', function(){ _sfMoreOpen = _smo.open; });
   itAcBind(box);
   var _gx = g('sfGx'); if(_gx) _gx.onclick = function(){ keep(); var gf = _SF._gf; if(gf){ if(_SF.loc === gf.loc) _SF.loc = ''; if(_SF.addr === gf.addr) _SF.addr = ''; } else if((_SF.loc || _SF.addr) && confirm('當地名稱、地址也一起清掉嗎？')){ _SF.loc = ''; _SF.addr = ''; } if(gf ? _SF.tel === gf.tel : !_SF.bk) _SF.tel = ''; delete _SF._gf; delete _SF.g; if(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m)) _SF.mins = ''; _SF.ma = null; renderStop(); };
   var _gc = g('sfCalc'); if(_gc) _gc.onclick = function(){ keep(); itFormLeg(false, true); };
@@ -8224,7 +8449,7 @@ function goAddFromStop(sid){
   F.split = t.members.filter(function(m){ return !m.casual && !isSettled(t, m.id) && !memOff(m, x.date); }).map(function(m){ return m.id; });
   var _okP = function(id){ var m = member(id); return !!m && !memOff(m, x.date) && !isSettled(t, id); };
   if(!_okP(F.payer)){ var _fp = (me() && _okP(me())) ? me() : (t.members.filter(function(m){ return _okP(m.id); })[0] || {}).id; if(_fp) F.payer = _fp; }
-  _splitOpen = false; _receiptBusy = false; _payerOpen = false;
+  _splitOpen = false; _segTreat = false; _receiptBusy = false; _payerOpen = false;
   var _mo = document.getElementById('moreOpt'); if(_mo) _mo.open = false;
   var _rs = document.getElementById('receiptStatus'); if(_rs){ _rs.style.display = 'none'; _rs.innerHTML = ''; }
   go('add');
@@ -8293,7 +8518,7 @@ function renderAddExtra(t, _vm){
     _vm.forEach(function(m){
       if(m.id === F.payer) return;
       var on = F.split[0] === m.id;
-      h += '<div class="sfrow" data-ln="' + m.id + '"><span class="sn">' + esc(m.name || '?') + '</span><span class="ckc' + (on ? ' on' : '') + '">' + svgi('<path d="M6 12.5l4 4L18 8.5"/>', 18) + '</span></div>';
+      h += '<div class="sfrow pill' + (on ? ' on' : '') + '" data-ln="' + m.id + '"><span class="sn">' + esc(m.name || '?') + '</span><span class="ckc' + (on ? ' on' : '') + '">' + svgi('<path d="M6 12.5l4 4L18 8.5"/>', 18) + '</span></div>';
     });
   } else {
     sa.style.display = '';
@@ -8313,10 +8538,10 @@ function renderAddExtra(t, _vm){
         sub = '<small>' + U.ids.map(function(id){ var nm = esc(mname(id)); if(F.split.indexOf(id) < 0) return '<s>' + nm + '</s>'; return nm + ((F.treat || []).indexOf(id) >= 0 ? '（被請）' : ''); }).join('、') + '</small>';
       } else if((F.treat || []).indexOf(U.ids[0]) >= 0){ sub = '<small>被請客</small>'; }
       var _fx = U.fam && U.ids.length > 1, _fo = _fx && _splitFamOpen[U.u];
-      h += '<div class="sfrow" data-un="' + U.ids.join(',') + '">' + (_fx ? '<span class="fexp" data-fx="' + U.u + '" role="button" aria-label="展開逐人勾選" style="transform:rotate(' + (_fo ? 90 : 0) + 'deg)">' + svgi('<path d="M9 6l6 6-6 6"/>', 18) + '</span>' : '') + '<span class="sn">' + (U.fam ? esc(U.fam) + '・' + U.ids.length + ' 人' : esc(mname(U.ids[0]))) + sub + '</span><span class="ckc' + cls + '">' + svgi('<path d="M6 12.5l4 4L18 8.5"/>', 18) + '</span></div>';
+      h += '<div class="sfrow pill' + cls + (U.fam ? ' fam' : '') + '" data-un="' + U.ids.join(',') + '">' + (_fx ? '<span class="fexp" data-fx="' + U.u + '" role="button" aria-label="展開逐人勾選" style="transform:rotate(' + (_fo ? 90 : 0) + 'deg)">' + svgi('<path d="M9 6l6 6-6 6"/>', 18) + '</span>' : '') + '<span class="sn">' + (U.fam ? esc(U.fam) + '・' + U.ids.length + ' 人' : esc(mname(U.ids[0]))) + sub + '</span><span class="ckc' + cls + '">' + svgi('<path d="M6 12.5l4 4L18 8.5"/>', 18) + '</span></div>';
       if(_fo) U.ids.forEach(function(id){
         var on1 = F.split.indexOf(id) >= 0;
-        h += '<div class="sfrow sub" data-un="' + id + '"><span class="sn">' + esc(mname(id)) + ((F.treat || []).indexOf(id) >= 0 ? '<small>被請客</small>' : '') + '</span><span class="ckc' + (on1 ? ' on' : '') + '">' + svgi('<path d="M6 12.5l4 4L18 8.5"/>', 18) + '</span></div>';
+        h += '<div class="sfrow sub pill' + (on1 ? ' on' : '') + '" data-un="' + id + '"><span class="sn">' + esc(mname(id)) + ((F.treat || []).indexOf(id) >= 0 ? '<small>被請客</small>' : '') + '</span><span class="ckc' + (on1 ? ' on' : '') + '">' + svgi('<path d="M6 12.5l4 4L18 8.5"/>', 18) + '</span></div>';
       });
     });
     var allOn = _vm.length && _vm.every(function(m){ return F.split.indexOf(m.id) >= 0 || memOff(m, F.date); });
@@ -8345,7 +8570,26 @@ function renderAddExtra(t, _vm){
   document.getElementById('splitMore').style.display = (loan || F.priv) ? 'none' : '';
   document.getElementById('rateAdvCard').style.display = document.getElementById('rateAdv').style.display;
   var mo = document.getElementById('moreOpt');
-  if(loan || _splitOpen) mo.open = true;
+  if(loan) mo.open = true;
+  /* T1214-01：平均／請客／自訂 放在「誰要分」同一排 */
+  var _sm = F.mode === 'custom' ? 'custom' : (((F.treat || []).length || _segTreat) ? 'treat' : 'avg');
+  var _sg = document.getElementById('splitSeg');
+  _sg.style.display = (loan || F.priv) ? 'none' : '';
+  _sg.querySelectorAll('[data-sm]').forEach(function(el){
+    el.classList.toggle('on', el.dataset.sm === _sm);
+    el.onclick = function(){
+      var k = el.dataset.sm;
+      if(k === _sm) return;
+      if(k === 'avg'){ F.mode = 'avg'; F.treat = []; F.treatBy = {}; _segTreat = false; }
+      else if(k === 'treat'){ F.mode = 'avg'; _segTreat = true; }
+      else { F.mode = 'custom'; _segTreat = false; }
+      renderAdd();
+    };
+  });
+  var _showT = _sm === 'treat' || (_sm === 'custom' && (F.treat || []).length > 0);
+  document.getElementById('splitMore').style.display = (loan || F.priv || _sm === 'avg') ? 'none' : '';
+  document.getElementById('treatGrp').style.display = _showT ? '' : 'none';
+  document.getElementById('customBox').style.display = _sm === 'custom' ? '' : 'none';
 }
 
 /* ───── 初始化 ───── */
@@ -8484,6 +8728,13 @@ function closestActiveTripCode(){
   document.getElementById('adjClose').onclick = function(){ document.getElementById('adjModal').classList.remove('on'); };
   document.getElementById('adjModal').onclick = function(ev){ if(ev.target === this) this.classList.remove('on'); };
   document.getElementById('btnDel').onclick = delExpense;
+  document.getElementById('hBack').onclick = function(){  /* T1214-01 */
+    var _cv = document.querySelector('section.act'), _v = _cv ? _cv.id.slice(2) : '';
+    if(_v === 'stats'){ if(_stsSub){ _stsSub = null; renderStats(); window.scrollTo(0, 0); } else go('ledger'); }
+    else if(_v === 'help') go(_helpFrom || 'home');
+    else if(_v === 'settle' && _stSub){ _stSub = null; renderSettle(); window.scrollTo(0, 0); }
+    else go('pick');
+  };
   document.getElementById('hHelp').onclick = function(){
     if(document.getElementById('v-help').classList.contains('act')) go(_helpFrom || 'ledger');
     else go('help');
@@ -8519,6 +8770,13 @@ function closestActiveTripCode(){
     if(this.files && this.files[0]) importBackup(this.files[0]);
     this.value = '';
   };
+  try{  /* T1214-01：鍵盤跳出時，下方面板往上讓 */
+    var _vv = window.visualViewport;
+    if(_vv){
+      var _kbf = function(){ var k = Math.max(0, Math.round(window.innerHeight - _vv.height - _vv.offsetTop)); document.documentElement.style.setProperty('--kb', (k > 80 ? k : 0) + 'px'); };
+      _vv.addEventListener('resize', _kbf); _vv.addEventListener('scroll', _kbf);
+    }
+  }catch(x){}
   if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
     navigator.serviceWorker.register('./sw-tsplit.js').catch(function(){});
   }
@@ -8592,4 +8850,4 @@ try{
 </body>
 </html>
 
-<!-- T1211-11 deploy -->
+<!-- T1214-01 deploy -->
