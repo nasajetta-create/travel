@@ -1339,6 +1339,25 @@ html{scroll-padding-bottom:140px}
 .setform .fld3>input[type=date]{position:relative;padding-right:8px}
 .setform .fld3>input[type=date]::-webkit-calendar-picker-indicator{position:absolute;left:0;top:0;right:0;bottom:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
 .msheet .msbtm{border-top:1px solid var(--line)}
+/* T1214-02 第一輪試用修正 */
+body[data-v="stop"] #updBar,body[data-v="add"] #updBar{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+.descrow{align-items:flex-start}
+.descrow .desc2{height:48px;box-sizing:border-box}
+#rollModal .mbox{max-height:calc(88vh - var(--kb,0px))!important}
+.frow2 .fn small{white-space:normal;overflow-wrap:anywhere}
+.msheet .medit2{padding-top:0}
+.msheet .mshd{position:sticky;top:0;z-index:3;background:var(--card);margin:0 0 12px;padding:12px 0 8px}
+.msheet .medit2.noanim{animation:none}
+:root[data-theme="dark"] .pbig.on .pc{box-shadow:0 0 0 3px var(--card),0 0 0 6px #EC7448}
+:root[data-theme="dark"] .pbig:not(.on) .pc[style*="--pcol"]{opacity:.55}
+:root[data-theme="dark"] .pbig:not(.on)[data-m="_FUND"] .pc{color:#5DCAA5!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pbig.on .pc{box-shadow:0 0 0 3px var(--card),0 0 0 6px #EC7448}:root:not([data-theme="light"]) .pbig:not(.on) .pc[style*="--pcol"]{opacity:.55}:root:not([data-theme="light"]) .pbig:not(.on)[data-m="_FUND"] .pc{color:#5DCAA5!important}}
+#v-stop .itrow2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+#v-stop .itrow2 .itsel{padding-left:9px;padding-right:22px;font-size:16px}
+@media (max-width:360px){#v-stop .itrow2{grid-template-columns:1fr}}
+.rlast .rs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.keeper{white-space:nowrap;overflow:hidden}
+@media (max-height:500px) and (orientation:landscape){.savebar{padding:6px 14px calc(6px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1409,7 +1428,7 @@ html{scroll-padding-bottom:140px}
   </div>
   <div class="card">
     <div class="lblb"><span id="lblWhat">買了什麼</span></div>
-    <div class="descrow"><div style="position:relative;flex:1;min-width:0"><input type="text" id="eDesc" class="desc2" placeholder="項目名稱，或點選常用" autocomplete="off"><div id="tplDrop" class="tpldrop" style="display:none"></div></div><label class="datebtn" id="eDateCell" aria-label="日期"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="eDateDisp"></span><input type="date" id="eDate" style="position:absolute;inset:0;opacity:0;border:none;width:100%;height:100%;padding:0;cursor:pointer"></label></div>
+    <div class="descrow"><div style="position:relative;flex:1;min-width:0"><input type="text" id="eDesc" class="desc2" placeholder="項目，或點選常用" autocomplete="off"><div id="tplDrop" class="tpldrop" style="display:none"></div></div><label class="datebtn" id="eDateCell" aria-label="日期"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span id="eDateDisp"></span><input type="date" id="eDate" style="position:absolute;inset:0;opacity:0;border:none;width:100%;height:100%;padding:0;cursor:pointer"></label></div>
     <div id="catBlock"><div class="catgrid"><div id="catChips" style="display:contents"></div></div></div>
   </div>
   <div class="card">
@@ -1618,8 +1637,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 88;
-var VER = 'T1214-01';
+var CODE_VERSION = 89;
+var VER = 'T1214-02';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1669,48 +1688,48 @@ var WD = ['日','一','二','三','四','五','六'];
 var PALETTE = ['#0F766E','#7F77DD','#378ADD','#D85A30','#D4537E','#BA7517','#059669','#DC2626','#8B5CF6','#0891B2','#65A30D','#C026D3'];
 var HELPQA = [
  {pin:1, q:'💳 帳單補正是什麼？（必讀）', a:'刷卡匯率預設抓「近3日最高值」先多估（請款有延遲、實際常更高）。收到信用卡帳單後：帳本點開那筆 → 最下方「帳單補正」→ 輸入帳單實際金額。未結清＝直接修正；已結清＝自動加一筆差額帳，不動已對完的帳。', k:'補正 帳單 匯率 差額 刷卡 請款 必讀'},
- {pin:1, q:'匯率來源怎麼選？', a:'記一筆 →「更多選項」→「進階：匯率來源」。「近3日最高值」＝預設，刷卡保守估；「當日均價」＝付現金用；「手動」＝自己輸入（改匯率數字會自動切手動）。', k:'匯率 來源 最高 均價 手動 三日'},
- {q:'行程怎麼排？', a:'這趟首頁「行程」卡 → 上方選第幾天 → 右下「加一站」。填地點名稱、類型、幾點、待多久、從上一站怎麼過來（走路、大眾運輸、開車、計程車＋大約幾分鐘）。幾點沒填會用上一站時間＋停留＋交通自動推算，標「預估」。每站「⋯」可往前、往後移、移到別天、刪除。', k:'行程 景點 餐廳 住宿 排 加一站 交通 時間'},
- {q:'訂好的飯店怎麼放進行程？', a:'行程頁右上「匯入訂房」，把訂房確認信整封貼上去，會自動抓飯店名、地址、入住和退房日期時間、訂房代號、電話，核對後按「加進行程」，入住日、退房日各加一站。同一個訂房代號再貼一次會更新，不會重複。', k:'訂房 飯店 匯入 確認信 Booking Agoda 入住 退房'},
- {q:'怎麼給計程車司機看地址？', a:'每站可填「當地名稱」「當地地址」（例如日文），站卡按「給司機看」會全螢幕橫放大字＋地圖 QR，司機掃了就能導航。沒網路也能開。', k:'司機 計程車 地址 大字 QR 當地 日文'},
- {q:'集合時間怎麼提醒大家？', a:'加一站或修改時打開「集合」填時間、地點、提前幾分鐘提醒，再按「加到手機行事曆」，由手機行事曆響鈴。集合時間會同步給大家，但行事曆要每個人在自己手機按一次。旅程中，集合前一小時首頁會顯示倒數。', k:'集合 提醒 行事曆 鬧鐘 倒數'},
- {q:'導航、停車場、訂位怎麼用？', a:'行程每站下方：「導航」用地點名稱開 Google 地圖；「給司機看」全螢幕大字給計程車司機；「停車場」開 Google 地圖找附近停車場；「記一筆」直接帶站名、日期、分類記帳，帳本那筆會標「行程第 N 天」。修改那站打開「已訂位」可記時間、人數、訂位代號和一張截圖，同行夥伴都看得到。', k:'導航 地圖 停車 訂位 截圖 記一筆 行程'},
- {q:'怎麼開始用？', a:'第一層按「＋ 新增旅程」→ 加全部成員（含自己）→ 在「成員」頁的「我是誰」點自己 → 回這趟首頁按「＋ 記一筆」。', k:'開始 建立 新手 成員'},
- {q:'誤建了旅程，怎麼刪除？', a:'這趟首頁右上齒輪 →「旅程設定」格子 → 最下方。空旅程直接刪；有帳目分「移除」（只清這支手機，旅伴不受影響）與「整團刪除」（連雲端刪、輸名稱確認、無法復原）。', k:'刪除 移除 取消 誤按 誤建 退出'},
+ {pin:1, q:'匯率來源怎麼選？', a:'記一筆 → 最下面「更多選項」→「進階：匯率來源」。「近3日最高值」＝預設，刷卡保守估；「當日均價」＝付現金用；「手動」＝自己輸入（改匯率數字會自動切手動）。', k:'匯率 來源 最高 均價 手動 三日'},
+ {q:'行程怎麼排？', a:'下面「行程」→ 上方選第幾天 → 清單最下面「加一站」。填站名、哪一天、幾點、類型、從上一站怎麼過來（走路、大眾運輸、開車、計程車＋大約幾分鐘）；待多久在「更多」裡。幾點沒填會用上一站時間＋停留＋交通自動推算，標「預估」。每站按「更多」可修改、往前、往後移、移到別天、刪除。', k:'行程 景點 餐廳 住宿 排 加一站 交通 時間'},
+ {q:'訂好的飯店怎麼放進行程？', a:'行程頁清單最下面的「匯入訂房」，把訂房確認信整封貼上去，會自動抓飯店名、地址、入住和退房日期時間、訂房代號、電話，核對後按「加進行程」，入住日、退房日各加一站。同一個訂房代號再貼一次會更新，不會重複。', k:'訂房 飯店 匯入 確認信 Booking Agoda 入住 退房'},
+ {q:'怎麼給計程車司機看地址？', a:'加一站的「更多」裡可填「當地名稱」「當地地址」（例如日文），站卡按「更多」→「給司機看」會全螢幕橫放大字＋地圖 QR，司機掃了就能導航。沒網路也能開。', k:'司機 計程車 地址 大字 QR 當地 日文'},
+ {q:'集合時間怎麼提醒大家？', a:'加一站或修改時，在「更多」裡打開「集合」填時間、地點、提前幾分鐘提醒，再按「加到手機行事曆」，由手機行事曆響鈴。集合時間會同步給大家，但行事曆要每個人在自己手機按一次。旅程中，集合前一小時首頁會顯示倒數。', k:'集合 提醒 行事曆 鬧鐘 倒數'},
+ {q:'導航、停車場、訂位怎麼用？', a:'行程每站下方：「導航」用站名開 Google 地圖；「記一筆」直接帶站名、日期、分類記帳，帳本那筆會標「行程第 N 天」；「更多」裡有「停車場」（開 Google 地圖找附近停車場）和「給司機看」（全螢幕大字給計程車司機）。修改那站，在「更多」裡打開「已訂位」可記時間、人數、訂位代號和一張截圖，同行夥伴都看得到。', k:'導航 地圖 停車 訂位 截圖 記一筆 行程'},
+ {q:'怎麼開始用？', a:'第一層按「＋ 新增旅程」→ 加全部成員（含自己）→ 在「成員」頁最上面的「我是」點自己 → 按下面正中間的「＋記一筆」。', k:'開始 建立 新手 成員'},
+ {q:'誤建了旅程，怎麼刪除？', a:'這趟首頁右上齒輪 →「旅程資料」→ 最下方。空旅程直接刪；有帳目分「移除」（只清這支手機，旅伴不受影響）與「整團刪除」（連雲端刪、輸名稱確認、無法復原）。', k:'刪除 移除 取消 誤按 誤建 退出'},
  {q:'成員要包含自己嗎？', a:'要。分攤、付款人、結算都從成員名單選，自己也要在內。', k:'自己 成員 名單'},
- {q:'A 付錢但 B 要請 C，怎麼設？', a:'記一筆 →「更多選項」→「分攤」把 C 點兩下變「被請客」，下方「C 由誰請」選 B。', k:'請客 被請 招待 treatby'},
- {q:'小孩怎麼算半個大人？', a:'齒輪 →「成員」→ 點那個人 →「計數」選小孩 0.5；不分攤選 0；大人是 1。', k:'小孩 人頭 權重 半價 嬰兒'},
- {q:'家庭怎麼一起算？', a:'成員可設「戶」，同戶結算合併轉帳、戶內不互轉。', k:'家庭 戶 群組 夫妻'},
- {q:'只參加一兩天的人怎麼設？', a:'設「部分參加」，記帳預設不勾他，有參加那筆再勾。', k:'部分參加 非常駐 偶爾 一兩次'},
- {q:'台灣本地出遊怎麼設？', a:'開「本國旅遊」：手續費 0、幣別＝主幣別、不抓匯率。', k:'本國 台灣 國內 本地'},
- {q:'旅程日期在哪設定？', a:'齒輪 →「旅程設定」格子的開始／結束日期，首頁的「今天第 N 天」照它算。', k:'日期 起訖 開始 結束 天數'},
- {q:'旅程結束後怎麼收納？', a:'齒輪 →「旅程設定」按「封存」，收進第一層的「已結束」，隨時可還原。', k:'封存 結束 收納 舊旅程'},
- {q:'怎麼知道自己還欠多少？', a:'這趟首頁記帳卡的「我還要付」（需先設我是誰）；詳細看下方「結算」的「我的」。', k:'欠 待付 我還要付 提醒'},
+ {q:'A 付錢但 B 要請 C，怎麼設？', a:'記一筆「誰要分」右邊選「請客」→ 下方把 C 點兩下變「被請客」，「C 由誰請」選 B。', k:'請客 被請 招待 treatby'},
+ {q:'小孩怎麼算半個大人？', a:'齒輪 →「成員」→ 點那個人 →「算幾份」選小孩 0.5；不分攤選 0；大人是 1。', k:'小孩 人頭 權重 半價 嬰兒'},
+ {q:'家庭怎麼一起算？', a:'齒輪 →「成員」→ 點那個人 →「更多」可設同一戶，同戶結算合併轉帳、戶內不互轉。', k:'家庭 戶 群組 夫妻'},
+ {q:'只參加一兩天的人怎麼設？', a:'齒輪 →「成員」→ 點那個人 →「更多」勾「部分參加」，記帳預設不勾他，有參加那筆再勾。', k:'部分參加 非常駐 偶爾 一兩次'},
+ {q:'台灣本地出遊怎麼設？', a:'齒輪 →「旅程資料」→「本國旅遊、刷卡手續費」打勾：手續費 0、幣別＝主幣別、不抓匯率。', k:'本國 台灣 國內 本地'},
+ {q:'旅程日期在哪設定？', a:'齒輪 →「旅程資料」的開始／結束日期，首頁的「今天第 N 天」照它算。', k:'日期 起訖 開始 結束 天數'},
+ {q:'旅程結束後怎麼收納？', a:'齒輪 →「旅程資料」最下面按「封存這趟」，收進第一層的「已結束」，隨時可還原。', k:'封存 結束 收納 舊旅程'},
+ {q:'怎麼知道自己還欠多少？', a:'這趟首頁記帳卡的「我還要付」（需先設我是誰）；詳細看下面「結算」的「我的」。', k:'欠 待付 我還要付 提醒'},
  {q:'基金保管人是做什麼的？', a:'純標示現金由誰保管，不影響計算。', k:'保管人 現金 管錢'},
  {q:'匯率怎麼抓？補記舊帳呢？', a:'選幣別自動抓「記帳日期」的匯率，補登舊帳抓那天的價，可手動改。', k:'匯率 歷史 當天 自動 手動'},
  {q:'匯率鎖定是做什麼的？', a:'勾「🔒鎖定」後連續記帳不重抓匯率、不用重選幣別。', k:'鎖定 固定 重抓'},
- {q:'信用卡手續費怎麼算？', a:'勾「刷卡」加手續費%（預設 1.5%）；旅程設定改預設，每筆也可單獨調。', k:'信用卡 手續費 刷卡 1.5'},
+ {q:'信用卡手續費怎麼算？', a:'勾「刷卡」加手續費%（預設 1.5%）；「旅程資料」改預設，每筆也可單獨調。', k:'信用卡 手續費 刷卡 1.5'},
  {q:'轉換幣別是什麼？', a:'僅參考顯示，記帳與結算都用主幣別。', k:'轉換 參考 主幣'},
- {q:'共同基金怎麼用？', a:'齒輪 →「基金」新增入金，記帳付款人選「🏦基金」（在「更多」裡）從基金扣，餘額按入金比例退還。', k:'基金 公費 入金 餘額 退還'},
+ {q:'共同基金怎麼用？', a:'齒輪 →「基金」新增入金，記一筆「誰付的」按最後一顆「更多」展開後選「基金」從基金扣，餘額按入金比例退還。', k:'基金 公費 入金 餘額 退還'},
  {q:'私人帳是什麼？', a:'只存自己手機、不同步、不進團體結算，會進自己的統計。', k:'私人 隱私 不公開'},
- {q:'怎麼每天結清？', a:'結算頁「按日明細、成員總覽」裡按日顯示，當天轉完打勾＝結清；總結算只算未結清的日子。', k:'按日 每天 結清 勾選'},
+ {q:'怎麼每天結清？', a:'結算頁按「按日明細」，裡面按日顯示，當天轉完打勾＝結清；總結算只算未結清的日子。', k:'按日 每天 結清 勾選'},
  {q:'轉帳完成在哪看？', a:'結算 →「我的」→「轉給誰」，轉完按「我轉好了」（全團同步），旁邊可「複製帳號」。', k:'轉帳 完成 勾 帳號 銀行'},
  {q:'徽章的字和顏色可以改嗎？', a:'可以，齒輪 →「成員」點那個人改「代表字」與顏色，全 App 一起變。', k:'徽章 代表字 顏色 頭像'},
- {q:'怎麼備份？換手機怎麼辦？', a:'齒輪 →「備份匯出」格子：「匯出備份」存檔（含私人帳），新手機用「還原備份」。私人帳只存本機，換機前務必備份！', k:'備份 還原 換手機 匯出 csv'},
+ {q:'怎麼備份？換手機怎麼辦？', a:'齒輪 →「備份匯出」：「匯出備份」存檔（含私人帳），新手機用「還原備份」。私人帳只存本機，換機前務必備份！', k:'備份 還原 換手機 匯出 csv'},
  {q:'旅伴怎麼加入？', a:'旅伴開同一個網址 → 第一層「用代碼加入」→ 輸入 6 碼代碼即可共編。也可以用下一題的「邀請朋友」QR。'},
- {q:'怎麼用 QR 邀請朋友？', a:'這趟首頁「同行夥伴」卡或齒輪頁按「邀請朋友」，朋友用手機相機掃 QR、或按「傳給朋友」用 LINE 傳連結，免註冊直接加入。', k:'邀請 QR 掃描 LINE 連結 朋友 加入', k:'加入 代碼 旅伴 同步 分享'},
+ {q:'怎麼用 QR 邀請朋友？', a:'這趟首頁「同行夥伴」卡按「邀請朋友」，或齒輪 →「旅程資料」的代碼卡按「邀請」，朋友用手機相機掃 QR、或按「傳給朋友」用 LINE 傳連結，免註冊直接加入。', k:'邀請 QR 掃描 LINE 連結 朋友 加入', k:'加入 代碼 旅伴 同步 分享'},
  {q:'離線可以用嗎？出國沒網路呢？', a:'可以。資料都存在手機裡，行程、給司機看、訂房截圖、記帳都能用，頁面上方會顯示「離線中・最後同步時間」，連上網會自動同步。導航、停車場、地圖查需要網路。出發前在有網路的地方打開一次 App。加到主畫面就像 App。', k:'離線 斷網 沒網路 出國 同步 漫遊 pwa 主畫面'},
- {q:'「我是誰」怎麼變更？', a:'齒輪 →「成員」→ 下方「我是誰」按「變更」，點自己的名字並確認。', k:'我是誰 鎖定 變更 誤觸'},
+ {q:'「我是誰」怎麼變更？', a:'齒輪 →「成員」→ 最上面「我是」按「更換」，點自己的名字並確認。', k:'我是誰 鎖定 變更 誤觸'},
  {q:'常用項目怎麼管理？', a:'點常用項目帶入；「編輯」裡 ✕ 刪除、➕ 把最近記過的收藏成常用。', k:'常用 模板 收藏 編輯'},
  {q:'怎麼快速轉帳給別人？', a:'結算 →「我的」→「轉給誰」按「複製帳號」→ 貼網銀 → 轉完按「我轉好了」。', k:'轉帳 帳號 複製 網銀 待付'},
- {q:'新旅程怎麼快速建成員？', a:'齒輪 →「成員」→「舊旅程」，勾人一鍵複製名字、帳戶、徽章。', k:'帶入 舊旅程 成員 快速'},
+ {q:'新旅程怎麼快速建成員？', a:'齒輪 →「成員」→ 最下面「從舊旅程帶入」，勾人一鍵複製名字、帳戶、徽章。', k:'帶入 舊旅程 成員 快速'},
  {q:'App 怎麼更新版本？', a:'偵測到新版會自動重新載入，也可手動重整頁面。', k:'更新 版本 新版 重整'},
- {q:'成員之間借錢怎麼記？', a:'記一筆 →「更多選項」→「改記借款」：誰借出、借給誰、金額。進結算沖抵、不進統計。', k:'借款 借錢 週轉 現金'},
+ {q:'成員之間借錢怎麼記？', a:'記一筆 → 最下面「更多選項」→「改記借款」：誰借出、借給誰、金額。進結算沖抵、不進統計。', k:'借款 借錢 週轉 現金'},
  {q:'轉帳後怎麼對帳核銷？', a:'付款方在結算「轉給誰」按「我轉好了」＝已轉；收款人在「誰要轉給我」按「確認收到」＝核銷。按錯可再按一次還原。', k:'核銷 對帳 確認收到 已轉'},
  {q:'畫面上的切換鈕是什麼？', a:'結算頁「我的／全團怎麼轉」；帳本有所在地分段時「年月／所在地」；有季別時可切換季。都只影響自己手機。', k:'切換 模式 按鈕 詳細 清爽 主題 全團'},
  {q:'怎麼換主題配色？', a:'齒輪 →「外觀」：淺色、深色或跟隨系統，只影響這支手機。', k:'主題 配色 皮膚 純白 天藍 抹茶'},
  {q:'同樣的帳要再記一次？', a:'帳本長按那一筆 →「再記一筆同樣的」：分類、名稱、金額、誰付誰分都帶好，日期改今天，確認後存檔就好。', k:'長按 複製 再記一筆 同樣 重複'},
- {q:'想看每個國家各花多少？', a:'先在齒輪 →「所在地／季別」設好每段的城市、國家、日期；統計頁就會出現「各國花多少」，點國家可以只看該國的帳。', k:'國家 各國 所在地 分段 幣別 統計'}
+ {q:'想看每個國家各花多少？', a:'先在齒輪 →「所在地／季別」設好每段的城市、國家、日期；帳本右上「統計」就會出現「各國花多少」，點國家可以只看該國的帳。', k:'國家 各國 所在地 分段 幣別 統計'}
 ];
 
 var S = loadS();
@@ -2792,7 +2811,7 @@ function renderAdd(){
   var _cH = document.getElementById('curHelp'), _cB = document.getElementById('curHelpBox');
   if(_cH && _cB){ _cH.onclick = function(){ _cB.style.display = (_cB.style.display === 'none' ? 'block' : 'none'); }; }
   document.getElementById('kindSwap').onclick = function(){
-    F.kind = loan ? 'exp' : 'loan';
+    F.kind = loan ? 'exp' : 'loan'; _segTreat = false;
     if(F.kind === 'loan'){ F.priv = false; F.treat = []; F.treatBy = {}; F.mode = 'avg'; F.cat = 'misc'; F.split = []; }
     renderAdd();
   };
@@ -3211,7 +3230,7 @@ function saveExpense(){
     if(F.split[0] === F.payer){ toast('借出和借入不能是同一人'); return; }
     treated = [];
   } else if(F.priv){
-    if(!me()){ toast('先到「旅程」設定「我是誰」'); return; }
+    if(!me()){ toast('先到設定的「成員」頁選「我是」誰'); return; }
   } else {
     if(!F.payer){ toast('請選付款人'); return; }
     if(!F.split.length){ toast('請選分攤的人'); return; }
@@ -3270,7 +3289,7 @@ function saveExpense(){
   if(lk.on){ lk.cur = e.cur; lk.rate = e.rate; }
   F = null; editId = null;
   if(_addFrom === 'itin' && e.iid){ var _ix = itById(t, e.iid); if(_ix){ _itDay = _ix.date; _itFlash = _ix.id; } }
-  save(); go(_addFrom === 'home' || _addFrom === 'itin' ? _addFrom : 'ledger'); toast('已儲存');
+  save(); go(_addFrom === 'home' || (_addFrom === 'itin' && e.iid) ? _addFrom : 'ledger'); toast('已儲存');
 }
 function dayKeysOf(t, date){
   return Object.keys(t.tfDone).filter(function(k){ return k.indexOf(date + '|') === 0; });
@@ -3314,7 +3333,7 @@ function loadFromExpense(e){
 }
 function editExpense(id){
   var e = findExpense(id); if(!e) return;
-  F = loadFromExpense(e); _copySrc = null;
+  F = loadFromExpense(e); _copySrc = null; _segTreat = false;
   editId = id;
   _splitOpen = (e.mode === 'custom') || ((e.treat||[]).length > 0);
   go('add');
@@ -3323,7 +3342,7 @@ var _copySrc = null;
 function copyFromExpense(id){
   var t = trip(), e = findExpense(id); if(!e || !t) return;
   if(!t.members.length){ toast('請先新增成員'); return; }
-  F = loadFromExpense(e);
+  F = loadFromExpense(e); _segTreat = false;
   editId = null;
   var td = todayISO(), nd = (t.startDate && t.endDate && (td < t.startDate || td > t.endDate)) ? e.date : td;
   F.date = nd;
@@ -3603,7 +3622,7 @@ function renderLedger(){
   });
   var html = groups.map(function(g){ return (showGrp ? '<div class="lmhead">' + g.lab + '</div>' : '') + '<div class="lcard">' + g.rows + '</div>'; }).join('');
   var divSeg = (t.legs && t.legs.length) ? '<div class="seg" style="margin:2px 0 10px"><span data-div="ym"' + (S.divMode !== 'leg' ? ' class="on"' : '') + '>年月</span><span data-div="leg"' + (S.divMode === 'leg' ? ' class="on"' : '') + '>所在地</span></div>' : '';
-  list.innerHTML = banner + _top + myCard + _ctyBar + (_ctyBar ? '' : divSeg) + ((es.length && !isEnded(t) && hintOnce('led')) ? '<div class="hint" data-h1="led" style="text-align:center;margin:0 0 8px">點一下＝修改・長按＝再記一筆同樣的・往左滑＝刪除</div>' : '') + html + (es.length ? '' : '<div class="empty">' + (_ledIt ? '這站還沒記帳' : '這個國家沒有帳') + '</div>') + _bot;
+  list.innerHTML = banner + _top + myCard + _ctyBar + (_ctyBar ? '' : divSeg) + ((es.length && !isEnded(t) && hintOnce('led')) ? '<div class="hint" data-h1="led" style="text-align:center;margin:0 0 8px">點一下修改・長按再記一筆・往左滑刪除</div>' : '') + html + (es.length ? '' : '<div class="empty">' + (_ledIt ? '這站還沒記帳' : '這個國家沒有帳') + '</div>') + _bot;
   var _ca = document.getElementById('ctyAll'); if(_ca) _ca.onclick = function(){ _ledCty = null; _ledIt = null; _ledCur = null; renderLedger(); window.scrollTo(0, 0); };
   itBindTags(list);
   var _lb = document.getElementById('ledItBk'); if(_lb) _lb.onclick = function(){ var _x = itById(t, _ledIt); _ledIt = null; if(_x) goItin(_x.date, _x.id); else go('itin'); };
@@ -4724,7 +4743,7 @@ function openShare(t, M){
     '<div class="shtl" style="margin-top:14px">旅程總結</div>' +
     '<button class="shit" data-sh="rep">' + btnIco(IC.copy) + '複製旅程總結</button>' +
     '<button class="shit" data-sh="repimg">' + btnIco(IC.photo) + '旅程總結存成圖片</button>' +
-    '<div class="hint" style="margin-top:8px">CSV 明細在「旅程 → 備份與匯出」。</div>' +
+    '<div class="hint" style="margin-top:8px">CSV 明細在「設定 → 備份匯出」。</div>' +
     '<button class="btn sub mini" data-sh="x" style="width:100%;margin-top:10px">關閉</button>';
   var close = function(){ md.classList.remove('on'); };
   md.onclick = function(ev){ if(ev.target === md) close(); };
@@ -5421,8 +5440,8 @@ function renderTrip(){
   S.tsec = S.tsec || {};
   var tb = document.getElementById('tripBox');
   if(!tb._endGuard){ tb._endGuard = 1;  /* T1211-09：已結束的旅程，成員與基金設定不能改 */
-    var _eg = function(ev){ var t0 = trip(); if(!t0 || !isEnded(t0) || ['mem','fund'].indexOf(_setTile) < 0) return; var el = ev.target.closest && ev.target.closest('button,input,select,textarea,[data-mw],[data-m],[data-mup],[data-mdn],[data-famrep],[data-hhm],.repchip,.mcard,[role=button]');
-      if(!el || el.closest('[data-inv],.invbtn,.sqbtn,.tsec>summary,#tTabs,.lkbar')) return; ev.preventDefault(); ev.stopPropagation(); if(ev.type === 'click') lockedMsg(); };
+    var _eg = function(ev){ var t0 = trip(); if(!t0 || !isEnded(t0) || ['mem','fund'].indexOf(_setTile) < 0) return; var el = ev.target.closest && ev.target.closest('button,input,select,textarea,[data-mw],[data-m],[data-mup],[data-mdn],[data-famrep],[data-hhm],.repchip,.mcard,[data-medit],[role=button]');
+      if(!el || el.closest('[data-mcxl],[data-inv],.invbtn,.sqbtn,.tsec>summary,#tTabs,.lkbar')) return; ev.preventDefault(); ev.stopPropagation(); if(ev.type === 'click') lockedMsg(); };
     tb.addEventListener('click', _eg, true); tb.addEventListener('focusin', function(ev){ var t0 = trip(); if(t0 && isEnded(t0) && ['mem','fund'].indexOf(_setTile) >= 0 && /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)){ ev.target.blur(); } }, true); }
   document.getElementById('tripsListBox').innerHTML = '';
   var themeBody = '<div class="seg">' +
@@ -5558,7 +5577,7 @@ function renderTrip(){
         var famMems = m.famId ? t.members.filter(function(x){ return x.famId === m.famId; }) : [];
         var hhOn = famMems.length > 0 || _hhShow;
         var w2e = weightOf(t, m.id);
-        html += '<div class="mrw msheet"><div class="mgut" data-mcxl="1"></div><div class="medit2"><div class="mshd"><span>' + (m.name ? '編輯 ' + esc(m.name) : '新增成員') + '</span><button class="mshx" data-mcxl="1" aria-label="關閉">✕</button></div><div class="lbl">名字</div>' +
+        html += '<div class="mrw msheet"><div class="mgut" data-mcxl="1"></div><div class="medit2" data-mk="' + m.id + '"><div class="mshd"><span>' + (m.name ? '編輯 ' + esc(m.name) : '新增成員') + '</span><button class="mshx" data-mcxl="1" aria-label="關閉">✕</button></div><div class="lbl">名字</div>' +
           '<div class="e1"><label class="ebg" style="background:' + lighten(bcolor(m.id), .72) + ';color:' + darken(bcolor(m.id), .12) + '">' + esc(bchar(m.id)) +
           '<input type="color" data-col="' + m.id + '" value="' + bcolor(m.id) + '" title="徽章顏色"></label>' +
           '<input type="text" class="en" data-f="name" data-m="' + m.id + '" value="' + esc(m.name) + '" placeholder="輸入名字">' +
@@ -5619,7 +5638,7 @@ function renderTrip(){
     });
     html += '</div>' + _edH + '<button class="b3d addm" id="btnAddM">＋ 新增成員</button>' +
       '<div class="row2b"><button class="b3d w sm" id="btnFriM">好朋友</button><button class="b3d w sm" id="btnImpM">從舊旅程帶入</button></div>' +
-      '<div class="hint mnote">計數：大人 1、小孩 0.5、不分攤 0</div>';
+      '<div class="hint mnote">算幾份：大人 1、小孩 0.5、不分攤 0</div>';
     var _meH = '' +
       ((me() && !_meChange)
         ? '<div class="card merow"><span class="mel">我是：<b>' + esc(mname(me())) + '</b></span><button class="ccb" id="btnMeChg">更換</button></div>'
@@ -5631,7 +5650,7 @@ function renderTrip(){
             return '<span class="mepick" data-me="' + m.id + '"><span class="bdg b34" style="' + st + bshape(m.id) + '" title="' + esc(m.name) + '">' + esc(bchar(m.id)) + '</span><span class="mpn">' + esc(m.name || '?') + '</span></span>';
           }).join('') +
           (_meChange ? '<span class="chip" id="btnMeCxl">取消</span>' : '') +
-          '</div><div class="hint" style="margin-top:6px">點自己的徽章。私人帳會歸在這個人名下，也會當預設付款人。</div>');
+          '</div><div class="hint" style="margin-top:6px">點自己的名字。私人帳會歸在這個人名下，也會當預設付款人。</div>');
     if(!(me() && !_meChange)) _meH = '<div class="card mepk"><div class="mel">我是：<b style="color:var(--warnTx)">' + (t.members.length ? '請點自己的名字' : '先新增成員') + '</b></div>' + _meH + '</div>';
     html = _meH + html;
     pop('mem', secIcon('mem') + '成員設定', '', !t.members.length || !me() || !!_memEdit);
@@ -5743,7 +5762,10 @@ function renderTrip(){
   } else {
     html = tripBar + (SEC.oth||'') + (SEC.look||'');
   }
+  var _msO = tb.querySelector('.msheet .medit2[data-mk]'), _msK = _msO ? _msO.getAttribute('data-mk') : null, _msT = _msO ? _msO.scrollTop : 0;
   tb.innerHTML = html;
+  var _msN = tb.querySelector('.msheet .medit2[data-mk]');
+  if(_msN && _msK && _msN.getAttribute('data-mk') === _msK){ _msN.classList.add('noanim'); _msN.scrollTop = _msT; }
   tb.querySelectorAll('details.tsec').forEach(function(d){
     d.ontoggle = function(){ if(_setTile && d.dataset.sec === _setTile && !d.open){ d.open = true; return; } S.tsec[d.dataset.sec] = d.open ? 1 : 0; saveLocal(); };
   });
@@ -5952,7 +5974,7 @@ function renderTrip(){
         if(!m) return;
         m.weight = (weightOf(t, m.id) === val) ? 1 : val;
         bumpMeta('members'); saveLocal(); pushCloud(); renderTrip();
-        toast(m.weight === 1 ? '計數 1（大人）' : (m.weight === 0.5 ? '計數 0.5（小孩）' : '計數 0（不分攤）'));
+        toast(m.weight === 1 ? '算 1 份（大人）' : (m.weight === 0.5 ? '算 0.5 份（小孩）' : '算 0 份（不分攤）'));
       };
     });
     tb.querySelectorAll('input[data-off]').forEach(function(inp){
@@ -7461,7 +7483,7 @@ function renderStop(){
           : can ? '<div class="hint" style="margin-top:6px">按「自動算」用 Google 算這段' + IT_MODES[_SF.mode][1] + '要多久</div>'
           : (p && _SF.mode ? '<div class="hint" style="margin-top:6px">' + (!p.g || !_SF.g ? '這站和上一站都從店名建議選，就能自動算分鐘' : '') + '</div>' : '')) + chgH;
       })() + '</div>') +
-    '<details class="sfmore" id="sfMore"' + ((_sfMoreOpen || _SF.loc || _SF.addr || _SF.stay || _SF.note || r.on || _SF.meet.on) ? ' open' : '') + '><summary>更多：訂位、集合、地址、備註</summary>' +
+    '<details class="sfmore" id="sfMore"' + ((_sfMoreOpen || _SF.loc || _SF.addr || _SF.stay || _SF.note || r.on || _SF.meet.on) ? ' open' : '') + '><summary>更多：待多久、訂位、集合、地址</summary>' +
     '<div class="card itfc"><div class="lbl">待多久<span class="lbls">分鐘</span></div><input id="sfStay" type="text" inputmode="numeric" class="itin2" placeholder="例：90" value="' + esc(_SF.stay) + '">' +
     '<div class="hint" style="margin-top:6px">幾點沒填，會用上一站時間＋停留＋交通分鐘自動推算（標「預估」）</div>' +
     '<div class="lbl" style="margin-top:12px">當地名稱<span class="lbls">選填</span></div><input id="sfLoc" class="itin2" maxlength="60" placeholder="例：東京タワー" value="' + esc(_SF.loc) + '">' +
@@ -7501,7 +7523,7 @@ function renderStop(){
   var _mi = g('sfMins'); if(_mi) _mi.addEventListener('input', function(){ _SF._mman = 1; });
   g('sfTime').addEventListener('change', function(){ keep(); var p0 = itPrevForForm(trip()); if((p0 ? p0.id : '') !== _sfPrevId){ renderStop(); itFormLeg(true); } else _ghR(); }); g('sfStay').addEventListener('change', _ghR);
   g('stX').onclick = function(){ keep(); var dirty = _SF0 ? JSON.stringify(_SF) !== JSON.stringify(_SF0) : !!(String(_SF.name || '').trim() || _SF.note || r.code || r.img); if(dirty && !confirm('還沒存，確定離開？')) return; _SF = null; go('itin'); };
-  g('sfMap').onclick = function(){ if(itOff()){ toast('現在沒有網路，地圖要連上網才能開'); return; } var n = g('sfName').value.trim(); if(!n){ toast('先打地點名稱'); g('sfName').focus(); return; } itOpen(itMapUrl(n)); };
+  g('sfMap').onclick = function(){ if(itOff()){ toast('現在沒有網路，地圖要連上網才能開'); return; } var n = g('sfName').value.trim(); if(!n){ toast('先打站名'); g('sfName').focus(); return; } itOpen(itMapUrl(n)); };
   box.querySelectorAll('[data-sft]').forEach(function(el){ el.onclick = function(){ keep(); _SF.type = el.dataset.sft; _SF._tman = 1; renderStop(); }; });
   box.querySelectorAll('[data-sfm]').forEach(function(el){ el.onclick = function(){ keep(); _SF.mode = _SF.mode === el.dataset.sfm ? '' : el.dataset.sfm; if(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m) && _SF.ma.mode !== _SF.mode){ if(gOk()) _SF.mins = ''; else toast('沒網路，分鐘先保留；連上後可按「自動算」'); } renderStop(); itFormLeg(true); }; });
   g('sfDate').onchange = function(){ keep(); if(!_SF.date) _SF.date = todayISO(); var p0 = itPrevForForm(trip()); renderStop(); if((p0 ? p0.id : '') !== _sfPrevId) itFormLeg(true); };
@@ -7527,7 +7549,7 @@ function renderStop(){
     if(_itBusy){ toast('截圖還在處理，請稍等'); return; }
     keep();
     var nm = String(_SF.name || '').trim();
-    if(!nm){ toast('請輸入地點名稱'); g('sfName').focus(); return; }
+    if(!nm){ toast('請輸入站名'); g('sfName').focus(); return; }
     if(_SF.g && _SF.g.nm && nm !== _SF.g.nm && nm.indexOf(_SF.g.nm) < 0 && _SF.g.nm.indexOf(nm) < 0 && _SF._gnmOk !== nm){
       if(!confirm('名稱「' + nm + '」和連結的 Google 店家「' + _SF.g.nm + '」不一樣。\n\n按「確定」保留連結（營業時間、地址照舊），按「取消」取消連結。')){ var gf2 = _SF._gf; if(gf2){ if(_SF.loc === gf2.loc) _SF.loc = ''; if(_SF.addr === gf2.addr) _SF.addr = ''; } delete _SF.g; _SF.tel = ''; if(_SF.ma && Number(_SF.mins) === Number(_SF.ma.m)) _SF.mins = ''; _SF.ma = null; }
       else _SF._gnmOk = nm;
@@ -8692,7 +8714,7 @@ function closestActiveTripCode(){
   document.getElementById('eCard').onchange = function(){ F.card = this.checked; renderAdd(); };
   document.getElementById('eMode').onchange = function(){ F.mode = this.value; renderAdd(); };
   document.getElementById('ePriv').onchange = function(){
-    if(this.checked && !me()){ this.checked = false; toast('先到「旅程」設定「我是誰」'); return; }
+    if(this.checked && !me()){ this.checked = false; toast('先到設定的「成員」頁選「我是」誰'); return; }
     F.priv = this.checked; renderAdd();
   };
   document.getElementById('btnSave').onclick = saveExpense;
@@ -8850,4 +8872,4 @@ try{
 </body>
 </html>
 
-<!-- T1214-01 deploy -->
+<!-- T1214-02 deploy -->
