@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="robots" content="noindex">
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>旅遊分帳</title>
 <meta name="theme-color" content="#EEEAE4">
@@ -1337,6 +1336,9 @@ html{scroll-padding-bottom:140px}
 .msheet .msbtm{position:sticky;bottom:0;z-index:2;background:var(--card);margin-top:10px;padding:10px 0 calc(16px + env(safe-area-inset-bottom))}
 .sfmore>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:370px){.sfmore>summary{font-size:15.5px;padding:15px 12px}}
+.setform .fld3>input[type=date]{position:relative;padding-right:8px}
+.setform .fld3>input[type=date]::-webkit-calendar-picker-indicator{position:absolute;left:0;top:0;right:0;bottom:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.msheet .msbtm{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1618,7 +1620,7 @@ window.FIREBASE_CONFIG = {
 
 var CODE_VERSION = 88;
 var VER = 'T1214-01';
-var LSKEY = 'tsplit_preview_t1214';
+var LSKEY = 'tsplit_preview_' + (((new URLSearchParams(location.search)).get('k') || 't1214').replace(/[^a-z0-9]/gi, ''));
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
 var RECEIPT_API = 'https://receipt-ocr.nasa-jetta.workers.dev';
