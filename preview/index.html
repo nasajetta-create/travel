@@ -1331,6 +1331,12 @@ html{scroll-padding-bottom:140px}
 /* 圖11 備份匯出 */
 .bkc{padding:18px}
 .bkt{font-size:19px;font-weight:800;margin-bottom:12px}
+.setform .fld3>input[type=date]{flex:1 1 0;width:0;min-width:0;font-size:15px;padding:11px 2px 11px 8px}
+.setform .fld3>.fld3-arrow,.setform .fld3>span{flex:0 0 auto}
+.msheet .medit2{padding-bottom:0}
+.msheet .msbtm{position:sticky;bottom:0;z-index:2;background:var(--card);margin-top:10px;padding:10px 0 calc(16px + env(safe-area-inset-bottom))}
+.sfmore>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:370px){.sfmore>summary{font-size:15.5px;padding:15px 12px}}
 </style>
 </head>
 <body>
@@ -7435,7 +7441,7 @@ function renderStop(){
   var seg = function(key, map, val, ico){ return '<div class="itseg">' + Object.keys(map).map(function(k){ return '<button data-' + key + '="' + k + '" class="' + (val === k ? 'on' : '') + '">' + itIco(ico ? k : k, 24) + '<span>' + map[k][0] + '</span></button>'; }).join('') + '</div>'; };
   var r = _SF.rsv;
   var h = '<div class="addhd"><button class="ax" id="stX" aria-label="返回"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="at">' + (_itEdit ? '修改這站' : '加一站') + '</span><span style="width:46px"></span></div><div id="sfOff">' + offBarHtml(t) + '</div>' +
-    '<div class="card itfc"><div class="lbl">站名</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="打店名，會跳出 Google 建議" autocomplete="off" value="' + esc(_SF.name) + '"><button id="sfMap"' + (itOff() ? ' class="dim"' : '') + '>' + itIco('pin', 16) + '地圖查</button></div><div id="sfAc"></div>' +
+    '<div class="card itfc"><div class="lbl">站名</div><div class="itnm"><input id="sfName" maxlength="40" placeholder="打店名找地點" autocomplete="off" value="' + esc(_SF.name) + '"><button id="sfMap"' + (itOff() ? ' class="dim"' : '') + '>' + itIco('pin', 16) + '地圖查</button></div><div id="sfAc"></div>' +
     (_SF.g ? '<div class="gchip">' + itIco('chk', 17) + '<span>已連到 Google：' + esc(_SF.g.nm || _SF.name) + (_SF.tel ? '<a href="tel:' + esc(String(_SF.tel).replace(/[^\d+]/g, '')) + '" style="display:block;white-space:nowrap;color:inherit;font-weight:600">電話 ' + esc(_SF.tel) + '</a>' : '') + '</span><button id="sfGx">取消連結</button></div>' : '<div class="hint" id="sfAcN" style="margin-top:6px">' + itAcNote() + '</div>') +
     '<div class="itrow2" style="margin-top:12px"><div><div class="lbl">哪一天</div>' + (t.startDate ? '<select id="sfDate" class="itsel">' + days.map(function(d){ return '<option value="' + d + '"' + (d === _SF.date ? ' selected' : '') + '>' + itDayLab(t, d) + '</option>'; }).join('') + '</select>' : '<input type="date" id="sfDate" class="itin2" value="' + esc(_SF.date) + '">') + '</div>' +
     '<div><div class="lbl">幾點<span class="lbls">選填</span></div><input id="sfTime" type="time" class="itin2" value="' + esc(_SF.time) + '"></div></div>' +
@@ -7453,7 +7459,7 @@ function renderStop(){
           : can ? '<div class="hint" style="margin-top:6px">按「自動算」用 Google 算這段' + IT_MODES[_SF.mode][1] + '要多久</div>'
           : (p && _SF.mode ? '<div class="hint" style="margin-top:6px">' + (!p.g || !_SF.g ? '這站和上一站都從店名建議選，就能自動算分鐘' : '') + '</div>' : '')) + chgH;
       })() + '</div>') +
-    '<details class="sfmore" id="sfMore"' + ((_sfMoreOpen || _SF.loc || _SF.addr || _SF.stay || _SF.note || r.on || _SF.meet.on) ? ' open' : '') + '><summary>更多：待多久、訂位、集合、地址、備註</summary>' +
+    '<details class="sfmore" id="sfMore"' + ((_sfMoreOpen || _SF.loc || _SF.addr || _SF.stay || _SF.note || r.on || _SF.meet.on) ? ' open' : '') + '><summary>更多：訂位、集合、地址、備註</summary>' +
     '<div class="card itfc"><div class="lbl">待多久<span class="lbls">分鐘</span></div><input id="sfStay" type="text" inputmode="numeric" class="itin2" placeholder="例：90" value="' + esc(_SF.stay) + '">' +
     '<div class="hint" style="margin-top:6px">幾點沒填，會用上一站時間＋停留＋交通分鐘自動推算（標「預估」）</div>' +
     '<div class="lbl" style="margin-top:12px">當地名稱<span class="lbls">選填</span></div><input id="sfLoc" class="itin2" maxlength="60" placeholder="例：東京タワー" value="' + esc(_SF.loc) + '">' +
