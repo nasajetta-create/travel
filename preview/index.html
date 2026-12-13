@@ -1356,9 +1356,16 @@ body[data-v="stop"] #updBar,body[data-v="add"] #updBar{bottom:calc(100px + env(s
 #v-stop .itrow2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 #v-stop .itrow2 .itsel{padding-left:9px;padding-right:22px;font-size:16px}
 @media (max-width:360px){#v-stop .itrow2{grid-template-columns:1fr}}
-.rlast .rs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.keeper{white-space:nowrap;overflow:hidden}
 @media (max-height:500px) and (orientation:landscape){.savebar{padding:6px 14px calc(6px + env(safe-area-inset-bottom))}}
+/* T1214-03 第二輪試用小修 */
+.keeper .kpn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb{white-space:nowrap}
+.msheet .mshd,.msheet .msbtm{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+.msheet .medit2{scroll-padding:76px 0 100px}
+@media (max-height:500px){.msheet .mshd,.msheet .msbtm{position:static}}
+:root[data-theme="dark"] .pbig.on .pc{box-shadow:0 0 0 2px var(--card),0 0 0 4px #EC7448}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pbig.on .pc{box-shadow:0 0 0 2px var(--card),0 0 0 4px #EC7448}}
+@media (max-width:380px){#v-stop .itrow2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1638,8 +1645,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 89;
-var VER = 'T1214-02';
+var CODE_VERSION = 90;
+var VER = 'T1214-03';
 var LSKEY = 'tsplit_preview_' + (((new URLSearchParams(location.search)).get('k') || 't1214').replace(/[^a-z0-9]/gi, ''));
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1698,30 +1705,30 @@ var HELPQA = [
  {q:'怎麼開始用？', a:'第一層按「＋ 新增旅程」→ 加全部成員（含自己）→ 在「成員」頁最上面的「我是」點自己 → 按下面正中間的「＋記一筆」。', k:'開始 建立 新手 成員'},
  {q:'誤建了旅程，怎麼刪除？', a:'這趟首頁右上齒輪 →「旅程資料」→ 最下方。空旅程直接刪；有帳目分「移除」（只清這支手機，旅伴不受影響）與「整團刪除」（連雲端刪、輸名稱確認、無法復原）。', k:'刪除 移除 取消 誤按 誤建 退出'},
  {q:'成員要包含自己嗎？', a:'要。分攤、付款人、結算都從成員名單選，自己也要在內。', k:'自己 成員 名單'},
- {q:'A 付錢但 B 要請 C，怎麼設？', a:'記一筆「誰要分」右邊選「請客」→ 下方把 C 點兩下變「被請客」，「C 由誰請」選 B。', k:'請客 被請 招待 treatby'},
+ {q:'A 付錢但 B 要請 C，怎麼設？', a:'記一筆「誰要分」右邊選「請客」→ 下方把 C 點一下變「被請客」，「C 由誰請」選 B。', k:'請客 被請 招待 treatby'},
  {q:'小孩怎麼算半個大人？', a:'齒輪 →「成員」→ 點那個人 →「算幾份」選小孩 0.5；不分攤選 0；大人是 1。', k:'小孩 人頭 權重 半價 嬰兒'},
  {q:'家庭怎麼一起算？', a:'齒輪 →「成員」→ 點那個人 →「更多」可設同一戶，同戶結算合併轉帳、戶內不互轉。', k:'家庭 戶 群組 夫妻'},
  {q:'只參加一兩天的人怎麼設？', a:'齒輪 →「成員」→ 點那個人 →「更多」勾「部分參加」，記帳預設不勾他，有參加那筆再勾。', k:'部分參加 非常駐 偶爾 一兩次'},
- {q:'台灣本地出遊怎麼設？', a:'齒輪 →「旅程資料」→「本國旅遊、刷卡手續費」打勾：手續費 0、幣別＝主幣別、不抓匯率。', k:'本國 台灣 國內 本地'},
+ {q:'台灣本地出遊怎麼設？', a:'齒輪 →「旅程資料」→ 展開「本國旅遊、刷卡手續費」→ 勾「本國旅遊」：手續費 0、幣別＝主幣別、不抓匯率。', k:'本國 台灣 國內 本地'},
  {q:'旅程日期在哪設定？', a:'齒輪 →「旅程資料」的開始／結束日期，首頁的「今天第 N 天」照它算。', k:'日期 起訖 開始 結束 天數'},
  {q:'旅程結束後怎麼收納？', a:'齒輪 →「旅程資料」最下面按「封存這趟」，收進第一層的「已結束」，隨時可還原。', k:'封存 結束 收納 舊旅程'},
  {q:'怎麼知道自己還欠多少？', a:'這趟首頁記帳卡的「我還要付」（需先設我是誰）；詳細看下面「結算」的「我的」。', k:'欠 待付 我還要付 提醒'},
  {q:'基金保管人是做什麼的？', a:'純標示現金由誰保管，不影響計算。', k:'保管人 現金 管錢'},
  {q:'匯率怎麼抓？補記舊帳呢？', a:'選幣別自動抓「記帳日期」的匯率，補登舊帳抓那天的價，可手動改。', k:'匯率 歷史 當天 自動 手動'},
- {q:'匯率鎖定是做什麼的？', a:'勾「🔒鎖定」後連續記帳不重抓匯率、不用重選幣別。', k:'鎖定 固定 重抓'},
- {q:'信用卡手續費怎麼算？', a:'勾「刷卡」加手續費%（預設 1.5%）；「旅程資料」改預設，每筆也可單獨調。', k:'信用卡 手續費 刷卡 1.5'},
+ {q:'匯率鎖定是做什麼的？', a:'記一筆「更多選項」→「進階：匯率來源」裡勾「鎖定幣別與匯率」後，連續記帳不重抓匯率、不用重選幣別。', k:'鎖定 固定 重抓'},
+ {q:'信用卡手續費怎麼算？', a:'記一筆按「現金・改刷卡」會加手續費%（預設 1.5%）；「旅程資料」改預設，每筆也可單獨調。', k:'信用卡 手續費 刷卡 1.5'},
  {q:'轉換幣別是什麼？', a:'僅參考顯示，記帳與結算都用主幣別。', k:'轉換 參考 主幣'},
  {q:'共同基金怎麼用？', a:'齒輪 →「基金」新增入金，記一筆「誰付的」按最後一顆「更多」展開後選「基金」從基金扣，餘額按入金比例退還。', k:'基金 公費 入金 餘額 退還'},
  {q:'私人帳是什麼？', a:'只存自己手機、不同步、不進團體結算，會進自己的統計。', k:'私人 隱私 不公開'},
  {q:'怎麼每天結清？', a:'結算頁按「按日明細」，裡面按日顯示，當天轉完打勾＝結清；總結算只算未結清的日子。', k:'按日 每天 結清 勾選'},
  {q:'轉帳完成在哪看？', a:'結算 →「我的」→「轉給誰」，轉完按「我轉好了」（全團同步），旁邊可「複製帳號」。', k:'轉帳 完成 勾 帳號 銀行'},
- {q:'徽章的字和顏色可以改嗎？', a:'可以，齒輪 →「成員」點那個人改「代表字」與顏色，全 App 一起變。', k:'徽章 代表字 顏色 頭像'},
+ {q:'徽章的字和顏色可以改嗎？', a:'可以，齒輪 →「成員」→ 點那個人 →「更多」改「代表字」與顏色，全 App 一起變。', k:'徽章 代表字 顏色 頭像'},
  {q:'怎麼備份？換手機怎麼辦？', a:'齒輪 →「備份匯出」：「匯出備份」存檔（含私人帳），新手機用「還原備份」。私人帳只存本機，換機前務必備份！', k:'備份 還原 換手機 匯出 csv'},
  {q:'旅伴怎麼加入？', a:'旅伴開同一個網址 → 第一層「用代碼加入」→ 輸入 6 碼代碼即可共編。也可以用下一題的「邀請朋友」QR。'},
  {q:'怎麼用 QR 邀請朋友？', a:'這趟首頁「同行夥伴」卡按「邀請朋友」，或齒輪 →「旅程資料」的代碼卡按「邀請」，朋友用手機相機掃 QR、或按「傳給朋友」用 LINE 傳連結，免註冊直接加入。', k:'邀請 QR 掃描 LINE 連結 朋友 加入', k:'加入 代碼 旅伴 同步 分享'},
  {q:'離線可以用嗎？出國沒網路呢？', a:'可以。資料都存在手機裡，行程、給司機看、訂房截圖、記帳都能用，頁面上方會顯示「離線中・最後同步時間」，連上網會自動同步。導航、停車場、地圖查需要網路。出發前在有網路的地方打開一次 App。加到主畫面就像 App。', k:'離線 斷網 沒網路 出國 同步 漫遊 pwa 主畫面'},
  {q:'「我是誰」怎麼變更？', a:'齒輪 →「成員」→ 最上面「我是」按「更換」，點自己的名字並確認。', k:'我是誰 鎖定 變更 誤觸'},
- {q:'常用項目怎麼管理？', a:'點常用項目帶入；「編輯」裡 ✕ 刪除、➕ 把最近記過的收藏成常用。', k:'常用 模板 收藏 編輯'},
+ {q:'常用項目怎麼管理？', a:'記一筆點「項目」欄會列出常用和最近記過的，點了帶入；右邊 ☆ 點一下收藏成常用，再點一下取消。', k:'常用 模板 收藏 編輯'},
  {q:'怎麼快速轉帳給別人？', a:'結算 →「我的」→「轉給誰」按「複製帳號」→ 貼網銀 → 轉完按「我轉好了」。', k:'轉帳 帳號 複製 網銀 待付'},
  {q:'新旅程怎麼快速建成員？', a:'齒輪 →「成員」→ 最下面「從舊旅程帶入」，勾人一鍵複製名字、帳戶、徽章。', k:'帶入 舊旅程 成員 快速'},
  {q:'App 怎麼更新版本？', a:'偵測到新版會自動重新載入，也可手動重整頁面。', k:'更新 版本 新版 重整'},
@@ -1736,7 +1743,7 @@ var HELPQA = [
 var S = loadS();
 var F = null;
 var _splitOpen = false;
-var _segTreat = false;
+var _segTreat = false, _addStop = false;
 var editId = null;
 var _ct = null;
 var _convCur = null;
@@ -2398,6 +2405,7 @@ function goAdd(){
   if(!t){ toast('請先建立旅程'); go(Object.keys(S.trips).length ? 'pick' : 'trip'); return; }
   if(!t.members.length){ toast('請先新增成員'); goSet('mem'); return; }
   if(isEnded(t)){ lockedMsg(); return; }
+  _addStop = false;
   /* 3-1：新增入口一律全新表單（清掉殘留的編輯狀態） */
   editId = null; F = blankF(); _copySrc = null;
   _splitOpen = false; _segTreat = false;
@@ -2967,7 +2975,7 @@ function tplData(t){
 function dropRow(it){
   var payload = encodeURIComponent(JSON.stringify(it));
   return '<div class="tdrow' + (it.fav ? '' : ' dashed') + '" data-pick="' + payload + '">' + esc(it.name) +
-    '<span style="font-size:11px;color:var(--tx3)">' + catInfo(it.cat)[2] + '</span>' +
+    '<span style="font-size:11px;color:var(--tx3);white-space:nowrap;flex:0 0 auto">' + catInfo(it.cat)[2] + '</span>' +
     '<span class="tdstar" data-fav="' + payload + '">' + (it.fav ? '⭐' : '☆') + '</span></div>';
 }
 function fillTplDrop(){
@@ -3290,7 +3298,7 @@ function saveExpense(){
   if(lk.on){ lk.cur = e.cur; lk.rate = e.rate; }
   F = null; editId = null;
   if(_addFrom === 'itin' && e.iid){ var _ix = itById(t, e.iid); if(_ix){ _itDay = _ix.date; _itFlash = _ix.id; } }
-  save(); go(_addFrom === 'home' || (_addFrom === 'itin' && e.iid) ? _addFrom : 'ledger'); toast('已儲存');
+  save(); go(_addFrom === 'home' || (_addFrom === 'itin' && (e.iid || _addStop)) ? _addFrom : 'ledger'); toast('已儲存');
 }
 function dayKeysOf(t, date){
   return Object.keys(t.tfDone).filter(function(k){ return k.indexOf(date + '|') === 0; });
@@ -3334,7 +3342,7 @@ function loadFromExpense(e){
 }
 function editExpense(id){
   var e = findExpense(id); if(!e) return;
-  F = loadFromExpense(e); _copySrc = null; _segTreat = false;
+  F = loadFromExpense(e); _copySrc = null; _segTreat = (e.treat || []).length > 0; _addStop = false;
   editId = id;
   _splitOpen = (e.mode === 'custom') || ((e.treat||[]).length > 0);
   go('add');
@@ -3343,7 +3351,7 @@ var _copySrc = null;
 function copyFromExpense(id){
   var t = trip(), e = findExpense(id); if(!e || !t) return;
   if(!t.members.length){ toast('請先新增成員'); return; }
-  F = loadFromExpense(e); _segTreat = false;
+  F = loadFromExpense(e); _segTreat = false; _addStop = false;
   editId = null;
   var td = todayISO(), nd = (t.startDate && t.endDate && (td < t.startDate || td > t.endDate)) ? e.date : td;
   F.date = nd;
@@ -3362,7 +3370,7 @@ function copyFromExpense(id){
   if(lk.on && lk.cur === F.cur && lk.rate){ F.rate = lk.rate; }  /* 鎖定幣別不同時保留原帳幣別 */
   else if(nd !== e.date && F.cur !== t.home && F.rsrc !== 'manual'){ F.rate = ''; }
   _copySrc = id;
-  _splitOpen = (F.mode === 'custom') || (F.treat.length > 0);
+  _splitOpen = (F.mode === 'custom') || (F.treat.length > 0); _segTreat = F.treat.length > 0;
   _receiptBusy = false; _payerOpen = false;
   var _mo = document.getElementById('moreOpt'); if(_mo) _mo.open = false;
   var _rs = document.getElementById('receiptStatus'); if(_rs){ _rs.style.display = 'none'; _rs.innerHTML = ''; }
@@ -5441,7 +5449,7 @@ function renderTrip(){
   S.tsec = S.tsec || {};
   var tb = document.getElementById('tripBox');
   if(!tb._endGuard){ tb._endGuard = 1;  /* T1211-09：已結束的旅程，成員與基金設定不能改 */
-    var _eg = function(ev){ var t0 = trip(); if(!t0 || !isEnded(t0) || ['mem','fund'].indexOf(_setTile) < 0) return; var el = ev.target.closest && ev.target.closest('button,input,select,textarea,[data-mw],[data-m],[data-mup],[data-mdn],[data-famrep],[data-hhm],.repchip,.mcard,[data-medit],[role=button]');
+    var _eg = function(ev){ var t0 = trip(); if(!t0 || !isEnded(t0) || ['mem','fund'].indexOf(_setTile) < 0) return; var el = ev.target.closest && ev.target.closest('button,input,select,textarea,[data-mw],[data-wt],[data-m],[data-mup],[data-mdn],[data-famrep],[data-hhm],.repchip,.mcard,[data-medit],[role=button]');
       if(!el || el.closest('[data-mcxl],[data-inv],.invbtn,.sqbtn,.tsec>summary,#tTabs,.lkbar')) return; ev.preventDefault(); ev.stopPropagation(); if(ev.type === 'click') lockedMsg(); };
     tb.addEventListener('click', _eg, true); tb.addEventListener('focusin', function(ev){ var t0 = trip(); if(t0 && isEnded(t0) && ['mem','fund'].indexOf(_setTile) >= 0 && /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)){ ev.target.blur(); } }, true); }
   document.getElementById('tripsListBox').innerHTML = '';
@@ -5629,7 +5637,7 @@ function renderTrip(){
         var m2 = [];
         if(fn2) m2.push(esc(fn2));
         if(m.casual) m2.push('部分參加');
-        m2.unshift(w2b === 1 ? '大人・計 1' : w2b === 0.5 ? '小孩・計 0.5' : w2b === 0 ? '不分攤・計 0' : '計 ' + w2b);
+        m2.unshift(w2b === 1 ? '大人・1 份' : w2b === 0.5 ? '小孩・0.5 份' : w2b === 0 ? '不分攤・0 份' : w2b + ' 份');
         if(m.offAt) m2.push('<span style="color:var(--warnTx)">' + (perOf(t, m.offAt) ? esc(perOf(t, m.offAt).name) : m.offAt.replace(/-/g, '/')) + ' 起停用</span>');
         html += '<div class="mrw"><div class="mgut">' + gLine + '</div><div class="mcard2"' + (_memSort ? '' : ' data-medit="' + m.id + '"') + '>' + softBdg(m.id, 42) +
           '<div style="flex:1;min-width:0"><div class="mn1b">' + (m.name ? esc(m.name) + ((fn2 && famRep(t, m.famId) === m.id) ? '<span class="reptag">代表人</span>' : '') + ' ' + acctTag : '<span style="color:var(--tx3)">未命名，點我編輯</span>') + '</div>' +
@@ -7004,10 +7012,10 @@ function renderHome(){
   var lastH = '';
   if(last){
     var who = last.kind === 'loan' ? (esc(last.payer === FUND ? '基金' : mname(last.payer)) + ' 借給 ' + esc((last.split || []).map(function(id){ return mname(id); }).join('、')))
-            : last.priv ? '私人' : (esc(last.payer === FUND ? '基金' : mname(last.payer)) + '付・' + (last.split || []).length + ' 人分');
+            : last.priv ? '私人' : (esc(last.payer === FUND ? '基金' : mname(last.payer)) + '付・<span class="nb">' + (last.split || []).length + ' 人分</span>');
     var tm = relTime(last.at || last._mt) || mdShort(last.date);
     lastH = '<div class="rlast" data-eid="' + last.id + '">' + catBox(last.priv ? 'priv' : (last.kind === 'loan' ? 'loan' : last.cat), 46) +
-      '<div style="min-width:0;flex:1"><div class="rn">' + esc(last.desc || '（未命名）') + '</div><div class="rs">' + tm + '・' + who + '</div></div>' +
+      '<div style="min-width:0;flex:1"><div class="rn">' + esc(last.desc || '（未命名）') + '</div><div class="rs"><span class="nb">' + tm + '</span>・' + who + '</div></div>' +
       '<div class="ra">' + bigMoney(t.home, homeAmt(last)) + '</div></div>';
   } else {
     lastH = '<div class="rs" style="color:var(--tx2);margin-bottom:4px">還沒有記帳，按下面正中間的「＋」記第一筆</div>';
@@ -7026,7 +7034,7 @@ function renderHome(){
     var kp = t.fundKeeper && member(t.fundKeeper);
     h += '<div class="card" id="hmFund"><div class="dh"><span>基金</span><span>›</span></div>' +
       '<div class="fbig" style="font-size:' + fsFit(fmt(ft.bal), 27, 6) + 'px">' + bigMoney(t.home, ft.bal) + '</div><div style="font-size:14.5px;color:var(--tx2)">剩餘｜入金 ' + fmt(ft.fin) + '</div>' +
-      '<div class="keeper">' + (kp ? avHtml(kp.id, 26) + '保管人 ' + esc(kp.name || '?') : '未指定保管人') + '</div></div>';
+      '<div class="keeper">' + (kp ? avHtml(kp.id, 26) + '<span class="kpn">保管人 ' + esc(kp.name || '?') + '</span>' : '未指定保管人') + '</div></div>';
   } else {
     h += '<div class="card" id="hmFund"><div class="dh"><span>基金</span><span>›</span></div>' +
       '<div style="font-size:15px;color:var(--tx2);margin:12px 0 10px">大家先出一筆公費，記帳時付款人選基金就從這裡扣</div>' +
@@ -7489,7 +7497,7 @@ function renderStop(){
     '<div class="hint" style="margin-top:6px">幾點沒填，會用上一站時間＋停留＋交通分鐘自動推算（標「預估」）</div>' +
     '<div class="lbl" style="margin-top:12px">當地名稱<span class="lbls">選填</span></div><input id="sfLoc" class="itin2" maxlength="60" placeholder="例：東京タワー" value="' + esc(_SF.loc) + '">' +
     '<div class="lbl" style="margin-top:10px">當地地址<span class="lbls">選填</span></div><input id="sfAddr" class="itin2" maxlength="120" placeholder="可貼上當地文字的地址" value="' + esc(_SF.addr) + '">' +
-    '<div class="hint" style="margin-top:6px">給司機看、計程車、問路用；沒填就顯示地點名稱</div></div>' +
+    '<div class="hint" style="margin-top:6px">給司機看、計程車、問路用；沒填就顯示站名</div></div>' +
     '<div class="card itfc"><label class="itsw"><b>已訂位</b><input type="checkbox" id="sfRsv"' + (r.on ? ' checked' : '') + '><span class="swk"></span></label>' +
     (r.on ? '<div class="itrow2" style="margin-top:10px"><div><div class="lbl">訂位時間</div><input id="sfRT" type="time" class="itin2" value="' + esc(r.time) + '"></div><div><div class="lbl">人數</div><input id="sfRP" type="text" inputmode="numeric" class="itin2" placeholder="例：6" value="' + esc(r.ppl) + '"></div></div>' +
       '<div class="lbl" style="margin-top:10px">訂位代號</div><input id="sfRC" class="itin2" maxlength="30" placeholder="例：K7Q2" value="' + esc(r.code) + '">' +
@@ -8466,7 +8474,7 @@ function goAddFromStop(sid){
   if(!t.members.length){ toast('請先新增成員，加好會帶你回這站'); _memRetStop = sid; goSet('mem'); return; }
   _memRetStop = null;
   editId = null; F = blankF(); _copySrc = null;
-  F.date = x.date; F.desc = x.name.slice(0, 30); F.cat = IT_CAT[x.type] || 'misc'; F.iid = x.id;
+  F.date = x.date; F.desc = x.name.slice(0, 30); F.cat = IT_CAT[x.type] || 'misc'; F.iid = x.id; _addStop = true;
   var lk = lockObj(), lg = legOf(t, x.date);
   if(!t.domestic && !(lk.on && lk.cur) && lg && lg.cur) F.cur = lg.cur;
   F.split = t.members.filter(function(m){ return !m.casual && !isSettled(t, m.id) && !memOff(m, x.date); }).map(function(m){ return m.id; });
@@ -8873,4 +8881,4 @@ try{
 </body>
 </html>
 
-<!-- T1214-02 deploy -->
+<!-- T1214-03 deploy -->
