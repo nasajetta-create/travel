@@ -1366,6 +1366,8 @@ body[data-v="stop"] #updBar,body[data-v="add"] #updBar{bottom:calc(100px + env(s
 :root[data-theme="dark"] .pbig.on .pc{box-shadow:0 0 0 2px var(--card),0 0 0 4px #EC7448}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pbig.on .pc{box-shadow:0 0 0 2px var(--card),0 0 0 4px #EC7448}}
 @media (max-width:380px){#v-stop .itrow2{grid-template-columns:1fr}}
+/* T1214-04 第三輪試用小修：保管人名字改成最多兩行，三個字的名字在窄螢幕不再被切 */
+.keeper .kpn{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;line-height:1.3}
 </style>
 </head>
 <body>
@@ -1645,8 +1647,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 90;
-var VER = 'T1214-03';
+var CODE_VERSION = 91;
+var VER = 'T1214-04';
 var LSKEY = 'tsplit_preview_' + (((new URLSearchParams(location.search)).get('k') || 't1214').replace(/[^a-z0-9]/gi, ''));
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1722,7 +1724,7 @@ var HELPQA = [
  {q:'私人帳是什麼？', a:'只存自己手機、不同步、不進團體結算，會進自己的統計。', k:'私人 隱私 不公開'},
  {q:'怎麼每天結清？', a:'結算頁按「按日明細」，裡面按日顯示，當天轉完打勾＝結清；總結算只算未結清的日子。', k:'按日 每天 結清 勾選'},
  {q:'轉帳完成在哪看？', a:'結算 →「我的」→「轉給誰」，轉完按「我轉好了」（全團同步），旁邊可「複製帳號」。', k:'轉帳 完成 勾 帳號 銀行'},
- {q:'徽章的字和顏色可以改嗎？', a:'可以，齒輪 →「成員」→ 點那個人 →「更多」改「代表字」與顏色，全 App 一起變。', k:'徽章 代表字 顏色 頭像'},
+ {q:'徽章的字和顏色可以改嗎？', a:'可以，齒輪 →「成員」→ 點那個人：點名字左邊的圓形徽章改顏色，「更多」裡改「代表字」，全 App 一起變。', k:'徽章 代表字 顏色 頭像'},
  {q:'怎麼備份？換手機怎麼辦？', a:'齒輪 →「備份匯出」：「匯出備份」存檔（含私人帳），新手機用「還原備份」。私人帳只存本機，換機前務必備份！', k:'備份 還原 換手機 匯出 csv'},
  {q:'旅伴怎麼加入？', a:'旅伴開同一個網址 → 第一層「用代碼加入」→ 輸入 6 碼代碼即可共編。也可以用下一題的「邀請朋友」QR。'},
  {q:'怎麼用 QR 邀請朋友？', a:'這趟首頁「同行夥伴」卡按「邀請朋友」，或齒輪 →「旅程資料」的代碼卡按「邀請」，朋友用手機相機掃 QR、或按「傳給朋友」用 LINE 傳連結，免註冊直接加入。', k:'邀請 QR 掃描 LINE 連結 朋友 加入', k:'加入 代碼 旅伴 同步 分享'},
@@ -3239,7 +3241,7 @@ function saveExpense(){
     if(F.split[0] === F.payer){ toast('借出和借入不能是同一人'); return; }
     treated = [];
   } else if(F.priv){
-    if(!me()){ toast('先到設定的「成員」頁選「我是」誰'); return; }
+    if(!me()){ toast('先到設定的「成員」頁，在「我是」選自己'); return; }
   } else {
     if(!F.payer){ toast('請選付款人'); return; }
     if(!F.split.length){ toast('請選分攤的人'); return; }
@@ -8723,7 +8725,7 @@ function closestActiveTripCode(){
   document.getElementById('eCard').onchange = function(){ F.card = this.checked; renderAdd(); };
   document.getElementById('eMode').onchange = function(){ F.mode = this.value; renderAdd(); };
   document.getElementById('ePriv').onchange = function(){
-    if(this.checked && !me()){ this.checked = false; toast('先到設定的「成員」頁選「我是」誰'); return; }
+    if(this.checked && !me()){ this.checked = false; toast('先到設定的「成員」頁，在「我是」選自己'); return; }
     F.priv = this.checked; renderAdd();
   };
   document.getElementById('btnSave').onclick = saveExpense;
@@ -8881,4 +8883,4 @@ try{
 </body>
 </html>
 
-<!-- T1214-03 deploy -->
+<!-- T1214-04 deploy -->
