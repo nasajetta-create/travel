@@ -1367,6 +1367,12 @@ body[data-v="stop"] #updBar,body[data-v="add"] #updBar{bottom:calc(100px + env(s
 @media (max-width:380px){#v-stop .itrow2{grid-template-columns:1fr}}
 /* T1214-04 第三輪試用小修：保管人名字改成最多兩行，三個字的名字在窄螢幕不再被切 */
 .keeper .kpn{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;line-height:1.3}
+/* T1214-05 固定自己：「我是」卡片下面那一行 */
+.selfrow{display:flex;align-items:center;gap:10px;margin:-2px 2px 12px;padding:0 4px 0 6px}
+.selfrow .selft{flex:1;min-width:0;font-size:14.5px;line-height:1.4;color:var(--tx2);overflow-wrap:anywhere}
+.selfrow .selft b{color:var(--tx);font-weight:700}
+.selfb{flex:none;border:1.5px solid var(--inBd);background:var(--card);color:var(--accTx);font-size:14.5px;font-weight:700;border-radius:12px;padding:0 14px;height:40px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.selfb:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -1646,8 +1652,8 @@ window.FIREBASE_CONFIG = {
   appId: "1:1098543658597:web:a53377a96498de2de4388c"
 };
 
-var CODE_VERSION = 91;
-var VER = 'T1214-04';
+var CODE_VERSION = 92;
+var VER = 'T1214-05';
 var LSKEY = 'tsplit_v1';
 var FUND = '_FUND';
 var CATS = [['food','🍽️','餐飲'],['trans','🚌','交通'],['stay','🏨','住宿'],['shop','🛍️','購物'],['tix','🎫','門票'],['daily','🧻','日用品'],['misc','📌','其他']];
@@ -1704,6 +1710,7 @@ var HELPQA = [
  {q:'集合時間怎麼提醒大家？', a:'加一站或修改時，在「更多」裡打開「集合」填時間、地點、提前幾分鐘提醒，再按「加到手機行事曆」，由手機行事曆響鈴。集合時間會同步給大家，但行事曆要每個人在自己手機按一次。旅程中，集合前一小時首頁會顯示倒數。', k:'集合 提醒 行事曆 鬧鐘 倒數'},
  {q:'導航、停車場、訂位怎麼用？', a:'行程每站下方：「導航」用站名開 Google 地圖；「記一筆」直接帶站名、日期、分類記帳，帳本那筆會標「行程第 N 天」；「更多」裡有「停車場」（開 Google 地圖找附近停車場）和「給司機看」（全螢幕大字給計程車司機）。修改那站，在「更多」裡打開「已訂位」可記時間、人數、訂位代號和一張截圖，同行夥伴都看得到。', k:'導航 地圖 停車 訂位 截圖 記一筆 行程'},
  {q:'怎麼開始用？', a:'第一層按「＋ 新增旅程」→ 加全部成員（含自己）→ 在「成員」頁最上面的「我是」點自己 → 按下面正中間的「＋記一筆」。', k:'開始 建立 新手 成員'},
+ {q:'每趟都要重新輸入自己嗎？', a:'不用。齒輪 →「成員」→ 最上面「我是」下面那一行按「設定」，之後新增旅程會自動把你加進成員，也設好「我是」。這個設定只存在這支手機，不會跟好朋友清單一起同步；用代碼加入別人建的旅程時，還是要點一次「我是」。', k:'固定 自己 自動 加入 我是 每次 每趟 輸入'},
  {q:'誤建了旅程，怎麼刪除？', a:'這趟首頁右上齒輪 →「旅程資料」→ 最下方。空旅程直接刪；有帳目分「移除」（只清這支手機，旅伴不受影響）與「整團刪除」（連雲端刪、輸名稱確認、無法復原）。', k:'刪除 移除 取消 誤按 誤建 退出'},
  {q:'成員要包含自己嗎？', a:'要。分攤、付款人、結算都從成員名單選，自己也要在內。', k:'自己 成員 名單'},
  {q:'A 付錢但 B 要請 C，怎麼設？', a:'記一筆「誰要分」右邊選「請客」→ 下方把 C 點一下變「被請客」，「C 由誰請」選 B。', k:'請客 被請 招待 treatby'},
@@ -1759,6 +1766,28 @@ function applyTheme(){
   if(_tc){ var _dk = S.theme === 'dark' || (S.theme !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); _tc.setAttribute('content', _dk ? '#14110E' : '#EEEAE4'); }
 }
 function me(){ return (S.cur && S.me[S.cur]) ? S.me[S.cur] : null; }
+/* T1214-05：固定自己（只存在這支手機，不同步）。S.self＝{name,bank,acct,badge,color,weight} */
+function selfGet(){ return (S.self && typeof S.self.name === 'string' && S.self.name.trim()) ? S.self : null; }
+function selfFromMember(t, m){ var w = Number(m.weight); return { name: String(m.name || '').trim(), bank: m.bank || '', acct: m.acct || '', badge: m.badge || '', color: m.color || '', weight: isNaN(w) ? 1 : w }; }
+function selfSetFrom(t, mid){
+  var m = null; if(t) t.members.forEach(function(x){ if(x.id === mid) m = x; });
+  if(!t || t._demo || !m || !String(m.name || '').trim()) return false;
+  S.self = selfFromMember(t, m); saveLocal(); return true;
+}
+function selfClear(){ delete S.self; saveLocal(); }
+/* 新增旅程要帶入的自己 */
+function selfInfo(){
+  var b = selfGet(); if(!b) return null;
+  var o = { name: b.name.trim(), bank: b.bank || '', acct: b.acct || '', badge: b.badge || '', color: b.color || '', weight: (b.weight === 0.5 || b.weight === 0) ? b.weight : 1 };
+  return o;
+}
+/* 在「我是」那位（名字和固定的自己相同）身上改名字、帳號、代表字、顏色、份數時，固定的自己跟著更新 */
+function selfFollow(t, m, oldName){
+  var sf = selfGet(); if(!sf || !t || t._demo || !m || S.me[t.code] !== m.id) return;
+  if(String(oldName == null ? m.name : oldName).trim() !== sf.name.trim()) return;
+  if(!String(m.name || '').trim()) return;
+  S.self = selfFromMember(t, m);
+}
 function privList(){ var t = trip(); if(!t) return []; if(!S.privExp[t.code]) S.privExp[t.code] = []; return S.privExp[t.code]; }
 function lockObj(){ if(!S.cur) return {}; if(!S.lock[S.cur]) S.lock[S.cur] = {}; return S.lock[S.cur]; }
 function saveLocal(){ try{ localStorage.setItem(LSKEY, JSON.stringify(S)); }catch(e){} }
@@ -5651,7 +5680,7 @@ function renderTrip(){
       '<div class="hint mnote">算幾份：大人 1、小孩 0.5、不分攤 0</div>';
     var _meH = '' +
       ((me() && !_meChange)
-        ? '<div class="card merow"><span class="mel">我是：<b>' + esc(mname(me())) + '</b></span><button class="ccb" id="btnMeChg">更換</button></div>'
+        ? '<div class="card merow"><span class="mel">我是：<b>' + esc(mname(me())) + '</b></span><button class="ccb" id="btnMeChg">更換</button></div>' + selfRowHtml(t)
         : '<div class="chips" id="meChips">' +
           t.members.map(function(m){
             var on = me() === m.id;
@@ -5946,12 +5975,13 @@ function renderTrip(){
     });
     var mc = document.getElementById('btnMeChg');
     if(mc) mc.onclick = function(){ _meChange = true; renderTrip(); };
+    selfRowBind(t);
     var mx2 = document.getElementById('btnMeCxl');
     if(mx2) mx2.onclick = function(){ _meChange = false; renderTrip(); };
     tb.querySelectorAll('input[data-m]').forEach(function(inp){
       inp.onchange = function(){
         var m = member(inp.dataset.m);
-        if(m){ m[inp.dataset.f] = inp.value; bumpMeta('members'); saveLocal(); pushCloud(); }
+        if(m){ var _on = m.name; m[inp.dataset.f] = inp.value; selfFollow(t, m, _on); bumpMeta('members'); saveLocal(); pushCloud(); }
       };
     });
     tb.querySelectorAll('input[data-bg]').forEach(function(inp){
@@ -5969,13 +5999,13 @@ function renderTrip(){
             toast('代表字「' + val + '」重複，請換一個'); renderTrip(); return;
           }
         }
-        m.badge = val; bumpMeta('members'); saveLocal(); pushCloud(); renderTrip();
+        m.badge = val; selfFollow(t, m); bumpMeta('members'); saveLocal(); pushCloud(); renderTrip();
       };
     });
     tb.querySelectorAll('input[data-col]').forEach(function(inp){
       inp.onchange = function(){
         var m = member(inp.dataset.col);
-        if(m){ m.color = inp.value; bumpMeta('members'); saveLocal(); pushCloud(); renderTrip(); }
+        if(m){ m.color = inp.value; selfFollow(t, m); bumpMeta('members'); saveLocal(); pushCloud(); renderTrip(); }
       };
     });
     tb.querySelectorAll('[data-wt]').forEach(function(el){
@@ -5983,7 +6013,7 @@ function renderTrip(){
         var p = el.dataset.wt.split('|'), val = Number(p[0]), m = member(p[1]);
         if(!m) return;
         m.weight = (weightOf(t, m.id) === val) ? 1 : val;
-        bumpMeta('members'); saveLocal(); pushCloud(); renderTrip();
+        selfFollow(t, m); bumpMeta('members'); saveLocal(); pushCloud(); renderTrip();
         toast(m.weight === 1 ? '算 1 份（大人）' : (m.weight === 0.5 ? '算 0.5 份（小孩）' : '算 0 份（不分攤）'));
       };
     });
@@ -6561,8 +6591,10 @@ function createTrip(nm){
   S.trips[code] = { code: code, name: name, home: 'TWD', feePct: 1.5, members: [], expenses: [], templates: [], budget: { total:0, daily:0 }, fund: [], families: [], tfDone: {}, legs: [], periods: [], settled: {}, startDate: '', endDate: '', domestic: false, fundKeeper: '', archived: false, metaMt: now0, mt: { info: now0, members: now0, fund: now0, templates: now0, tfDone: now0 }, createdAt: now0 };
   S.cur = code; F = null; editId = null; _convCur = null;
   S.tsec = S.tsec || {}; S.tsec.set = 1; S.tsec.mem = 1;
+  var _sf = selfInfo();  /* T1214-05 固定自己 */
+  if(_sf){ var _sid = uid(); S.trips[code].members.push({ id: _sid, name: _sf.name, bank: _sf.bank, acct: _sf.acct, badge: _sf.badge, color: _sf.color, weight: _sf.weight, casual: false, famId: null }); S.me[code] = _sid; }
   startListen(); save(); goSet('mem');
-  toast('已建立「' + name + '」，先去新增成員');
+  toast(_sf ? '已建立「' + name + '」，已自動加入你（' + _sf.name + '），接著新增其他成員' : '已建立「' + name + '」，先去新增成員');
 }
 var _pendingJoin = '';
 var _a2hsGone = false;
@@ -6869,6 +6901,21 @@ function uName(u){ return esc(u.name || '?') + (u.repName ? '<span style="font-w
 var _tileFromHome = false;
 var _setFrom = '';  /* T1214-01：從哪一頁進設定，返回就回那一頁 */
 function goSet(tile){ var _c = document.querySelector('section.act'); var _cv0 = _c ? _c.id.slice(2) : ''; if(['home', 'itin', 'ledger', 'settle', 'stats'].indexOf(_cv0) >= 0) _setFrom = _cv0; _tileFromHome = !!tile && !!_c && _c.id === 'v-home'; _setTile = tile || null; go('trip'); }
+/* T1214-05：成員頁「我是」下面那一行——設定／取消「新增旅程自動加入我」 */
+function selfRowHtml(t){
+  if(!t || t._demo || !me()) return '';
+  var nm = String(mname(me()) || '').trim(), sf = selfGet();
+  if(!nm) return '';
+  if(!sf) return '<div class="selfrow"><span class="selft">新增旅程時，自動把我加進成員</span><button class="selfb" id="btnSelfOn">設定</button></div>';
+  if(sf.name.trim() === nm) return '<div class="selfrow on"><span class="selft">新增旅程會自動加入：<b>' + esc(sf.name) + '</b></span><button class="selfb" id="btnSelfOff">取消</button></div>';
+  return '<div class="selfrow on"><span class="selft">新增旅程會自動加入：<b>' + esc(sf.name) + '</b></span><button class="selfb" id="btnSelfOn">改成這位</button></div>';
+}
+function selfRowBind(t){
+  var a = document.getElementById('btnSelfOn');
+  if(a) a.onclick = function(){ if(selfSetFrom(t, me())){ renderTrip(); toast('之後新增旅程會自動加入「' + selfGet().name + '」'); } };
+  var b = document.getElementById('btnSelfOff');
+  if(b) b.onclick = function(){ selfClear(); renderTrip(); toast('已取消，新增旅程不會自動加入'); };
+}
 function setMeHint(){
   goSet('mem');
   setTimeout(function(){
@@ -8882,4 +8929,4 @@ try{
 </body>
 </html>
 
-<!-- T1214-04 deploy -->
+<!-- T1214-05 deploy -->
